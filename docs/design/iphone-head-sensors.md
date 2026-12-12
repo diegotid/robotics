@@ -21,7 +21,7 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 | Item | Value | Origin |
 | --- | --- | --- |
 | iPhones | 1 × iPhone 7 and 1 × iPhone 6s, factory restored, no iCloud account, connected to a Mac with Xcode | Author's answer (12/12/2026). **Change from `multi-screen-head.md`**, which uses an iPhone 6 |
-| iOS | iPhone 7: **iOS 15.8.8**. iPhone 6s: **iOS 14.4**, still signed in to an Apple Account whose "Sign Out" button is disabled. It must be released, erased and updated to iOS 15.8.x before phase 0 | Author's answers (12/12/2026) |
+| iOS | Both iPhones on **iOS 15.8.8**. The iPhone 6s was on iOS 14.4 and still signed in to an Apple Account whose "Sign Out" button was disabled; signing out and setting it up without an account is still to be confirmed | Author's answers (12/12/2026) |
 | Compute | Mac as host now; light onboard SBC (variant T of [`custom-base.md`](../platform/custom-base.md)) later | Author's answer |
 | Network | Home Wi-Fi | Author's answer |
 | Development Macs | MacBook Pro 2021 with M1 Pro, macOS 27.2.1 and Xcode 27.2, no external SSD. **iMac on macOS Sequoia 15.8.3** | Author's answers (12/12/2026) |
@@ -40,7 +40,7 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 | Audio | **Own channel** (PCM over WebSocket) with `AVAudioEngine` and voice processing, not WebRTC audio | Buffering and sync have to be built, but echo cancellation also covers the local sounds |
 | Link | One WebSocket per phone; the app is the server and the bridge (Mac, later SBC) is the client | The phone advertises the service; the same design works over Wi-Fi and over USB |
 | Kiosk | Guided Access on the bench; **supervised Single App Mode** on the robot | Supervision erases the device, but it survives restarts |
-| Toolchain | **iMac on macOS 15.8.3 with Xcode 26.3** builds and debugs the head app; the MacBook Pro (macOS 27) runs the bridge and the host software. The iMac does not upgrade to macOS 27 | Two machines and a frozen toolchain, in exchange for the supported path with a debugger and no changes to either system |
+| Toolchain | Code written on the **MacBook Pro** (Xcode 27.2) under compatibility rules; the **iMac on macOS 15.8.3 with Xcode 26.3** makes the build that goes to the phones and debugs it. The iMac is also the **host** at runtime. The iMac does not upgrade to macOS 27 | Two machines and a frozen toolchain, in exchange for the supported path with a debugger and no changes to either system |
 | Signing | **Paid account** (decided): Ad Hoc or development profile with the two devices registered, renewed once a year | Annual renewal that needs a working iOS 15 toolchain, instead of eyes that stop opening every 7 days |
 | Power | Charging controlled by the robot with hysteresis (40–80 %) and a thermal ladder in the app | More electronics in exchange for not keeping ten-year-old batteries hot at 100 % |
 
@@ -279,8 +279,9 @@ The main development Mac is a **MacBook Pro 2021 with M1 Pro** running **macOS 2
 
 | Item | Decision |
 | --- | --- |
-| Head app (Swift) | Developed, built, signed and debugged on the **iMac** with Xcode 26.3 |
-| Bridge, STT, LLM, TTS, ROS 2 | On the **MacBook Pro** (macOS 27, Xcode 27 when needed), as before |
+| Head app (Swift) | Final build, signing, install and debugging on the **iMac** with Xcode 26.3 (project created there, classic format) |
+| Editing and first compile | On the **MacBook Pro** with Xcode 27.2, keeping the project in the classic format and Swift 6.2 (rules in `dev-environment.local.md`); builds made there never go to the phones |
+| Bridge, STT, LLM, TTS, ROS 2 at runtime | On the **iMac** (host, decided 12/12/2026) |
 | Source code | Same Git repository on both Macs; the Xcode project must open in 26.3, so do not adopt Xcode 27-only features in it |
 | iMac macOS | **Stay on macOS 15 or 26**. Turn off automatic macOS updates on the iMac: an upgrade to macOS 27 would bring Xcode 27, which cannot debug iOS 15, and Xcode 26.x is not supported on macOS 27 [F] |
 | Kiosk and supervision | Apple Configurator on the iMac (2.20 runs on macOS 15.7 or later [F]) |
@@ -505,7 +506,7 @@ Mapping to [`phases.md`](../platform/phases.md): phases 0–2 here are **track H
 
 | Phase | Outcome | Acceptance criterion (verifiable) |
 | --- | --- | --- |
-| **0 · Tooling** (½ day) | Prerequisite: iPhone 6s released from its Apple Account, erased and updated to iOS 15.8.x (phase 0 can start with the iPhone 7 alone). Xcode 26.3 on the iMac; empty Swift app, iOS 15 target, installed, opened and stopped at a breakpoint on both phones; the project also opens on the MacBook Pro for code review | It opens after unplugging the cable and after a phone restart; a breakpoint is hit on each phone; the profile expiry is recorded. No phase 1 work until this passes |
+| **0 · Tooling** (½ day) | Prerequisite: iPhone 6s signed out of its earlier Apple Account (already on iOS 15.8.8; phase 0 can start with the iPhone 7 alone). Xcode 26.3 on the iMac; empty Swift app, iOS 15 target, installed, opened and stopped at a breakpoint on both phones; the project also opens on the MacBook Pro for code review | It opens after unplugging the cable and after a phone restart; a breakpoint is hit on each phone; the profile expiry is recorded. No phase 1 work until this passes |
 | **1 · MVP "the eye that listens"** (iPhone 7, on the bench) | Full-screen eye that follows faces locally; microphone on a Mac key; PCM echo or real STT on the Mac; TTS back; heartbeat | (a) The pupil follows a face with < 150 ms p95, measured by filming at 240 fps with another phone. (b) Local sound < 300 ms after the event. (c) With the robot speaking and the microphone open, the STT does not transcribe its own voice in a 5-minute test (if it does, switch to plan B). (d) 2 h plugged in without `thermalState ≥ serious` or crashes. (e) Reconnection < 5 s after cutting Wi-Fi |
 | **2 · Two eyes** (adds the 6s) | Blinking and gaze synchronized with the common clock | Blink offset ≤ 1 frame (16.7 ms) in 240 fps video, over 50 repetitions over Wi-Fi |
 | **3 · Mounted head** | Phones in the printed part, supervised in Single App Mode; intrinsic and extrinsic calibration; `head_bridge` in ROS 2 on the Mac | Phone restart → the app comes back on its own. Extrinsic error within target. 8 h in a row without intervention |

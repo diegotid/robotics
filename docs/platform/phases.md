@@ -45,9 +45,10 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face 
 ### H0 · Tooling (½ day)
 
 - Release the iPhone 6s from its Apple Account by legitimate routes only (see risk 9b in the design). H0 and H1 can start with the iPhone 7 alone.
-- Xcode 26.3 on the iMac (macOS 15.8.3), with automatic macOS updates off. The MacBook Pro keeps the bridge, STT, LLM, TTS and ROS 2.
+- Xcode 26.3 on the iMac (macOS 15.8.3), with automatic macOS updates off. The iMac is also the host (bridge, STT, LLM, TTS, ROS 2); code is edited on the MacBook Pro with Xcode 27.2 and built for the phones on the iMac.
 - Empty Swift app, iOS 15 target, installed on each phone.
 - **Acceptance:** the app opens after unplugging the cable and after a phone restart; a breakpoint is hit on each phone; the profile expiry date is recorded. No H1 work until this passes.
+- **Host check (the iMac is an Intel host):** measure whisper.cpp on a 5 s Spanish utterance and the candidate 3–4B Q4 model with `llama-bench`. If STT takes more than ~1 s or the model's time to first token more than ~1.5 s (starting thresholds, adjust), run the LLM on the MacBook Pro over the LAN during track H and bring the host decision of `custom-base.md` forward.
 
 ### H1 · The eye that listens (iPhone 7, bench)
 
