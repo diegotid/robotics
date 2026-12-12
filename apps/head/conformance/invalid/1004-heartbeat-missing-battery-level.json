@@ -1,0 +1,14 @@
+{
+  "v": 1,
+  "type": "heartbeat",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "battery_state": "charging",
+    "thermal": "nominal",
+    "fps": 15,
+    "mic_open": false,
+    "clock_synced": true,
+    "video": "off"
+  }
+}

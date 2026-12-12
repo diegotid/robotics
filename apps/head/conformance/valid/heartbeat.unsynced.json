@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "type": "heartbeat",
+  "seq": 2,
+  "t": null,
+  "body": {
+    "battery_level": null,
+    "battery_state": "unknown",
+    "thermal": "serious",
+    "fps": 0,
+    "mic_open": true,
+    "clock_synced": false,
+    "video": "snapshot"
+  }
+}

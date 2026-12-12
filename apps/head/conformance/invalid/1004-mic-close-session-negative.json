@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "mic.close",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "session": -1
+  }
+}

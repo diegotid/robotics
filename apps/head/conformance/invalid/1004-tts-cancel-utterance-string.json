@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "tts.cancel",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "utterance": "7"
+  }
+}

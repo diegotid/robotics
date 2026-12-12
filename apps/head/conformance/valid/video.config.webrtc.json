@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "video.config",
+  "seq": 59,
+  "t": 1234567890,
+  "body": {
+    "mode": "webrtc",
+    "whip_url": "http://bridge.example.invalid/whip/eyes"
+  }
+}

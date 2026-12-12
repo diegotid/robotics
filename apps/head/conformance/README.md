@@ -1,0 +1,54 @@
+# Head protocol conformance corpus
+
+Synthetic JSON messages shared by the two implementations of [`head-protocol.md`](../../../docs/software/head-protocol.md):
+
+- the Swift package [`HeadCore`](../HeadCore) (`swift test`), and
+- the Python package [`head_bridge`](../../head-bridge) (`pytest`).
+
+Both run every file here, so the app and the bridge cannot drift apart. The Python tests also check that [`head-protocol.schema.json`](../../../docs/software/head-protocol.schema.json) accepts exactly the valid files and rejects every invalid file that is JSON.
+
+## Layout
+
+| Folder | Content | Expected result |
+| --- | --- | --- |
+| `valid/` | One or more examples of each of the 26 message types, plus edge cases (`seq` at its maximum, unknown fields) | Decodes without error and survives an encode and decode round trip |
+| `invalid/` | Defective messages, one defect per file | Rejected with the error code in the first four characters of the file name |
+
+Example: `invalid/1004-gaze-yaw-out-of-range.json` must be rejected with error `1004`. Add a case by dropping a file in the right folder; no test code changes.
+
+The files contain only synthetic data. No device identifiers, addresses or credentials.
+
+## How the error codes are assigned
+
+The specification lists the codes but does not say where the "envelope" ends and the "field" begins. Both implementations use this order, and the file names above encode it:
+
+1. Text is not valid JSON, or not a JSON object: `1002`.
+2. `v` missing or not an integer: `1002`. `v` an integer other than 1: `1001` (checked before every other field, because another major version may change them).
+3. `type`, `seq`, `t` or `body` missing or of the wrong type, `seq` outside 1 to 4294967295, `t` negative, `re` present but outside 1 to 4294967295, `body` not an object: `1002`.
+4. `type` is not one of the 26 known types: `1003`.
+5. Anything wrong inside `body`, including a missing `re` on `ack`, `clock.pong` and `log.dump`: `1004`.
+6. Text frame larger than 64 KiB: `1005` (not covered by files; tested in code).
+
+## Interpretation decisions
+
+These points are not settled by the specification. They are implemented as listed. The author accepted D1 to D11 on 12 December 2026; review them first when testing with the real phones (H1). If one changes, change both implementations and this list.
+
+| # | Question | Decision implemented |
+| --- | --- | --- |
+| D1 | Error code for envelope defects versus body defects | The order above |
+| D2 | A known type received from the wrong side (for example the app receives `hello`) | Answer `error 1003` with `re`, keep the connection, never answer an `error` with an `error` |
+| D3 | Error code for a malformed binary header (short, unknown `kind`) | `1004`. The 256 KiB limit counts the whole frame, header included |
+| D4 | Which messages end the safe state ("the next valid command") | Commands that change face, audio or video: `expression.set`, `gaze.set`, `blink`, `mouth.track`, `mic.open`, `sound.play`, `tts.begin`, `video.config`. Not `clock.*`, `hello.ack`, `mic.close`, `tts.end`, `tts.cancel`, `log.request`, otherwise the keepalive ping would end the safe state one second after it began |
+| D5 | Heartbeat during the safe state | It keeps running, otherwise the bridge would close the link with `4002`. It starts at the first `clock.set` |
+| D6 | Link timeout before `hello.ack` | The default 3000 ms applies from the moment the bridge connects |
+| D7 | Which clock samples feed `clock.set` | The sample with the lowest round trip among the last 8. `error_ms` is half the round trip of that sample. The bridge keeps its own `t0` in microseconds; the `t0` in the ping is the same value truncated to milliseconds and serves only to match the pong. The offset is rounded down. Samples with inconsistent timestamps are discarded |
+| D8 | When the bridge sends `clock.set` | After the first burst of 5 pings, then after every 10 s ping. Keepalive pings feed the estimator but do not trigger a `clock.set` |
+| D9 | Explicit `null` in an optional field | The schema rejects it. The Swift decoder is lenient and treats it as absent. The bridge, which validates with the schema, is strict |
+| D10 | Maximum string length | Counted in Unicode code points, as JSON Schema does |
+| D11 | Timeouts the specification does not give (bridge waits for `hello`, for the pongs) | 5 s and 2 s, configurable in `BridgeConfig` |
+
+## Not covered by this corpus
+
+- Sequences and timeouts: tested in `SessionStateMachineTests.swift` and in the bridge tests with the phone simulator.
+- Binary frames: tested in `BinaryFrameTests.swift` and `test_binary.py`.
+- Rules that need a clock (`at` more than 1 s in the past is dropped, more than 10 s ahead is rejected with `1004`): tested in the bridge and the simulator.

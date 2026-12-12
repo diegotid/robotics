@@ -1,0 +1,19 @@
+{
+  "v": 1,
+  "type": "heartbeat",
+  "seq": 5,
+  "t": 1234567890,
+  "future_envelope_field": 1,
+  "body": {
+    "battery_level": 0.82,
+    "battery_state": "charging",
+    "thermal": "nominal",
+    "fps": 15,
+    "mic_open": false,
+    "clock_synced": true,
+    "video": "off",
+    "future_body_field": {
+      "a": 1
+    }
+  }
+}

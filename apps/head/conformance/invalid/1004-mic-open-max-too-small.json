@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "mic.open",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "session": 1,
+    "max_ms": 500
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "gaze.set",
+  "seq": 44,
+  "t": 1234567890,
+  "body": {
+    "yaw_deg": 12.5,
+    "pitch_deg": -4,
+    "converge_m": 1.5,
+    "at": 1234567950,
+    "transition_ms": 80
+  }
+}

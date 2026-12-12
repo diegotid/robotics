@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "gaze.set",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "yaw_deg": "left",
+    "pitch_deg": 0
+  }
+}

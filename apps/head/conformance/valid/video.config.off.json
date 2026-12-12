@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "video.config",
+  "seq": 58,
+  "t": 1234567890,
+  "body": {
+    "mode": "off"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "log.request",
+  "seq": 60,
+  "t": 1234567890,
+  "body": {
+    "max_lines": 200,
+    "min_level": "info"
+  }
+}

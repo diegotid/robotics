@@ -1,0 +1,20 @@
+{
+  "v": 1,
+  "type": "hello",
+  "seq": 1,
+  "t": null,
+  "body": {
+    "role": "eyes",
+    "proto": [
+      1
+    ],
+    "app_version": "0.1.0",
+    "ios_version": "15.8.8",
+    "model": "iPhone 7",
+    "capabilities": [
+      "mic",
+      "mic"
+    ],
+    "profile_expires": "2027-11-30"
+  }
+}

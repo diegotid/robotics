@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "type": "expression.set",
+  "seq": 42,
+  "t": 1234567890,
+  "body": {
+    "name": "happy",
+    "at": 1234567950,
+    "transition_ms": 200
+  }
+}

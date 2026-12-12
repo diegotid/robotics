@@ -1,0 +1,10 @@
+{
+  "v": 1,
+  "type": "log.dump",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "lines": [],
+    "dropped": 0
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "v": 1,
+  "type": "log.dump",
+  "seq": 20,
+  "t": 1234567890,
+  "re": 62,
+  "body": {
+    "lines": [
+      {
+        "t": 1234562890,
+        "level": "info",
+        "subsystem": "audio",
+        "message": "engine started"
+      },
+      {
+        "t": null,
+        "level": "warn",
+        "subsystem": "thermal",
+        "message": "state fair"
+      }
+    ],
+    "dropped": 0
+  }
+}

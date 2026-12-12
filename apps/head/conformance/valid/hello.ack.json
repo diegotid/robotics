@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "hello.ack",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "proto": 1,
+    "role": "eyes",
+    "mic_max_ms": 15000,
+    "heartbeat_ms": 1000,
+    "link_timeout_ms": 3000
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "v": 1,
+  "type": "hello",
+  "seq": 1,
+  "t": null,
+  "body": {
+    "role": "eyes",
+    "proto": [
+      1
+    ],
+    "app_version": "0.1.0",
+    "ios_version": "15.8.8",
+    "model": "iPhone 7",
+    "capabilities": [
+      "camera.front",
+      "faces.isp",
+      "faces.vision",
+      "mic",
+      "speaker",
+      "video.snapshot",
+      "display.eyes"
+    ],
+    "profile_expires": "2027-13-45"
+  }
+}

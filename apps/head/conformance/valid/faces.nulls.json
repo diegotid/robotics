@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "type": "faces",
+  "seq": 17,
+  "t": 1234567890,
+  "body": {
+    "t_capture": 1234567890,
+    "frame": {
+      "w": 640,
+      "h": 480
+    },
+    "faces": [
+      {
+        "track_id": 0,
+        "box": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "yaw_deg": null,
+        "roll_deg": null,
+        "confidence": null
+      },
+      {
+        "track_id": 1,
+        "box": {
+          "x": 0.1,
+          "y": 0.1,
+          "w": 0.1,
+          "h": 0.1
+        }
+      }
+    ]
+  }
+}

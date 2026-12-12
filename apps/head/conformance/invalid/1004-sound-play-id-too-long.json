@@ -1,0 +1,9 @@
+{
+  "v": 1,
+  "type": "sound.play",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "id": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "tts.playout",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "utterance": 1,
+    "started_at": 1234567890,
+    "ended_at": null,
+    "underruns": -1,
+    "cancelled": false
+  }
+}

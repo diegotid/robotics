@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "type": "clock.set",
+  "seq": 8,
+  "t": 1234567890,
+  "body": {
+    "offset_us": -1234567,
+    "rtt_ms": 3.4,
+    "error_ms": 1.7
+  }
+}

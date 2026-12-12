@@ -1,0 +1,11 @@
+{
+  "v": 1,
+  "type": "error",
+  "seq": 12,
+  "t": 1234567890,
+  "re": 40,
+  "body": {
+    "code": 1004,
+    "message": "yaw_deg out of range"
+  }
+}

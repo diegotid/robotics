@@ -1,0 +1,13 @@
+{
+  "v": 1,
+  "type": "mouth.track",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "utterance": 4294967296,
+    "start_at": 1234567890,
+    "levels": [
+      0.1
+    ]
+  }
+}

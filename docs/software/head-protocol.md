@@ -2,7 +2,7 @@
 
 Normative specification of the link between the iPhone head app and `head_bridge` (Mac now, onboard SBC later). It makes the message list of [`iphone-head-sensors.md`](../design/iphone-head-sensors.md#9-app-robot-interface-and-phased-plan) precise: units, ranges, sequences, errors and versioning. The machine-readable version of the JSON messages is [`head-protocol.schema.json`](head-protocol.schema.json); if this document and the schema disagree, fix both in the same change.
 
-**Status:** draft 1, not implemented. **Date:** 12 December 2026. Changes before the first implementation are free; after it, follow [Versioning](#versioning).
+**Status:** draft 1. Implementations in progress: [`HeadCore`](../../apps/head/HeadCore/README.md) (Swift, app side), [`head_bridge`](../../apps/head-bridge/README.md) (Python, bridge side and phone simulator), both tested against the shared [conformance corpus](../../apps/head/conformance/README.md), which also lists the points this draft leaves open. **Date:** 12 December 2026. Changes before the first implementation are free; after it, follow [Versioning](#versioning).
 
 The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 2119.
 

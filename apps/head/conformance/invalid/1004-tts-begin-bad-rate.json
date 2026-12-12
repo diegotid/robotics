@@ -1,0 +1,12 @@
+{
+  "v": 1,
+  "type": "tts.begin",
+  "seq": 1,
+  "t": 1234567890,
+  "body": {
+    "utterance": 1,
+    "sample_rate": 44100,
+    "channels": 1,
+    "format": "s16le"
+  }
+}
