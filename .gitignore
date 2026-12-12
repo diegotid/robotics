@@ -1,0 +1,8 @@
+# Copias de seguridad de Blender y temporales
+*.blend1
+*.blend2
+__pycache__/
+.DS_Store
+
+# Local copy with prices (not tracked by Git)
+docs/platform/bom-prices.md
