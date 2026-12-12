@@ -126,9 +126,9 @@ Block B subtotal by variant: **T ~€155–300**, **M ~€465–650**, **E ~€5
 
 | Item | Candidate | Qty | € | Notes |
 | --- | --- | --- | --- | --- |
-| Microphones | ReSpeaker XVF3800 USB, 4-mic array | 1 | 56–72 | Echo cancellation; check VAT, stock and Linux ARM compatibility. Optional if audio goes through the Android |
+| Microphones | ReSpeaker XVF3800 USB, 4-mic array | 1 | 56–72 | Echo cancellation; check VAT, stock and Linux ARM compatibility. Optional: audio goes through the iPhone 7; buy only if the H1 echo test fails (see [`phases.md`](phases.md)) |
 | Speaker | USB or amplifier of ≥ 3 W | 1 | 15–30 | Do not buy until the iPhone 7 speaker has been tested; without it there is no front grille. See `multi-screen-head.md` and `bom.md` (totals without C1 and C2) |
-| Screen | Recycled Android (≥ 9, 6–7", ≤ 250–300 g); or a 5–7" display | 1–2 | 0–70 | Kotlin app with WebView in kiosk mode; see [`android-face.md`](../design/android-face.md) |
+| Screen | iPhone 7 and iPhone 6s already owned (native Swift app, supervised Single App Mode); alternatives: a recycled Android (≥ 9, 6–7", ≤ 250–300 g) or a 5–7" display | 1–2 | 0–70 | See [`iphone-head-sensors.md`](../design/iphone-head-sensors.md); Android alternative in [`android-face.md`](../design/android-face.md) |
 | Tilt (optional) | One tilt servo; the base provides horizontal rotation | 1 | 10–20 | To follow the speaker with the face |
 | Head frame | Printed by a service, with cable channel | 1 | 15–40 | Own printer (~€150–250) only if many parts are needed; see `bom.md` (C9) |
 | Physical buttons | "Stop" and "Talk", clearly visible | 2 | 5–10 | Microphone off unless pressed |

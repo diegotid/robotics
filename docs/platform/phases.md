@@ -1,8 +1,8 @@
 # Phases of the custom base
 
-Roadmap for building the platform described in [`custom-base.md`](custom-base.md). Each phase has a measurable acceptance criterion and a purchase gate: no hardware from the next block is bought until the gate is met. The privacy and stop decisions of [`microduck.md`](../earlier-options/microduck.md) and [`rolling.md`](../earlier-options/rolling.md) apply to all phases.
+Roadmap for building the platform described in [`custom-base.md`](custom-base.md). Each phase has a measurable acceptance criterion and a purchase gate: no hardware from the next block is bought until the gate is met. The privacy and stop decisions of [`microduck.md`](../earlier-options/microduck.md) and [`rolling.md`](../earlier-options/rolling.md) apply to all phases. The head app on two reused iPhones (eyes, microphone, voice) runs as a parallel **track H** from the start; its design is in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md).
 
-**Status:** proposal. No phase started. Phase 0 is defined in `rolling.md`; here it is only linked.
+**Status:** proposal. No phase started. Phase 0 is defined in `rolling.md`; here it is only linked. Updated on 12 December 2026 to bring the iPhone head forward (track H) and replace the Android plan.
 
 ## Overview
 
@@ -10,18 +10,19 @@ Roadmap for building the platform described in [`custom-base.md`](custom-base.md
 | --- | --- | --- | --- |
 | 0 | Sound game on the Mac | None | Already defined in `rolling.md` |
 | 1 | Simulation of the base and the route | None | — |
+| H | Head app on the bench: eye that listens, voice, optional second eye (parallel track) | None (iPhones owned; paid developer account) | — |
 | 2 | Physical base with safe stop | Block A | Phase 1 results and home route measured |
 | 3 | Map and navigation of one route | Block B | Phase 2 base stable and repeatable |
-| 4 | Head and voice | Block C | Phase 0 approved in real use |
+| 4 | Mounted head and voice | Block C (reduced) | Phase 0 approved in real use and H1 passed |
 | 5 | Dock and autonomous charging | Block D | Reliable navigation and charging validated under supervision |
 | 6 | Memory and context | None | Phases 3 and 4 working |
 | 7 | Training and manipulation (optional) | GPU and arm | A measurable problem that justifies it |
 
-Phases 0 and 1 can run in parallel. From phase 2 on, the order matters.
+Phases 0 and 1 and track H can run in parallel. Track H fills the waiting time of the block A shipments and of the simulation. From phase 2 on, the order of the base phases matters; track H stops at H1 (or H2) until the base exists.
 
 ## Phase 0 · Sound game on the Mac
 
-Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [`microduck.md`](../earlier-options/microduck.md) (phase 0). It is not duplicated here. This roadmap assumes that its result informs the type of activation signal and the sound response.
+Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [`microduck.md`](../earlier-options/microduck.md) (phase 0). It is not duplicated here. This roadmap assumes that its result informs the type of activation signal and the sound response. Once H1 exists, repeat the sound-latency measurement with the iPhone speaker and microphone, since that is the hardware the robot will use; phase 0 stays the acceptance reference and H1 only improves it.
 
 ## Phase 1 · Simulation of the base and the route
 
@@ -32,6 +33,41 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 - Also simulate the host–robot link of variant T (delays of 50–200 ms, jitter and drops of 1–5 s) and check that the local stop acts.
 - **Acceptance:** the simulated robot reaches the corner, stops in front of an obstacle and stops if the command link drops, even with the simulated delay. Record the CPU load of Nav2 and SLAM, to decide between variants T, M and E of [`custom-base.md`](custom-base.md). No hardware, no internet at runtime.
 - **Result to measure:** whether the Mac works as a simulation environment and as a ROS 2 host (discovery over WiFi from Docker), or whether native Linux is needed.
+
+## Track H · Head app on the bench (parallel to phases 0–2)
+
+Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face detection, microphone, speaker) and, optionally, the iPhone 6s (second eye, no sound). Full design and risks in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md) (sections 6 and 9); message protocol in [`head-protocol.md`](../software/head-protocol.md), used from H1 through phase 4. H0–H2 here correspond to phases 0–2 of the design document. No robot and no purchases are needed: the iPhones, the paid Apple developer account and the iMac with Xcode 26.3 are already available.
+
+**Time box:** two weeks for H0 + H1. If exceeded, cut scope; do not extend, so the base phases are not delayed.
+
+**Battery precaution before long bench sessions:** check *Battery Health*, supervise while charging, and replace a degraded battery before leaving a phone plugged in unattended. Replacement batteries are a safety item, not block C, and can be bought during this track.
+
+### H0 · Tooling (½ day)
+
+- Release the iPhone 6s from its Apple Account by legitimate routes only (see risk 9b in the design). H0 and H1 can start with the iPhone 7 alone.
+- Xcode 26.3 on the iMac (macOS 15.8.3), with automatic macOS updates off. The MacBook Pro keeps the bridge, STT, LLM, TTS and ROS 2.
+- Empty Swift app, iOS 15 target, installed on each phone.
+- **Acceptance:** the app opens after unplugging the cable and after a phone restart; a breakpoint is hit on each phone; the profile expiry date is recorded. No H1 work until this passes.
+
+### H1 · The eye that listens (iPhone 7, bench)
+
+- Full-screen eye that follows faces detected on the phone; only metadata leaves the phone, not video.
+- Microphone opened from a key on the Mac (the "Talk" button replaces it in phase 4), PCM to STT on the Mac, TTS audio back; heartbeat with battery and thermal state.
+- Preloaded game sounds from phase 0, played locally by the app.
+- **Acceptance:**
+  - the pupil follows a face with < 150 ms p95, measured by filming at 240 fps;
+  - local sound < 300 ms after the event;
+  - with the robot speaking and the microphone open, the STT does not transcribe its own voice in a 5-minute test; if it does, plan B (XVF3800 + speaker, C1 and C2) is bought;
+  - 2 h plugged in with no `thermalState ≥ serious` and no crash;
+  - reconnection < 5 s after cutting Wi-Fi.
+
+### H2 · Two eyes (optional, iPhone 6s)
+
+- Blink and gaze synchronized across both phones with the common clock.
+- **Acceptance:** blink offset ≤ 1 frame (16.7 ms) in 240 fps video over 50 repetitions over Wi-Fi.
+- If H1 used up the time box, defer H2 until phase 3.
+
+**Out of scope for track H:** mounting in the head, calibration, supervised Single App Mode, debug video (WebRTC), USB link and hysteresis charging. They belong to phase 4 and later.
 
 ## Phase 2 · Physical base with safe stop
 
@@ -56,13 +92,17 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 - **Acceptance:** it reaches the agreed point, stops at a prudent distance, and if it loses orientation, meets an obstacle, a command expires or the connection drops, it **stops instead of insisting**. An edge sensor stops the movement at a simulated drop using a test gap. Ten consecutive runs with the success rate recorded.
 - **Condition:** without edge sensors installed and tested, autonomous movement is not enabled.
 
-## Phase 4 · Head and voice
+## Phase 4 · Mounted head and voice
 
-- Purchases of **block C**. Face as a full-screen web page, fed by rosbridge with states: idle, listening, speaking, gaze. It runs on a recycled Android with a Kotlin app in kiosk mode (see `android-face.md`); the minimal test in that document comes before the purchases of C1 and C2.
-- Microphone off by default; it is activated with the "Talk" button. Local STT (for example whisper.cpp), local TTS (Piper or another Spanish voice that sounds good) and local LLM with the measurements from `microduck.md` (phase 1).
+- **Prerequisite:** H1 passed. The app already exists; this phase puts it in the robot.
+- Purchases of **block C**, reduced: head power with a charge switch per phone (C7), buttons (C5), frame (C8), and tilt servo and mouth if wanted (C4, C6). The microphone array and external speaker (C1, C2) are bought only if H1 failed the echo test. No Android is bought; the screens are the owned iPhones (C3).
+- Eyes: iPhone 7 (master) and iPhone 6s (screen only) with the native Swift app, in supervised Single App Mode. The app is the WebSocket server (Bonjour); `head_bridge` on the Mac, later on the onboard computer, is the client and publishes to ROS 2. Face states: idle, listening, speaking, gaze. This replaces the Android + rosbridge plan of [`android-face.md`](../design/android-face.md), which stays as an alternative.
+- Mounting and system work: phones in the printed head, intrinsic and extrinsic calibration, charging between 40 % and 80 % controlled by the robot, and the thermal ladder in the app (design sections 5 and 7).
+- Microphone off by default; it is activated with the "Talk" button, and the app closes it after 15 s even if the host does not. Local STT (for example whisper.cpp), local TTS (Piper or another Spanish voice that sounds good) and local LLM with the measurements from `microduck.md` (phase 1).
 - Agent interface with allowed actions: `go_to(place)`, `say`, `sound`, `stop`. The agent never publishes speeds. Web search results, if enabled, are untrusted data and cannot order actions.
 - The immediate sound response does not wait for the model.
 - **Acceptance:** the immediate sound is heard in < 300 ms from activation (measured as described in `rolling.md`); the model's first sentence is measured separately; without internet, the game and the prepared phrases remain available; with the LLM down, there is no silence and no unexpected movement.
+- **Acceptance (mounted head):** after a phone restart the app comes back on its own; extrinsic calibration error < 1° rotation and < 5 mm translation; 8 h in a row without intervention; if the bridge disappears for 3 s, the eyes go to the safe state with the microphone closed.
 
 ## Phase 5 · Dock and autonomous charging
 
@@ -92,7 +132,8 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 | --- | --- |
 | Block A | Phase 1 has produced results; the home route is measured (thresholds, widths, drops); `bom.md` lists candidates with reviewed datasheets |
 | Block B | Phase 2 meets all its criteria; the compute variant has been chosen with data; current prices have been looked up on the day of purchase |
-| Block C | Phase 0 has been tested in real use and it is known which activation is comfortable |
+| Block C | Phase 0 has been tested in real use and it is known which activation is comfortable; H1 has passed. Buy only what H1 showed is needed: C1 and C2 only if the echo test failed |
+| iPhone replacement batteries | A safety item, not block C: can be bought during track H, after checking *Battery Health* |
 | Block D | Phase 3 is reliable; manual charging is validated under supervision |
 | GPU and arm | There is a measurable problem in phase 7, or a declared learning lab with a classical baseline already measured and a spending cap |
 
@@ -103,6 +144,11 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 - **WiFi link (variant T):** the robot depends on the WLAN and the host; measure latency and jitter on the real route and do not extend autonomy until the local stop has been tested with drops.
 - **Scope:** each phase ends with a simple demonstration. If a phase grows, it is split; the next one is not anticipated.
 - **Electrical safety:** charging batteries at home requires a BMS, fuse, suitable chemistry and supervision before any unattended use.
+- **Frozen iOS toolchain (track H):** Xcode 27 does not debug iOS 15. Keep the iMac on macOS 15 or 26 with automatic updates off; if it upgrades or is retired, the fallbacks are in the design (section 6).
+- **Old iPhone batteries:** ten-year-old cells inside a printed head are a fire and swelling risk. Check health, replace, and limit charging to 40–80 % before mounting.
+- **Yearly signing expiry:** with the paid account the app stops opening after about a year. Put the renewal date in the calendar a month ahead.
+- **Echo cancellation:** it decides whether C1 and C2 are needed. Measure it in H1, before the block C purchase.
+- **iPhone 6s account lock:** if it cannot be released, run the head with one phone and defer H2 (design risk 9b).
 
 ## First task for Codex (phase 1)
 
