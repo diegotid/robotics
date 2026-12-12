@@ -60,17 +60,17 @@ In all three, the microcontroller keeps the watchdog, the bumper, the edge senso
 
 | Ref | Item | Candidate | Qty | Verify on datasheet |
 | --- | --- | --- | --- | --- |
-| C1 | Microphones | ReSpeaker XVF3800 USB 4-mic array | 1 | Stock, Linux ARM compatibility. **Becomes optional** if audio goes through the Android (see [`android-face.md`](../design/android-face.md)); decide after measuring echo |
+| C1 | Microphones | ReSpeaker XVF3800 USB 4-mic array | 1 | Stock, Linux ARM compatibility. **Becomes optional**: audio goes through the iPhone 7 (see [`iphone-head-sensors.md`](../design/iphone-head-sensors.md)); buy only if the H1 echo test fails (track H in [`phases.md`](phases.md)) |
 | C2 | Speaker | USB or amplifier of ≥ 3 W | 1 | Noise level, voltage. **Do not buy** until the iPhone 7 speaker has been tested: audio comes out of the phone and an external speaker breaks its echo reference unless the XVF3800 (C1) is used. Without it, the front grille of the body is not printed |
-| C3 | Screen | iPhone 7 and iPhone 6 already owned (138 × 67 mm), or a recycled Android (≥ 9, ≤ 250–300 g, no MDM); or a 5–7" display | 1–2 | Inventory and criteria in [`android-face.md`](../design/android-face.md); geometry in [`multi-screen-head.md`](../design/multi-screen-head.md) |
-| C4 | Tilt (optional) | A tilt servo with enough torque for the head (≤ 300 g); the base provides horizontal rotation (see [`android-face.md`](../design/android-face.md)) | 1 | Torque of ~5 kg·cm or more (E) against a head of ~0.4 kg; ±20° travel (see [`multi-screen-head.md`](../design/multi-screen-head.md)) |
+| C3 | Screen | iPhone 7 and iPhone 6s already owned (138 × 67 mm; the 6s must first be released from its Apple Account and updated to iOS 15.8.x), or a recycled Android (≥ 9, ≤ 250–300 g, no MDM); or a 5–7" display | 1–2 | Roles and setup in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md); geometry in [`multi-screen-head.md`](../design/multi-screen-head.md); battery health of both phones to check (replace batteries before mounting) |
+| C4 | Tilt (optional) | A tilt servo with enough torque for the head (≤ 300 g); the base provides horizontal rotation (see [`android-face.md`](../design/android-face.md)) | 1 | Torque of ~5 kg·cm or more (E) against a head of ~0.42 kg; ±20° travel (see [`multi-screen-head.md`](../design/multi-screen-head.md)) |
 | C5 | Physical buttons | "Stop" and "Talk" | 2 | — |
 | C6 | Mouth (optional) | 128 × 32 mm LED matrix (four 8 × 8 modules, 32 × 8 LEDs) with MAX7219 or similar; it needs that width to cover the Home buttons ([`multi-screen-head.md`](../design/multi-screen-head.md)) | 1 | Voltage, brightness, controller and power; 4-in-1 module of 128 × 32 mm |
-| C7 | Head power | Dedicated 5 V step-down with 2–3 USB outputs (≈ 4–6 A in total with two phones and the mouth) and flexible USB-C cables with strain relief | 1 | Real current (measure consumption), cables suited to flexing, outside the Pi USB ports |
+| C7 | Head power | Dedicated 5 V step-down with 2–3 USB outputs (≈ 4–6 A in total with two phones and the mouth), **Apple charge signaling** (or auto-detect) on each phone output, **one charge switch per phone** (MOSFET or load switch) commanded by the SBC to keep the batteries between 40 and 80 %, and flexible angled low-profile Lightning cables with strain relief | 1 | Real current (measure consumption), that the phones draw full current with the chosen signaling, switch rating, cables suited to flexing, outside the Pi USB ports |
 | C8 | Head frame | Spine with three branches and a half-tube cap with two slots and a 10 mm visor (or two visors), printed by a service (PETG or ASA/ABS), with a lower tray of two brackets per phone (leaves the Lightning port, speaker and microphone free) and a cable channel; plus a detachable connector | 1 | Quote the same STL with several print services and add shipping. Plan for 2–3 iterations |
 | C9 | 3D printer (optional, alternative to C8) | Bambu Lab A1 mini | 1 | Print volume (~180 mm per side, verify), PETG yes; ASA/ABS need an enclosed chamber |
 
-In the "two eyes and a mouth" architecture, C3 becomes 2 reused phones and C6 replaces a third phone. C4 and C6 are optional. If audio goes through the Android, C1 and C2 are not needed. The 12 V→5 V converter of A10 is sized for the SBC, not for the head.
+In the "two eyes and a mouth" architecture, C3 becomes 2 reused phones and C6 replaces a third phone. C4 and C6 are optional. If audio goes through the iPhone 7 (current design), C1 and C2 are not needed. The 12 V→5 V converter of A10 is sized for the SBC, not for the head.
 
 ## Block D · Dock (phase 5)
 
@@ -94,7 +94,7 @@ Shipping, customs, the arm and a new host are outside this list. Do not buy a ho
 - BMS compatibility, cutoff voltage and charger of the chosen LiFePO4 pack.
 - Shipping and stock of the ReSpeaker and the Jetson.
 - ROS 2 Jazzy compatibility with the chosen board (on Jetson, with JetPack 7.2) and with the LD19 lidar driver.
-- Android head (see [`android-face.md`](../design/android-face.md)): real echo of the phone versus the XVF3800 and iPhone 7 volume in a room (they decide whether C1 and C2 are bought), `device owner` on each candidate model, and measured weight and consumption of the phones.
+- iPhone head (see [`iphone-head-sensors.md`](../design/iphone-head-sensors.md)): real echo cancellation and volume of the iPhone 7 in a room (they decide whether C1 and C2 are bought), battery health of both phones, and measured weight and consumption of the phones.
 - Controller and datasheet of the LED matrix (C6) and of the head step-down (C7); both are estimates without a datasheet.
 - That the host can talk ROS 2 over the network: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over WiFi. Try rmw_zenoh, a DDS discovery server or a bridged-network VM before buying block B.
 

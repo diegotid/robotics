@@ -23,9 +23,9 @@ With d = distance of the global CM behind the axle and h = height of the global 
 | Item | Value | Source |
 | --- | --- | --- |
 | Base | 3.5 kg, CM at z = 100 mm | `multi-screen-head.md` |
-| Head | ~0.4 kg, CM at z ≈ 311 mm and ~28 mm in front of the axis | `multi-screen-head.md` |
+| Head | ~0.4 kg (365–415 g with the iPhone 6s; the figures below use 0.4 kg and change by less than 1 mm), CM at z ≈ 311 mm and ~28 mm in front of the axis | `multi-screen-head.md` |
 | Global CM | z ≈ 122 mm | `multi-screen-head.md` |
-| Total height | 397.2 mm | `multi-screen-head.md` |
+| Total height | 397.3 mm | `multi-screen-head.md` |
 | Mass target | ≤ 5 kg | `multi-screen-head.md` |
 
 ## Reading

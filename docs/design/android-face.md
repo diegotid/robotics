@@ -1,6 +1,6 @@
 # Robot face: a recycled Android as the head
 
-Status: preliminary design, **not tested on hardware**. Date: 11 December 2026. Complements [`playbook-screen.md`](../decisions/playbook-screen.md). Context: [`custom-base.md`](../platform/custom-base.md) (block C) and [`bom.md`](../platform/bom.md) (C1, C2, C3).
+Status: preliminary design, **not tested on hardware**. Date: 11 December 2026. **Note of 12 December 2026:** the head now uses two iPhones (iPhone 7 and iPhone 6s), designed in [`iphone-head-sensors.md`](iphone-head-sensors.md); this document remains the reference for the Android alternative and for the general criteria. Complements [`playbook-screen.md`](../decisions/playbook-screen.md). Context: [`custom-base.md`](../platform/custom-base.md) (block C) and [`bom.md`](../platform/bom.md) (C1, C2, C3).
 
 ## Decision
 
@@ -128,25 +128,25 @@ Status: preliminary design, not printed or tested. Printing is outsourced to a s
 
 Frame test: weigh the assembly, check that the tilt range does not strain the bundle, and repeat flex cycles (for example hundreds of cycles; starting value) before accepting it.
 
-## Alternative: iPhone 6 and iPhone 7
+## Alternative: iPhone 6s and iPhone 7
 
-Status: preliminary assessment, untested. Size data confirmed by search; the rest is from memory and must be verified.
+Status: **this alternative became the current path** and is designed in detail in [`iphone-head-sensors.md`](iphone-head-sensors.md), which takes precedence over this summary. The second phone is an iPhone 6s, not the iPhone 6 assessed first.
 
-| Aspect | iPhone 6 | iPhone 7 |
+| Aspect | iPhone 6s | iPhone 7 |
 | --- | --- | --- |
-| Size and weight | 138.1 × 67.0 × 6.9 mm, 129 g | 138.3 × 67.1 × 7.1 mm, 138 g |
-| Maximum iOS (unverified) | 12.5.x | 15.8.x |
-| Front camera (unverified) | 1.2 MP | 7 MP |
-| Speakers (unverified) | mono | stereo |
-| Optimized charging | no (iOS 12) | yes (iOS 13 or later) |
-| Development tooling | risk: debugging on iOS 12 with current Xcode is doubtful; an older Xcode may be needed | Current Xcode |
+| Size and weight | 138.3 × 67.1 × 7.1 mm, 143 g | 138.3 × 67.1 × 7.1 mm, 138 g |
+| Maximum iOS | 15.8.x (the unit is on 14.4 and must be updated) | 15.8.x (the unit is on 15.8.8) |
+| Front camera | 5 MP, 720p video | 7 MP, 1080p video |
+| Hardware HEVC encoding | no (H.264 only) | yes |
+| Speakers | mono | stereo |
+| Development tooling | Xcode 26.3 on an iMac with macOS 15 (Xcode 27 does not debug iOS 15) | same |
 
-- **Proposed role:** iPhone 7 as audio and camera master; iPhone 6 only as a screen.
-- **Native app:** Swift/UIKit in Xcode on the Mac. SwiftUI does not run on iOS 12. Echo: `AVAudioSession` in `voiceChat` mode (unverified).
-- **Signing:** with a free account, the app expires in about 7 days (unverified); for continuous use the paid account is advisable (roughly USD 100 per year, unverified).
-- **Kiosk mode:** there is no Lock Task. Guided Access (triggered by triple-pressing Home) or supervised mode with Apple Configurator (erases the device). With the Home button hidden behind the mouth, see `multi-screen-head.md`.
-- **Link with the robot:** USB tethering requires a mobile plan; try `usbmuxd`/`iproxy` from the Pi or use the WLAN.
-- **Battery:** almost ten years old; check condition and swelling before charging.
+- **Role:** iPhone 7 as audio and camera master; iPhone 6s only as a screen, muted and with its microphone off.
+- **Native app:** Swift in Xcode 26.3, iOS 15 deployment target (SwiftUI and UIKit both available). Echo: `AVAudioEngine` with voice processing, all sounds through the same engine.
+- **Signing:** paid Apple Developer Program (decided); profiles last about a year.
+- **Kiosk mode:** supervised Single App Mode from Apple Configurator (decided); Guided Access only on the bench.
+- **Link with the robot:** WebSocket over the WLAN now; `usbmuxd` over the Lightning cable from the SBC later. USB tethering requires a mobile plan.
+- **Battery:** almost ten years old; check health and swelling, and replace before mounting.
 
 ## Device selection
 

@@ -10,10 +10,10 @@ Usage (from the renders/blender folder):
     ... -- --expressions        also render head close-ups with all the expressions
                                 (robot_face_<name>.png and the sheet robot_expressions.png)
     ... -- --only-expressions   only the expression close-ups
-    ... -- --no-visors         head without visors (total height 391.2 mm instead of 397.2)
+    ... -- --no-visors         head without visors (total height 391.3 mm instead of 397.3)
     ... -- --grille             add the speaker grille on the body (off by default: audio comes from the iPhone 7)
     ... -- --axle-x N          X position of the drive axle in mm (default 60; 0 = previous position)
-    ... -- --cap               half-tube cap with 2 slots and a 10 mm brim, instead of the visors (397.1 mm)
+    ... -- --cap               half-tube cap with 2 slots and a 10 mm brim, instead of the visors (397.25 mm)
 Expressions: happy, sad, surprise, sleepy, wink, listening, angry.
 Three-screen head (two phone-eyes and an LED matrix as the mouth): see docs/design/multi-screen-head.md.
 
@@ -48,7 +48,7 @@ def arg_value(name, default=None):
 
 
 EXPR_MAIN = arg_value("--expression", "happy")
-NO_VISORS = "--no-visors" in ARGS          # test of the head without visors (height 391.2 mm)
+NO_VISORS = "--no-visors" in ARGS          # test of the head without visors (height 391.3 mm)
 CAP = "--cap" in ARGS                        # cap with 2 slots over the phones (replaces the visors)
 # Drive axle 60 mm ahead of the global CoM (x = 0) per docs/design/tip-over-stability.md; the caster wheel
 # sits at x = -110. With --axle-x 0 the previous position is restored.
@@ -606,31 +606,31 @@ def tread_ribs(name, sgn, mat, y_a, y_b, n_ribs=36):
 
 # ----------------------------------------------------------------------------
 # Three-screen head with three branches of the main frame (Wall-E style): two phone-eyes
-# upright (iPhone 7 and 6, 138 x 67 mm) and a 128 x 32 mm LED matrix as the mouth, 20 mm in
+# upright (iPhone 7 and 6s, 138.3 x 67.1 mm) and a 128 x 32 mm LED matrix as the mouth, 20 mm in
 # front of the screens and in front of the Home buttons. The main frame (spine) is the only
 # part that tilts; the horizontal rotation is done by the base. Each phone has a visor that wraps
 # around its upper corners and drops 10 mm. See docs/design/multi-screen-head.md.
-# Phone measurements: placeholder; measure the real ones.
+# Phone measurements: Apple specifications of the iPhone 6s and 7 (identical outline); measure the real ones.
 # ----------------------------------------------------------------------------
 AXIS_Z = 224.0                             # tilt axis, at the level of the body lid
-PH_W, PH_H, PH_T = 67.0, 138.2, 7.0        # iPhone 6/7: ~67 x 138 x 7 mm
-PH_Y = 53.5                                # center of each phone in Y (40 mm between them)
+PH_W, PH_H, PH_T = 67.1, 138.3, 7.1        # iPhone 6s and 7: 67.1 x 138.3 x 7.1 mm
+PH_Y = 20.0 + PH_W / 2                     # 53.55: center of each phone in Y (40 mm between them)
 PH_X0 = 26.0                               # rear face of the phone
-PH_X1 = PH_X0 + PH_T                       # 33.0: plane of the screens
+PH_X1 = PH_X0 + PH_T                       # 33.1: plane of the screens
 HEAD_ZB = 253.0                            # lower edge of the phones
 HEAD_ZC = HEAD_ZB + PH_H / 2               # vertical center of the phones
-HEAD_ZT = HEAD_ZB + PH_H                   # upper edge of the phones (391.2)
+HEAD_ZT = HEAD_ZB + PH_H                   # upper edge of the phones (391.3)
 VIS_T, VIS_DROP = 6.0, 10.0                # visor: thickness and side drop
 VIS_X0, VIS_X1 = PH_X0 - 2.0, PH_X1 + 19.0
 CAP_CLR, CAP_WALL, CAP_LIP_X = 0.2, 2.0, 2.0   # cap: clearance, wall and front lip thickness
 CAP_DEPTH, CAP_LIP_H = 8.0, 4.0                 # slot depth and front lip height
 CAP_BRIM, CAP_BRIM_T = 10.0, 2.0                # brim: overhang in front of the tube and thickness
 if CAP:
-    VIS_ZTOP = HEAD_ZT + CAP_CLR + (PH_T + 2 * CAP_CLR + 2 * CAP_WALL) / 2   # with cap: 397.1
+    VIS_ZTOP = HEAD_ZT + CAP_CLR + (PH_T + 2 * CAP_CLR + 2 * CAP_WALL) / 2   # with cap: 397.25
 elif NO_VISORS:
-    VIS_ZTOP = HEAD_ZT                          # without visors: 391.2
+    VIS_ZTOP = HEAD_ZT                          # without visors: 391.3
 else:
-    VIS_ZTOP = HEAD_ZT + VIS_T                  # with visors: 397.2
+    VIS_ZTOP = HEAD_ZT + VIS_T                  # with visors: 397.3
 SCR_W, SCR_H = 58.5, 104.0                 # active area of 4.7"
 X_FACE = PH_X1 + 0.4                       # plane where the eyes are drawn
 EYE_ZC = 328.0                             # center of the eyes within the visible area
@@ -959,11 +959,11 @@ EXPECT = {
     "lidar band z130-160": (["lidar_window"], (-140, 140, -140, 140, 130, 160)),
     "neck Ø60, z224-248": (["neck"], (-30, 30, -30, 30, 224, 248)),
     "frame spine 20x20, z248-340": (["head_spine"], (-10, 10, -10, 10, 248, 340)),
-    "eye phone +Y 67x138x7": (["phone_L"], (26, 33, 20, 87, 253, 391.2)),
-    "eye phone -Y 67x138x7": (["phone_R"], (26, 33, -87, -20, 253, 391.2)),
-    "visor +Y (6 mm bar)": (["visor_L"], (24, 52, 18.6, 89.4, 391.2, 397.2)),
-    "visor -Y (6 mm bar)": (["visor_R"], (24, 52, -89.4, -18.6, 391.2, 397.2)),
-    "mouth plate 128x32, z248-280": (["mouth_pcb"], (45, 53, -64, 64, 248, 280)),
+    "eye phone +Y 67.1x138.3x7.1": (["phone_L"], (26, 33.1, 20, 87.1, 253, 391.3)),
+    "eye phone -Y 67.1x138.3x7.1": (["phone_R"], (26, 33.1, -87.1, -20, 253, 391.3)),
+    "visor +Y (6 mm bar)": (["visor_L"], (24, 52.1, 18.6, 89.5, 391.3, 397.3)),
+    "visor -Y (6 mm bar)": (["visor_R"], (24, 52.1, -89.5, -18.6, 391.3, 397.3)),
+    "mouth plate 128x32, z248-280": (["mouth_pcb"], (45.1, 53.1, -64, 64, 248, 280)),
 }
 
 
@@ -973,7 +973,7 @@ if NO_VISORS or CAP:
 if CAP:
     EXPECT["cap: half tube and brim"] = (
         ["cap_tube", "cap_end_L", "cap_end_R", "cap_brim"],
-        (23.8, 45.2, -89.2, 89.2, 383.2, 397.1))
+        (23.8, 45.3, -89.3, 89.3, 383.3, 397.25))
 
 
 def bbox_mm(names):
