@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A · Anillo</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#efece6;font-family:Inter,system-ui,sans-serif;color:#1f2328}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#efece6">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Front render of the ring shell" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="gA" x1="0" x2="1">
+        <stop offset="0" stop-color="#b9b3a6"/>
+        <stop offset="0.35" stop-color="#ece8df"/>
+        <stop offset="0.7" stop-color="#d4cec2"/>
+        <stop offset="1" stop-color="#8f897d"/>
+      </linearGradient>
+      <linearGradient id="gBase" x1="0" x2="1">
+        <stop offset="0" stop-color="#1b2024"/>
+        <stop offset="0.5" stop-color="#2c333a"/>
+        <stop offset="1" stop-color="#12161a"/>
+      </linearGradient>
+      <linearGradient id="gLed" x1="0" x2="1">
+        <stop offset="0" stop-color="#ffcf8a" stop-opacity="0"/>
+        <stop offset="0.5" stop-color="#ffb35c"/>
+        <stop offset="1" stop-color="#ffcf8a" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="200" cy="356" rx="150" ry="10" fill="#000" opacity="0.12"/>
+    <rect x="58" y="300" width="284" height="44" rx="10" fill="url(#gBase)"/>
+    <rect x="46" y="312" width="22" height="34" rx="6" fill="#0c0f12"/>
+    <rect x="332" y="312" width="22" height="34" rx="6" fill="#0c0f12"/>
+    <rect x="80" y="232" width="240" height="68" rx="8" fill="url(#gA)"/>
+    <ellipse cx="200" cy="232" rx="120" ry="12" fill="#f7f4ee"/>
+    <rect x="88" y="252" width="224" height="3" rx="1.5" fill="url(#gLed)"/>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#6b6358;margin:0 0 10px">Proposal A · low fidelity</p>
+    <h1 style="font-size:34px;line-height:1.1;margin:0 0 14px">Light ring</h1>
+    <p style="margin:0 0 22px;color:#4a4f57;max-width:44ch">A low matte cylinder with a strip of light on the top edge. It is the most discreet proposal: it looks like a household appliance, not a prototype.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Diameter</strong> 280 mm, same as the chassis</li>
+      <li><strong>Height</strong> 76 mm above the lid</li>
+      <li><strong>Material</strong> matte PETG, printed in two halves</li>
+      <li><strong>Light</strong> LED strip on the top</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

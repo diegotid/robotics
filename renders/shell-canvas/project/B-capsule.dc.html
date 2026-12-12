@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Capsule</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#e4e9ea;font-family:Inter,system-ui,sans-serif;color:#1d2a2e}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#e4e9ea">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Front render of the fabric capsule with a landscape opening for the phone, with dimensions" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="gC" x1="0" x2="1">
+        <stop offset="0" stop-color="#5f7a7f"/>
+        <stop offset="0.4" stop-color="#9fb6b8"/>
+        <stop offset="0.75" stop-color="#7d9699"/>
+        <stop offset="1" stop-color="#4b6367"/>
+      </linearGradient>
+      <pattern id="tela" width="6" height="6" patternUnits="userSpaceOnUse">
+        <circle cx="3" cy="3" r="1" fill="#ffffff" opacity="0.18"/>
+      </pattern>
+      <linearGradient id="gBase2" x1="0" x2="1">
+        <stop offset="0" stop-color="#202a2d"/>
+        <stop offset="0.5" stop-color="#2f3b3f"/>
+        <stop offset="1" stop-color="#151c1e"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="200" cy="356" rx="150" ry="10" fill="#000" opacity="0.12"/>
+    <rect x="58" y="300" width="284" height="44" rx="10" fill="url(#gBase2)"/>
+    <rect x="46" y="312" width="22" height="34" rx="6" fill="#0c1011"/>
+    <rect x="332" y="312" width="22" height="34" rx="6" fill="#0c1011"/>
+    <path d="M80 300 L80 250 Q80 226 104 226 L296 226 Q320 226 320 250 L320 300 Z" fill="url(#gC)"/>
+    <path d="M80 300 L80 250 Q80 226 104 226 L296 226 Q320 226 320 250 L320 300 Z" fill="url(#tela)"/>
+    <rect x="134" y="234" width="132" height="60" rx="8" fill="#0b1214"/>
+    <rect x="138" y="238" width="124" height="52" rx="6" fill="#14302f"/>
+    <circle cx="178" cy="258" r="5" fill="#7fe3d6"/>
+    <circle cx="222" cy="258" r="5" fill="#7fe3d6"/>
+    <path d="M190 272 Q200 278 210 272" fill="none" stroke="#7fe3d6" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M80 300 L80 250 Q80 226 104 226 L296 226 Q320 226 320 250 L320 300 Z" fill="none" stroke="#000" stroke-opacity="0.08"/>
+    <line x1="80" y1="362" x2="320" y2="362" stroke="#3d5256" stroke-width="1"/>
+    <line x1="80" y1="356" x2="80" y2="368" stroke="#3d5256" stroke-width="1"/>
+    <line x1="320" y1="356" x2="320" y2="368" stroke="#3d5256" stroke-width="1"/>
+    <text x="200" y="382" text-anchor="middle" font-size="12" fill="#3d5256">Ø 280 mm</text>
+    <line x1="60" y1="226" x2="60" y2="300" stroke="#3d5256" stroke-width="1"/>
+    <line x1="54" y1="226" x2="66" y2="226" stroke="#3d5256" stroke-width="1"/>
+    <line x1="54" y1="300" x2="66" y2="300" stroke="#3d5256" stroke-width="1"/>
+    <text x="46" y="266" text-anchor="middle" font-size="12" fill="#3d5256" transform="rotate(-90 46 266)">80 mm</text>
+    <text x="200" y="222" text-anchor="middle" font-size="11" fill="#3d5256">opening 150 × 72 mm (landscape)</text>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4d6b70;margin:0 0 10px">Proposal B · low fidelity</p>
+    <h1 style="font-size:34px;line-height:1.1;margin:0 0 14px">Fabric capsule</h1>
+    <p style="margin:0 0 22px;color:#3d5256;max-width:44ch">A low, rounded volume with a fabric finish. On the front, a landscape opening shows the phone with the face on its screen.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Diameter</strong> 280 mm at the base</li>
+      <li><strong>Height</strong> 80 mm above the lid</li>
+      <li><strong>Opening</strong> 150 × 72 mm for the phone in landscape</li>
+      <li><strong>Material</strong> PETG printed in parts, covered in fabric</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

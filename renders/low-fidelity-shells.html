@@ -1,0 +1,187 @@
+<title>Shells: four proposals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Four low-fidelity proposals for the upper shell of a domestic wheeled base: dome, cylinder, hexagonal prism and capsule, in isometric render with measurements.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{--bg:#f4f2ec;--panel:#fbfaf7;--fg:#1d2328;--muted:#5d6670;--line:#d8d4ca;--accent:#2f7f79;color-scheme:light}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#121518;--panel:#1a1e22;--fg:#e8e6e1;--muted:#9aa3ac;--line:#2c3339;--accent:#5fb8b0;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#121518;--panel:#1a1e22;--fg:#e8e6e1;--muted:#9aa3ac;--line:#2c3339;--accent:#5fb8b0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.kicker{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:600;margin:0 0 6px}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;font-weight:700;font-size:28px;line-height:1.15;margin:0 0 10px}
+header p{margin:0;color:var(--muted);max-width:64ch}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:28px}
+@media (max-width:720px){.grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+.card h2{font-family:"Space Grotesk",system-ui,sans-serif;font-size:18px;margin:0 0 4px}
+.card .sub{color:var(--muted);margin:0 0 10px}
+canvas{width:100%;height:auto;display:block}
+ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);margin-top:24px;max-width:72ch}
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="kicker">Low fidelity · measurements in millimeters</p>
+    <h1>Four shell proposals</h1>
+    <p>Same base, lidar and head in all of them. Only the shape of the upper shell changes; it rises from the lid (124 mm) to about 200 mm. The head and the lidar are shown for scale.</p>
+  </header>
+  <div class="grid">
+    <section class="card">
+      <h2>A · Dome</h2>
+      <p class="sub">Truncated cone in rings, soft and compact shape.</p>
+      <canvas id="cv-a" width="1120" height="800"></canvas>
+      <ul><li>Diameter at the base 280 mm, dome height 76 mm.</li><li>Narrower top: the lidar stays visible above it.</li></ul>
+    </section>
+    <section class="card">
+      <h2>B · Cylinder</h2>
+      <p class="sub">Straight cylinder with vertical wall.</p>
+      <canvas id="cv-b" width="1120" height="800"></canvas>
+      <ul><li>Diameter 280 mm, height 76 mm.</li><li>The easiest shape to print and to close with a lid.</li></ul>
+    </section>
+    <section class="card">
+      <h2>C · Hexagonal prism</h2>
+      <p class="sub">Six flat faces, geometric look.</p>
+      <canvas id="cv-c" width="1120" height="800"></canvas>
+      <ul><li>Circumscribed 280 mm, height 76 mm.</li><li>The flat faces leave room for labels or a status panel.</li></ul>
+    </section>
+    <section class="card">
+      <h2>D · Capsule</h2>
+      <p class="sub">Ellipse wider than tall, pet-like profile.</p>
+      <canvas id="cv-d" width="1120" height="800"></canvas>
+      <ul><li>Long axis 300 mm, short axis 240 mm, height 76 mm.</li><li>Longer than wide: works better with a marked front.</li></ul>
+    </section>
+  </div>
+  <p class="note">Simplified geometry with few faces, meant for choosing a shape. This is not a manufacturing drawing. The dome, cylinder and prism measurements refer to the outer wall; the wall thickness of 2–2.4 mm will be resolved in the final design.</p>
+</div>
+
+<script>
+const R=2;
+const C={chassis:'#33414d',lid:'#3f8f88',white:'#e9e4d8',black:'#202429',lidar:'#c2553f',mic:'#8f9aa6',screen:'#0c141b',shell:'#d9d3c4'};
+const LIGHT=norm([0.45,0.35,0.82]);
+function norm(v){const m=Math.hypot(v[0],v[1],v[2]);return v.map(x=>x/m);}
+
+function boxPolys(mn,mx,color){
+  const [x0,y0,z0]=mn,[x1,y1,z1]=mx;
+  const F=[
+    {n:[1,0,0],p:[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]},
+    {n:[-1,0,0],p:[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]},
+    {n:[0,1,0],p:[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]]},
+    {n:[0,-1,0],p:[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]},
+    {n:[0,0,1],p:[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]},
+    {n:[0,0,-1],p:[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]]}
+  ];
+  return F.map(f=>({pts:f.p,n:f.n,color}));
+}
+
+// General vertical cylinder/prism/ellipse: center (cx,cy), base z0, height h, radii rx, ry, N sides
+function prismPolys(cx,cy,z0,h,rx,ry,N,color,caps=true){
+  const at=(t,th)=>[cx+rx*Math.cos(th), cy+ry*Math.sin(th), z0+h*t];
+  const out=[];
+  for(let i=0;i<N;i++){
+    const a0=2*Math.PI*i/N, a1=2*Math.PI*(i+1)/N, am=(a0+a1)/2;
+    out.push({pts:[at(0,a0),at(0,a1),at(1,a1),at(1,a0)],n:[Math.cos(am),Math.sin(am),0],color});
+  }
+  if(!caps) return out;
+  const cap=(t,sg)=>{const pts=[];for(let i=0;i<N;i++)pts.push(at(t,2*Math.PI*i/N));out.push({pts,n:[0,0,sg],color});};
+  cap(0,-1); cap(1,1);
+  return out;
+}
+// Cylinder with Y axis (wheels)
+function wheelPolys(c,r,h,N,color){
+  const at=(t,th)=>[c[0]+r*Math.cos(th), c[1]+h*t, c[2]+r*Math.sin(th)];
+  const out=[];
+  for(let i=0;i<N;i++){
+    const a0=2*Math.PI*i/N,a1=2*Math.PI*(i+1)/N,am=(a0+a1)/2;
+    out.push({pts:[at(0,a0),at(0,a1),at(1,a1),at(1,a0)],n:[Math.cos(am),0,Math.sin(am)],color});
+  }
+  const cap=(t,sg)=>{const pts=[];for(let i=0;i<N;i++)pts.push(at(t,2*Math.PI*i/N));out.push({pts,n:[0,sg,0],color});};
+  cap(0,-1);cap(1,1);
+  return out;
+}
+
+const BASE=[
+  ()=>prismPolys(0,0,50,70,140,140,16,C.chassis),          // chassis
+  ()=>prismPolys(0,0,120,4,140,140,16,C.lid),            // lid
+  ()=>boxPolys([138,-80,60],[152,80,110],C.white),       // bumper
+  ()=>wheelPolys([0,143,45],45,30,16,C.black),
+  ()=>wheelPolys([0,-173,45],45,30,16,C.black),
+  ()=>prismPolys(-110,0,0,50,15,15,10,C.black),           // caster wheel
+  ()=>prismPolys(-95,0,124,40,20,20,12,C.lidar),          // lidar
+  ()=>prismPolys(-25,0,124,10,35,35,12,C.mic),            // microphones
+  ()=>prismPolys(50,0,124,86,25,25,10,C.chassis),          // head column
+  ()=>boxPolys([35,-85,205],[65,85,315],C.white),        // head
+  ()=>boxPolys([65,-70,215],[66.5,70,305],C.screen)     // screen
+];
+
+// Shells: each variant returns polygons (height from 124 to 200)
+const SHELLS={
+  a:()=>[ // dome in rings (open walls, no caps)
+    ...prismPolys(0,0,124,20,140,140,12,C.shell,false),
+    ...prismPolys(0,0,144,20,120,120,12,C.shell,false),
+    ...prismPolys(0,0,164,20,90,90,12,C.shell,false),
+    ...prismPolys(0,0,184,16,50,50,12,C.shell,false)
+  ],
+  b:()=>prismPolys(0,0,124,76,140,140,12,C.shell,false),
+  c:()=>prismPolys(0,0,124,76,140,140,6,C.shell,false),
+  d:()=>prismPolys(0,0,124,76,150,120,12,C.shell,false)
+};
+
+function allFor(key){
+  const shell=SHELLS[key]();
+  const parts=BASE.map(f=>f()).flat();
+  return [...parts,...shell];
+}
+
+const K=Math.cos(Math.PI/6);
+const iso=p=>[(p[0]-p[1])*K,(p[0]+p[1])*0.5-p[2]];
+const depth=p=>p[0]+p[1]+p[2];
+function shade(n){const d=Math.max(0,n[0]*LIGHT[0]+n[1]*LIGHT[1]+n[2]*LIGHT[2]);return 0.42+0.58*d;}
+function shadeRGB(hex,f){const v=parseInt(hex.slice(1),16);return [(v>>16)&255,(v>>8)&255,v&255].map(x=>Math.round(x*f));}
+
+function rast(a,b,c,da,db,dc,col,zb,data,CW,CH){
+  const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));
+  const maxX=Math.min(CW-1,Math.ceil(Math.max(a[0],b[0],c[0])));
+  const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));
+  const maxY=Math.min(CH-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+  const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+  if(Math.abs(det)<1e-9)return;
+  for(let py=minY;py<=maxY;py++)for(let px=minX;px<=maxX;px++){
+    const x=px+0.5,y=py+0.5;
+    const w1=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det;
+    const w2=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det;
+    const w3=1-w1-w2;
+    if(w1<-1e-6||w2<-1e-6||w3<-1e-6)continue;
+    const dep=w1*da+w2*db+w3*dc;
+    const idx=py*CW+px;
+    if(dep>zb[idx]){zb[idx]=dep;const o=idx*4;data[o]=col[0];data[o+1]=col[1];data[o+2]=col[2];data[o+3]=255;}
+  }
+}
+
+function drawIso(id,key){
+  const cv=document.getElementById(id);
+  const W=560,H=400;
+  cv.width=W*R;cv.height=H*R;
+  const ctx=cv.getContext('2d');
+  const polys=allFor(key);
+  const items=polys.map(q=>({P:q.pts.map(iso),D:q.pts.map(depth),c:shadeRGB(q.color,shade(q.n))}));
+  let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+  items.forEach(it=>it.P.forEach(([x,y])=>{if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;}));
+  const pad=24,bw=maxx-minx,bh=maxy-miny,aw=W-2*pad,ah=H-2*pad;
+  const s=Math.min(aw/bw,ah/bh);
+  const tx=x=>pad+(aw-bw*s)/2+(x-minx)*s, ty=y=>pad+(ah-bh*s)/2+(y-miny)*s;
+  const CW=W*R,CH=H*R;
+  const zb=new Float32Array(CW*CH).fill(-Infinity);
+  const img=ctx.createImageData(CW,CH);
+  items.forEach(it=>{
+    const P=it.P.map(([x,y])=>[tx(x)*R,ty(y)*R]);
+    for(let i=1;i<P.length-1;i++)rast(P[0],P[i],P[i+1],it.D[0],it.D[i],it.D[i+1],it.c,zb,img.data,CW,CH);
+  });
+  ctx.putImageData(img,0,0);
+}
+
+function drawAll(){['a','b','c','d'].forEach(k=>drawIso('cv-'+k,k));}
+drawAll();
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(drawAll);}
+</script>

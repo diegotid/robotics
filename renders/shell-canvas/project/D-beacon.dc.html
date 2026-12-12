@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>D · Beacon</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#16191d;font-family:Inter,system-ui,sans-serif;color:#e9ecef}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#16191d">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Front render of the beacon shell with a face screen" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="gF" x1="0" x2="1">
+        <stop offset="0" stop-color="#2a3038"/>
+        <stop offset="0.4" stop-color="#48515c"/>
+        <stop offset="0.8" stop-color="#2d333b"/>
+        <stop offset="1" stop-color="#1a1e23"/>
+      </linearGradient>
+      <radialGradient id="gEye" cx="0.5" cy="0.4" r="0.6">
+        <stop offset="0" stop-color="#7fe3d6"/>
+        <stop offset="1" stop-color="#1d6c65"/>
+      </radialGradient>
+      <linearGradient id="gBase4" x1="0" x2="1">
+        <stop offset="0" stop-color="#0f1215"/>
+        <stop offset="0.5" stop-color="#1c2126"/>
+        <stop offset="1" stop-color="#090b0d"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="200" cy="356" rx="150" ry="10" fill="#000" opacity="0.35"/>
+    <rect x="58" y="300" width="284" height="44" rx="10" fill="url(#gBase4)"/>
+    <rect x="46" y="312" width="22" height="34" rx="6" fill="#050608"/>
+    <rect x="332" y="312" width="22" height="34" rx="6" fill="#050608"/>
+    <path d="M128 300 L128 120 Q128 70 200 70 Q272 70 272 120 L272 300 Z" fill="url(#gF)"/>
+    <rect x="146" y="140" width="108" height="84" rx="22" fill="#05090b"/>
+    <circle cx="176" cy="178" r="11" fill="url(#gEye)"/>
+    <circle cx="224" cy="178" r="11" fill="url(#gEye)"/>
+    <path d="M182 204 Q200 214 218 204" fill="none" stroke="#7fe3d6" stroke-width="3" stroke-linecap="round"/>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7fe3d6;margin:0 0 10px">Proposal D · low fidelity</p>
+    <h1 style="font-size:34px;line-height:1.1;margin:0 0 14px">Beacon with a face</h1>
+    <p style="margin:0 0 22px;color:#b7bec6;max-width:44ch">A tall, narrow shell with a screen opening. It is the most expressive: the face can be read from across the room.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Diameter</strong> 280 mm at the base, narrowing toward the top</li>
+      <li><strong>Height</strong> up to 315 mm, within the 40 cm limit</li>
+      <li><strong>Material</strong> matte black PETG, printed in three parts</li>
+      <li><strong>Screen</strong> front opening for the face, frameless</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

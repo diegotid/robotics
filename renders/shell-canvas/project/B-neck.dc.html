@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Neck and head</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#e4e9ea;font-family:Inter,system-ui,sans-serif;color:#1d2a2e}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+text{font-family:Inter,system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#e4e9ea">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Robot with a capsule body, fabric neck and a landscape phone as the head" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="gBody" x1="0" x2="1">
+        <stop offset="0" stop-color="#5f7a7f"/>
+        <stop offset="0.4" stop-color="#9fb6b8"/>
+        <stop offset="0.75" stop-color="#7d9699"/>
+        <stop offset="1" stop-color="#4b6367"/>
+      </linearGradient>
+      <linearGradient id="gBase5" x1="0" x2="1">
+        <stop offset="0" stop-color="#202a2d"/>
+        <stop offset="0.5" stop-color="#2f3b3f"/>
+        <stop offset="1" stop-color="#151c1e"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="200" cy="356" rx="150" ry="10" fill="#000" opacity="0.12"/>
+    <rect x="58" y="327" width="284" height="43" rx="10" fill="url(#gBase5)"/>
+    <rect x="81" y="264" width="238" height="4" fill="#3f8f88"/>
+    <path d="M81 264 L81 220 Q81 180 121 180 L279 180 Q319 180 319 220 L319 264 Z" fill="url(#gBody)"/>
+    <rect x="175" y="112" width="51" height="72" rx="6" fill="#2a7f79"/>
+    <g stroke="#14302f" stroke-width="2" opacity="0.5">
+      <line x1="175" y1="124" x2="226" y2="124"/>
+      <line x1="175" y1="138" x2="226" y2="138"/>
+      <line x1="175" y1="152" x2="226" y2="152"/>
+      <line x1="175" y1="166" x2="226" y2="166"/>
+    </g>
+    <rect x="184" y="98" width="32" height="14" rx="3" fill="#202a2d"/>
+    <rect x="136" y="34" width="128" height="62" rx="12" fill="#0b1214"/>
+    <rect x="141" y="39" width="118" height="52" rx="9" fill="#14302f"/>
+    <circle cx="176" cy="60" r="5" fill="#7fe3d6"/>
+    <circle cx="224" cy="60" r="5" fill="#7fe3d6"/>
+    <path d="M188 76 Q200 84 212 76" fill="none" stroke="#7fe3d6" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="72" y1="370" x2="72" y2="34" stroke="#3d5256"/>
+    <line x1="66" y1="34" x2="78" y2="34" stroke="#3d5256"/>
+    <line x1="66" y1="370" x2="78" y2="370" stroke="#3d5256"/>
+    <text x="60" y="210" text-anchor="middle" font-size="12" fill="#3d5256" transform="rotate(-90 60 210)">≈ 390 mm</text>
+    <line x1="81" y1="384" x2="319" y2="384" stroke="#3d5256"/>
+    <text x="200" y="398" text-anchor="middle" font-size="11" fill="#3d5256">Base Ø 280 mm</text>
+    <text x="240" y="150" font-size="10" fill="#1d2a2e">Fabric neck, 60 mm</text>
+    <line x1="232" y1="146" x2="226" y2="140" stroke="#3d5256"/>
+    <text x="330" y="60" font-size="10" fill="#1d2a2e">Phone in landscape</text>
+    <text x="330" y="74" font-size="9" fill="#3d5256">150 × 72 mm</text>
+    <text x="230" y="105" font-size="9" fill="#1d2a2e">Pan-tilt</text>
+    <text x="200" y="232" text-anchor="middle" font-size="10" fill="#1d2a2e">Capsule body, 100 mm</text>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4d6b70;margin:0 0 10px">Proposal B · neck and head</p>
+    <h1 style="font-size:30px;line-height:1.15;margin:0 0 14px">Body, neck and phone</h1>
+    <p style="margin:0 0 22px;color:#3d5256;max-width:44ch">The body is a fabric capsule 280 mm in diameter. A folded fabric neck rises from the center, and at the end sits the landscape phone as the head, with the pan-tilt between them.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Body</strong> 280 mm in diameter and 100 mm tall</li>
+      <li><strong>Neck</strong> 60 mm in diameter and 80 mm long, with a fabric bellows</li>
+      <li><strong>Head</strong> landscape phone of 150 × 72 mm, with pan-tilt</li>
+      <li><strong>Total height</strong> ≈ 390 mm, close to the 400 mm limit</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

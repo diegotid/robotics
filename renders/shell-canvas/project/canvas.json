@@ -1,0 +1,24 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Artboard-1did.dc.html": {"h": 600, "handmade": true, "page": "page-zgrb5f", "title": "Artboard 1", "w": 800, "x": 0, "y": 0},
+    "B-capsule.dc.html": {"h": 560, "title": "B · Capsule", "w": 880, "x": 960, "y": 0},
+    "B-openings.dc.html": {"h": 560, "title": "B · Openings", "w": 880, "x": 960, "y": 640},
+    "B-wheels.dc.html": {"h": 560, "title": "B · Wheels", "w": 880, "x": 2880, "y": 640},
+    "B-section.dc.html": {"h": 560, "title": "B · Section", "w": 880, "x": 1920, "y": 640},
+    "B-bellows.dc.html": {"h": 560, "title": "B · Bellows", "w": 880, "x": 960, "y": 1280},
+    "B-neck.dc.html": {"h": 560, "title": "B · Neck and head", "w": 880, "x": 1920, "y": 1280},
+    "B-overview.dc.html": {"h": 560, "title": "B · Overview", "w": 880, "x": 2880, "y": 1280},
+    "C-wood.dc.html": {"h": 560, "title": "C · Wood", "w": 880, "x": 1920, "y": 0},
+    "D-beacon.dc.html": {"h": 560, "title": "D · Beacon", "w": 880, "x": 2880, "y": 0},
+    "Main.dc.html": {"h": 560, "title": "A · Ring", "w": 880, "x": 0, "y": 0}
+  },
+  "createdOnFiles": {"at": "2026-12-11T10:00:00Z", "v": 1},
+  "designSystems": [],
+  "launch": {"view": "canvas"},
+  "notes": {},
+  "order": ["Main.dc.html", "B-capsule.dc.html", "C-wood.dc.html", "D-beacon.dc.html", "B-openings.dc.html", "B-section.dc.html", "B-wheels.dc.html", "B-bellows.dc.html", "B-neck.dc.html", "B-overview.dc.html", "Artboard-1did.dc.html"],
+  "pages": [{"id": "page-1", "name": "Page 1"}, {"id": "page-zgrb5f", "name": "Page 2"}],
+  "title": "Shell explorations"
+}

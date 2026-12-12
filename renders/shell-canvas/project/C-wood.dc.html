@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>C · Wood</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#f1ebe2;font-family:Inter,system-ui,sans-serif;color:#2a2019}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#f1ebe2">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Front render of the wooden shell with grille" style="width:100%;height:auto">
+    <defs>
+      <linearGradient id="gW" x1="0" x2="1">
+        <stop offset="0" stop-color="#6b4226"/>
+        <stop offset="0.4" stop-color="#a86f42"/>
+        <stop offset="0.75" stop-color="#8a5532"/>
+        <stop offset="1" stop-color="#4f2f1b"/>
+      </linearGradient>
+      <linearGradient id="gBase3" x1="0" x2="1">
+        <stop offset="0" stop-color="#2a2420"/>
+        <stop offset="0.5" stop-color="#3a322c"/>
+        <stop offset="1" stop-color="#1c1815"/>
+      </linearGradient>
+      <pattern id="rejilla" width="10" height="10" patternUnits="userSpaceOnUse">
+        <rect x="0" y="0" width="4" height="10" fill="#2b1a0e" opacity="0.35"/>
+      </pattern>
+    </defs>
+    <ellipse cx="200" cy="356" rx="150" ry="10" fill="#000" opacity="0.12"/>
+    <rect x="58" y="300" width="284" height="44" rx="10" fill="url(#gBase3)"/>
+    <rect x="46" y="312" width="22" height="34" rx="6" fill="#120e0c"/>
+    <rect x="332" y="312" width="22" height="34" rx="6" fill="#120e0c"/>
+    <rect x="80" y="170" width="240" height="130" rx="20" fill="url(#gW)"/>
+    <rect x="80" y="170" width="240" height="130" rx="20" fill="url(#rejilla)"/>
+    <rect x="80" y="170" width="240" height="22" rx="10" fill="#c48a58" opacity="0.7"/>
+    <rect x="80" y="170" width="240" height="130" rx="20" fill="none" stroke="#000" stroke-opacity="0.12"/>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7a5a3a;margin:0 0 10px">Proposal C · low fidelity</p>
+    <h1 style="font-size:34px;line-height:1.1;margin:0 0 14px">Wood and grille</h1>
+    <p style="margin:0 0 22px;color:#5a4637;max-width:44ch">A warm volume in a walnut tone, with vertical slats that let the sound out. It resembles a speaker or a piece of furniture, not a machine.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Diameter</strong> 280 mm at the base</li>
+      <li><strong>Height</strong> 130 mm of body, 76 mm above the lid</li>
+      <li><strong>Material</strong> PLA with a wood finish, or real veneer over a printed lid</li>
+      <li><strong>Grille</strong> 4 mm slats, spaced 6 mm apart</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

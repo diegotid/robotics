@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Section</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#e4e9ea;font-family:Inter,system-ui,sans-serif;color:#1d2a2e}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+text{font-family:Inter,system-ui,sans-serif}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;background:#e4e9ea">
+  <svg viewBox="0 0 400 400" role="img" aria-label="Side section with fabric bellows, pan-tilt mount and tilted phone" style="width:100%;height:auto">
+    <rect x="81" y="327" width="238" height="60" rx="4" fill="#33414d"/>
+    <rect x="81" y="264" width="238" height="4" fill="#3f8f88"/>
+    <rect x="81" y="179" width="238" height="85" rx="12" fill="#9fb6b8" opacity="0.55" stroke="#4b6367" stroke-width="1"/>
+    <rect x="316" y="196" width="6" height="46" fill="#e4e9ea"/>
+    <path d="M319 196 L305 200 L317 206 L303 212 L317 218 L305 224 L319 230 L305 240" fill="none" stroke="#2a7f79" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="270" y="248" width="40" height="20" rx="3" fill="#202a2d"/>
+    <rect x="110" y="232" width="30" height="32" rx="3" fill="none" stroke="#c2553f" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <rect x="81" y="232" width="6" height="32" fill="#7fe3d6" opacity="0.7"/>
+    <rect x="301" y="185" width="8" height="61" rx="2" fill="#0b1214"/>
+    <rect x="301" y="185" width="8" height="61" rx="2" fill="none" stroke="#2a7f79" stroke-width="1" stroke-dasharray="3 3" transform="rotate(35 305 215.5)"/>
+    <rect x="301" y="185" width="8" height="61" rx="2" fill="none" stroke="#2a7f79" stroke-width="1" stroke-dasharray="3 3" transform="rotate(-35 305 215.5)"/>
+    <circle cx="305" cy="215.5" r="2" fill="#2a7f79"/>
+    <line x1="352" y1="370" x2="352" y2="179.6" stroke="#3d5256"/>
+    <line x1="346" y1="370" x2="358" y2="370" stroke="#3d5256"/>
+    <line x1="346" y1="179.6" x2="358" y2="179.6" stroke="#3d5256"/>
+    <text x="364" y="280" font-size="12" fill="#3d5256">225 mm</text>
+    <text x="200" y="392" text-anchor="middle" font-size="11" fill="#3d5256">Fabric bellows 25–30 mm · pan-tilt ±35° · landscape phone</text>
+    <text x="180" y="176" text-anchor="middle" font-size="10" fill="#1d2a2e">Shell</text>
+    <text x="122" y="258" text-anchor="middle" font-size="9" fill="#1d2a2e">Lidar</text>
+    <text x="290" y="262" text-anchor="middle" font-size="9" fill="#1d2a2e">Pan-tilt</text>
+    <text x="250" y="222" text-anchor="end" font-size="9" fill="#1d2a2e">Phone</text>
+    <text x="305" y="170" text-anchor="middle" font-size="9" fill="#2a7f79">±35°</text>
+  </svg>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4d6b70;margin:0 0 10px">Proposal B · section</p>
+    <h1 style="font-size:34px;line-height:1.1;margin:0 0 14px">Bellows and mount</h1>
+    <p style="margin:0 0 22px;color:#3d5256;max-width:44ch">The fabric bellows joins the fixed opening of the shell to the phone frame. The pan-tilt mount sits inside, below the phone, and the frame rotates with it.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:10px;font-size:14px">
+      <li><strong>Total height</strong> ≈ 225 mm above the floor, compared with 204 mm in the previous version</li>
+      <li><strong>Tilt</strong> ±35° on the horizontal axis</li>
+      <li><strong>Pan</strong> ±60–90° (with a two-servo pan-tilt)</li>
+      <li><strong>Bellows</strong> 4-way stretch fabric, 25–30 mm deep, with tension ring</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

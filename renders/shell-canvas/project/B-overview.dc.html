@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>B · Overview</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+body{margin:0;background:#e4e9ea;font-family:Inter,system-ui,sans-serif;color:#1d2a2e}
+h1{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
+</style>
+</helmet>
+<div style="width:880px;height:560px;box-sizing:border-box;padding:40px 48px;display:grid;grid-template-columns:1.15fr 1fr;gap:36px;align-items:center;background:#e4e9ea">
+  <canvas id="cv" width="1120" height="880" role="img" aria-label="Three-quarter view of the robot with side wheels, lidar band and grilles" style="width:100%;height:auto;display:block"></canvas>
+  <div>
+    <p style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#4d6b70;margin:0 0 10px">Proposal B · three-quarter view</p>
+    <h1 style="font-size:28px;line-height:1.15;margin:0 0 14px">Wheels and openings</h1>
+    <p style="margin:0 0 18px;color:#3d5256;max-width:44ch">View from above and from the front, with the right side visible. The wheels sit at the sides, not underneath.</p>
+    <ul style="list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:13.5px">
+      <li><strong>Drive wheels</strong> at the sides, Ø 90 mm, protruding 30 mm from the chassis</li>
+      <li><strong>Transparent band</strong> at lidar height, between 130 and 160 mm above the floor</li>
+      <li><strong>Speaker grille</strong> on the front of the body</li>
+      <li><strong>Ventilation</strong> on the rear</li>
+      <li><strong>Edge sensors</strong>, four openings in the base</li>
+      <li><strong>Neck and head</strong>, with the landscape phone and the pan-tilt</li>
+    </ul>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":880,"height":560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const R = 2, W = 560, H = 440;
+    const C = {
+      chassis:'#33414d', lid:'#3f8f88', white:'#e9e4d8', black:'#202429',
+      body:'#9fb6b8', band:'#d7efec', neck:'#2a7f79', screen:'#0c141b',
+      grille:'#1b2226', recess:'#0b0f12', hub:'#9aa5b1', lidar:'#c2553f', phone:'#0b1214'
+    };
+    const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+    const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]];
+    const norm=v=>{const m=Math.hypot(v[0],v[1],v[2]);return v.map(x=>x/m);};
+    const LIGHT=norm([0.35,0.25,0.9]);
+    const shade=n=>0.45+0.55*Math.max(0,dot(n,LIGHT));
+    const polys=[];
+    const pushPoly=(pts,n,color)=>polys.push({pts,n,color});
+
+    const cyl=(c,ax,r,h,color,N=36,caps=true)=>{
+      const A = ax==='z'?[0,0,1]:[0,1,0];
+      const U = [1,0,0];
+      const V = ax==='z'?[0,1,0]:[0,0,1];
+      const at=(t,th)=>[0,1,2].map(i=>c[i]+A[i]*h*t+r*(Math.cos(th)*U[i]+Math.sin(th)*V[i]));
+      for(let i=0;i<N;i++){
+        const a0=2*Math.PI*i/N,a1=2*Math.PI*(i+1)/N,am=(a0+a1)/2;
+        pushPoly([at(0,a0),at(0,a1),at(1,a1),at(1,a0)],[0,1,2].map(k=>Math.cos(am)*U[k]+Math.sin(am)*V[k]),color);
+      }
+      if(caps){
+        const capPts=t=>{const p=[];for(let i=0;i<N;i++)p.push(at(t,2*Math.PI*i/N));return p;};
+        pushPoly(capPts(0),A.map(v=>-v),color);
+        pushPoly(capPts(1),A.slice(),color);
+      }
+    };
+    const box=(mn,mx,color)=>{
+      const [x0,y0,z0]=mn,[x1,y1,z1]=mx;
+      const F=[
+        [[1,0,0],[[x1,y0,z0],[x1,y1,z0],[x1,y1,z1],[x1,y0,z1]]],
+        [[-1,0,0],[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]],
+        [[0,1,0],[[x0,y1,z0],[x0,y1,z1],[x1,y1,z1],[x1,y1,z0]]],
+        [[0,-1,0],[[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]]],
+        [[0,0,1],[[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]]],
+        [[0,0,-1],[[x0,y0,z0],[x0,y1,z0],[x1,y1,z0],[x1,y0,z0]]]
+      ];
+      F.forEach(([n,p])=>pushPoly(p,n,color));
+    };
+    // Circular opening or decoration on a surface (known normal)
+    const decal=(c,n,rad,color,N=10)=>{
+      const t1=norm(cross(n,Math.abs(n[2])>0.9?[1,0,0]:[0,0,1]));
+      const t2=cross(n,t1);
+      const pts=[];
+      for(let i=0;i<N;i++){
+        const a=2*Math.PI*i/N;
+        pts.push([0,1,2].map(k=>c[k]+n[k]*0.8+rad*(Math.cos(a)*t1[k]+Math.sin(a)*t2[k])));
+      }
+      pushPoly(pts,n,color);
+    };
+    const radial=(deg,z,R0)=>{const a=deg*Math.PI/180;return {c:[R0*Math.cos(a),R0*Math.sin(a),z],n:[Math.cos(a),Math.sin(a),0]};};
+
+    // Chassis, lid and body
+    cyl([0,0,50],'z',140,70,C.chassis);
+    cyl([0,0,120],'z',140,4,C.lid);
+    box([138,-80,60],[152,80,110],C.white);
+    cyl([0,0,124],'z',140,6,C.body,36,false);
+    cyl([0,0,130],'z',140,30,C.band,36,false);
+    cyl([0,0,160],'z',140,64,C.body,36,true);
+    // Fabric neck and pan-tilt
+    cyl([0,0,224],'z',30,80,C.neck,24,true);
+    box([-14,-14,304],[14,14,318],C.black);
+    // Head: landscape phone with screen
+    box([20,-75,318],[28,75,390],C.phone);
+    box([28,-68,326],[28.6,68,382],C.screen);
+    // Side wheels
+    cyl([0,143,45],'y',45,30,C.black,24,true);
+    cyl([0,-173,45],'y',45,30,C.black,24,true);
+    decal([0,173.2,45],[0,1,0],14,C.hub);
+    decal([0,-173.2,45],[0,-1,0],14,C.hub);
+    // Rear caster wheel
+    cyl([-110,0,0],'z',15,50,C.black,16,true);
+    // Openings: edge sensors (base), speaker (front), ventilation (rear)
+    [45,135,225,315].forEach(d=>{const p=radial(d,60,140);decal(p.c,p.n,3,C.recess,8);});
+    for(const d of [-20,-10,0,10,20]) for(const z of [176,188,200]){
+      const p=radial(d,z,140);decal(p.c,p.n,2.2,C.grille,8);
+    }
+    for(const d of [160,170,180,190,200]) for(const z of [190,205]){
+      const p=radial(d,z,140);decal(p.c,p.n,2,C.grille,8);
+    }
+    // Front lens of the phone (uncovered)
+    decal([28.8,0,300+0],[1,0,0],0.1,C.recess,6);
+
+    // Projection: view from above, front and one side
+    const d=norm([0.62,0.5,0.62]);
+    const Rv=norm([-d[1],d[0],0]);
+    const Uv=cross(d,Rv);
+    const proj=p=>[dot(p,Rv),-dot(p,Uv)];
+    const items=polys.map(q=>({P:q.pts.map(proj),D:q.pts.map(p=>dot(p,d)),c:(()=>{const v=parseInt(q.color.slice(1),16);const f=shade(q.n);return [(v>>16)&255,(v>>8)&255,v&255].map(x=>Math.round(x*f));})()}));
+    let minx=1e9,maxx=-1e9,miny=1e9,maxy=-1e9;
+    items.forEach(it=>it.P.forEach(([x,y])=>{if(x<minx)minx=x;if(x>maxx)maxx=x;if(y<miny)miny=y;if(y>maxy)maxy=y;}));
+    const pad=24,bw=maxx-minx,bh=maxy-miny,aw=W-2*pad,ah=H-2*pad;
+    const s=Math.min(aw/bw,ah/bh);
+    const tx=x=>pad+(aw-bw*s)/2+(x-minx)*s, ty=y=>pad+(ah-bh*s)/2+(y-miny)*s;
+    const CW=W*R,CH=H*R;
+    const zb=new Float32Array(CW*CH).fill(-Infinity);
+    const tris=[];
+    items.forEach(it=>{
+      const P=it.P.map(([x,y])=>[tx(x)*R,ty(y)*R]);
+      for(let i=1;i<P.length-1;i++) tris.push([P[0],P[i],P[i+1],it.D[0],it.D[i],it.D[i+1],it.c]);
+    });
+    this._tris = tris;
+    return {ready:true};
+  }
+  componentDidMount() {
+    const cv=document.getElementById('cv');
+    if(!cv) return;
+    const R=2,W=560,H=440;
+    const CW=W*R,CH=H*R;
+    cv.width=CW; cv.height=CH;
+    const ctx=cv.getContext('2d');
+    const img=ctx.createImageData(CW,CH);
+    const data=img.data;
+    const zb=new Float32Array(CW*CH).fill(-Infinity);
+    const tris=this._tris||[];
+    tris.forEach(([a,b,c,da,db,dc,col])=>{
+      const minX=Math.max(0,Math.floor(Math.min(a[0],b[0],c[0])));
+      const maxX=Math.min(CW-1,Math.ceil(Math.max(a[0],b[0],c[0])));
+      const minY=Math.max(0,Math.floor(Math.min(a[1],b[1],c[1])));
+      const maxY=Math.min(CH-1,Math.ceil(Math.max(a[1],b[1],c[1])));
+      const det=(b[1]-c[1])*(a[0]-c[0])+(c[0]-b[0])*(a[1]-c[1]);
+      if(Math.abs(det)<1e-9)return;
+      for(let py=minY;py<=maxY;py++)for(let px=minX;px<=maxX;px++){
+        const x=px+0.5,y=py+0.5;
+        const w1=((b[1]-c[1])*(x-c[0])+(c[0]-b[0])*(y-c[1]))/det;
+        const w2=((c[1]-a[1])*(x-c[0])+(a[0]-c[0])*(y-c[1]))/det;
+        const w3=1-w1-w2;
+        if(w1<-1e-6||w2<-1e-6||w3<-1e-6)continue;
+        const dep=w1*da+w2*db+w3*dc;
+        const idx=py*CW+px;
+        if(dep>zb[idx]){zb[idx]=dep;const o=idx*4;data[o]=col[0];data[o+1]=col[1];data[o+2]=col[2];data[o+3]=255;}
+      }
+    });
+    ctx.putImageData(img,0,0);
+  }
+}
+</script>
+</body>
+</html>
