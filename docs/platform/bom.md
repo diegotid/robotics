@@ -58,19 +58,36 @@ In all three, the microcontroller keeps the watchdog, the bumper, the edge senso
 
 ## Block C · Head and voice (phase 4)
 
+Cleaned on 12 December 2026 after confirming the phones: audio and screens come from the two owned iPhones, so the microphone array, the speaker, the LED matrix and the alternative screens are out of the core list. The head now has tilt and pan ([`multi-screen-head.md`](../design/multi-screen-head.md#pan-horizontal-turn)); the cabling is in [`head-cabling.md`](../design/head-cabling.md).
+
 | Ref | Item | Candidate | Qty | Verify on datasheet |
 | --- | --- | --- | --- | --- |
-| C1 | Microphones | ReSpeaker XVF3800 USB 4-mic array | 1 | Stock, Linux ARM compatibility. **Becomes optional**: audio goes through the iPhone 7 (see [`iphone-head-sensors.md`](../design/iphone-head-sensors.md)); buy only if the H1 echo test fails (track H in [`phases.md`](phases.md)) |
-| C2 | Speaker | USB or amplifier of ≥ 3 W | 1 | Noise level, voltage. **Do not buy** until the iPhone 7 speaker has been tested: audio comes out of the phone and an external speaker breaks its echo reference unless the XVF3800 (C1) is used. Without it, the front grille of the body is not printed |
-| C3 | Screen | iPhone 7 and iPhone 6s already owned (138 × 67 mm; the 6s must first be released from its Apple Account and updated to iOS 15.8.x), or a recycled Android (≥ 9, ≤ 250–300 g, no MDM); or a 5–7" display | 1–2 | Roles and setup in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md); geometry in [`multi-screen-head.md`](../design/multi-screen-head.md); battery health of both phones to check (replace batteries before mounting) |
-| C4 | Tilt (optional) | A tilt servo with enough torque for the head (≤ 300 g); the base provides horizontal rotation (see [`android-face.md`](../design/android-face.md)) | 1 | Torque of ~5 kg·cm or more (E) against a head of ~0.42 kg; ±20° travel (see [`multi-screen-head.md`](../design/multi-screen-head.md)) |
+| C3 | Screens | iPhone 7 (upper, eyes) and iPhone 6s (lower, mouth, rotated 180°), **already owned**, stacked in landscape (138 × 67 mm each; the 6s must first be released from its Apple Account and updated to iOS 15.8.x) | 2 (owned) | Roles and setup in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md); battery health of both phones to check (replace batteries before mounting) |
+| C4a | Tilt servo | Servo with enough torque for the head | 1 | ~5 kg·cm or more (E) against a head of ~0.35 kg; ±20° travel |
+| C4b | Pan servo | Metal-gear servo of ~25 kg·cm, ball bearing, in the body under the lid | 1 | Choose by backlash and shaft strength, not torque (~8×10⁻⁴ kg·m² of inertia, E). **180° version is enough** (±90° is its full travel); check on the real unit that it reaches ±90° before the stops |
+| C4c | Pan bearing | Thin-section or thrust bearing / small turntable at lid level | 1 | Takes the weight and the moment of the head so the servo shaft only turns it; bore ≥ 25 mm for the cables |
 | C5 | Physical buttons | "Stop" and "Talk" | 2 | — |
-| C6 | Mouth (optional) | 128 × 32 mm LED matrix (four 8 × 8 modules, 32 × 8 LEDs) with MAX7219 or similar; it needs that width to cover the Home buttons ([`multi-screen-head.md`](../design/multi-screen-head.md)) | 1 | Voltage, brightness, controller and power; 4-in-1 module of 128 × 32 mm |
-| C7 | Head power | Dedicated 5 V step-down with 2–3 USB outputs (≈ 4–6 A in total with two phones and the mouth), **Apple charge signaling** (or auto-detect) on each phone output, **one charge switch per phone** (MOSFET or load switch) commanded by the SBC to keep the batteries between 40 and 80 %, and flexible angled low-profile Lightning cables with strain relief | 1 | Real current (measure consumption), that the phones draw full current with the chosen signaling, switch rating, cables suited to flexing, outside the Pi USB ports |
-| C8 | Head frame | Spine with three branches and a half-tube cap with two slots and a 10 mm visor (or two visors), printed by a service (PETG or ASA/ABS), with a lower tray of two brackets per phone (leaves the Lightning port, speaker and microphone free) and a cable channel; plus a detachable connector | 1 | Quote the same STL with several print services and add shipping. Plan for 2–3 iterations |
-| C9 | 3D printer (optional, alternative to C8) | Bambu Lab A1 mini | 1 | Print volume (~180 mm per side, verify), PETG yes; ASA/ABS need an enclosed chamber |
+| C7 | Head power | Dedicated 5 V step-down with 2–3 USB outputs (≈ 4–6 A in total with two phones), **Apple charge signaling** (or auto-detect) on each phone output, **one charge switch per phone** (MOSFET or load switch) commanded by the SBC to keep the batteries between 40 and 80 % | 1 | Real current (measure consumption), that the phones draw full current with the chosen signaling, switch rating, outside the Pi USB ports |
+| C13 | Servo supply | Separate 5–6 V step-down, ≥ 3 A, for tilt and pan, behind the physical stop | 1 | Servo stall current of the chosen models; do not share it with the head supply (C7) |
+| C8 | Head frame | Spine, two cradles with retention rails (one per phone), pan plate and ring, cable channel; printed by a service (PETG or ASA/ABS). Brief in [`head-frame-brief.md`](../design/head-frame-brief.md) | 1 set | Quote the same STL with several print services and add shipping. Plan for 2–3 iterations |
+| C10 | Lightning cables | **Right-angle (90°) low-profile** Lightning, ~30 cm, flexible: 2 for the phones + 1 spare | 3 | Plug size against the 26 mm of free space behind each phone (not measured); flex life; power-only cables are enough in phase 4 (Wi-Fi link) |
+| C11 | Detachable connectors | 2 inline USB-A couplers (one per phone cable) and a 3-pin servo connector for the tilt servo, at the neck bulkhead | 1 set | Contact retention under vibration; the connectors turn with the head |
+| C12 | Cable protection | Spiral or braided sleeve, ties, grommets and printed plug clamps | 1 set | Sleeve diameter against the Ø20 mm channel |
 
-In the "two eyes and a mouth" architecture, C3 becomes 2 reused phones and C6 replaces a third phone. C4 and C6 are optional. If audio goes through the iPhone 7 (current design), C1 and C2 are not needed. The 12 V→5 V converter of A10 is sized for the SBC, not for the head.
+The 12 V→5 V converter of A10 is sized for the SBC, not for the head. The printed clamp that holds each Lightning plug is part of C8.
+
+### Contingency (not in the totals)
+
+Buy only if the test says so.
+
+| Ref | Item | Candidate | Qty | Condition |
+| --- | --- | --- | --- | --- |
+| C1 | Microphones | ReSpeaker XVF3800 USB 4-mic array | 1 | The H1 echo test fails (track H in [`phases.md`](phases.md)) |
+| C2 | Speaker | USB or amplifier of ≥ 3 W | 1 | Only together with C1 (it needs the XVF3800 echo reference); also adds the front grille of the body |
+| C9 | 3D printer | Bambu Lab A1 mini | 1 | Only if the print service becomes too slow or expensive; replaces C8's service. Print volume ~180 mm per side (verify): the largest part (~150 mm) fits |
+| C14 | USB hub and micro-USB OTG adapter | Hub (ideally with per-port power switching) + OTG | 1 each | Phase 5 / variant T only, if the head link moves from Wi-Fi to USB (the Pi Zero 2 W has a single data port). Open risk: data and fast charging on one Lightning cable are not verified together (see [`head-cabling.md`](../design/head-cabling.md)) |
+
+Removed from the list: the LED mouth (C6, discarded on 12 December 2026), the recycled-Android and 5–7" display alternatives of C3, and the navigation camera is **not** part of this block (it is B3 in block B).
 
 ## Block D · Dock (phase 5)
 
@@ -95,7 +112,8 @@ Shipping, customs, the arm and a new host are outside this list. Do not buy a ho
 - Shipping and stock of the ReSpeaker and the Jetson.
 - ROS 2 Jazzy compatibility with the chosen board (on Jetson, with JetPack 7.2) and with the LD19 lidar driver.
 - iPhone head (see [`iphone-head-sensors.md`](../design/iphone-head-sensors.md)): real echo cancellation and volume of the iPhone 7 in a room (they decide whether C1 and C2 are bought), battery health of both phones, and measured weight and consumption of the phones.
-- Controller and datasheet of the LED matrix (C6) and of the head step-down (C7); both are estimates without a datasheet.
+- Datasheet of the head step-down (C7) and of the servo supply (C13); both are estimates without a datasheet.
+- Pan servo (C4b): model, real travel (must reach ±90°), backlash and price; right-angle Lightning cable (C10): exact plug dimensions and price (no verified price yet).
 - That the host can talk ROS 2 over the network: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over WiFi. Try rmw_zenoh, a DDS discovery server or a bridged-network VM before buying block B.
 
 ## References

@@ -9,15 +9,18 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`custom-base.md`](platform/custom-base.md) | Wheeled mobile platform built from parts: architecture, compute variants and safety |
 | [`phases.md`](platform/phases.md) | Roadmap with acceptance criteria and purchase gates |
 | [`bom.md`](platform/bom.md) | Bill of materials by block (no prices), three compute variants and pending checks |
+| [`compute-topology.md`](platform/compute-topology.md) | Where each function runs (ESP32, SBC, iPhones, host, iMac, internet), flows between nodes, protocols and failure behaviour, with a [diagram](platform/compute-topology.svg) |
 
 ## Design
 
 | Document | Content |
 | --- | --- |
 | [`android-face.md`](design/android-face.md) | Robot face with a recycled Android: split of functions, kiosk mode, power and minimal test |
-| [`multi-screen-head.md`](design/multi-screen-head.md) | Three-screen head: geometry, mass and centre of mass, neck, wiring, expressions and how to render |
+| [`multi-screen-head.md`](design/multi-screen-head.md) | Two-phone head (two landscape iPhones stacked, mouth on the lower one): decision record, geometry, mass and centre of mass, tilt and pan, neck, wiring, expressions and how to render |
+| [`head-cabling.md`](design/head-cabling.md) | Head cabling: Lightning cables, strain relief, service loops for tilt and pan, detachable connector, servo wiring, data-over-charging risk and tests |
+| [`head-frame-brief.md`](design/head-frame-brief.md) | Brief for the 3D-printed head frame: parts, phone slots and rails, interfaces, tolerances, assembly, tests and deliverables |
 | [`tip-over-stability.md`](design/tip-over-stability.md) | Forward tip-over stability: drive axle, battery, deceleration limits, bumper and tilt test |
-| [`iphone-head-sensors.md`](design/iphone-head-sensors.md) | iPhone 7 and 6s as eyes, ears and voice: roles, video and audio pipelines, latency, power, iOS setup, calibration, app–robot API and phases |
+| [`iphone-head-sensors.md`](design/iphone-head-sensors.md) | iPhone 7 and 6s as eyes, ears, voice and mouth: roles, video and audio pipelines, latency, power, iOS setup, calibration, app–robot API and phases |
 | [`materials.md`](design/materials.md) | Material and origin (purchased, printed, built) of each part in the render |
 
 ## Software
@@ -25,6 +28,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | Document | Content |
 | --- | --- |
 | [`head-protocol.md`](software/head-protocol.md) | Head protocol v1 between the iPhone app and `head_bridge`: transport, messages, units, timeouts, errors and versioning, with its [JSON Schema](software/head-protocol.schema.json) |
+| [`head-kiosk-runbook.md`](software/head-kiosk-runbook.md) | Kiosk runbook for the head iPhones: supervision, Single App Mode, maintenance windows, recovery and yearly renewal |
 | [`onboard-policy.md`](software/onboard-policy.md) | Onboard learned policy (system 0): obstacle avoidance and image-based dock approach, trained in Isaac and run in ONNX |
 
 ## Decisions

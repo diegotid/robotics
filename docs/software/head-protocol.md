@@ -12,7 +12,7 @@ The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 
 | --- | --- |
 | Server | The **app** on each iPhone. It listens on TCP and accepts WebSocket (RFC 6455) connections on path `/head` |
 | Client | `head_bridge`. One bridge connects to each phone |
-| Discovery | Bonjour service type `_robohead._tcp`, TXT keys `role` (`eye_left` or `eye_right`), `proto` (supported major versions, comma-separated, e.g. `1`), `app` (app version). The port is whatever the app advertises; no fixed port in code |
+| Discovery | Bonjour service type `_robohead._tcp`, TXT keys `role` (`eyes` or `mouth`), `proto` (supported major versions, comma-separated, e.g. `1`), `app` (app version). The port is whatever the app advertises; no fixed port in code |
 | Links | Wi-Fi (MVP) or TCP tunnelled over USB with `usbmuxd` (variant T). The protocol is identical on both |
 | Concurrency | One bridge per phone. A second connection while one is active MUST be closed with code `4001` (busy) |
 | Security | Plain `ws://` on the robot's own network segment. No secrets travel in the protocol. TLS (`wss://`) is out of scope for v1 |
@@ -29,7 +29,7 @@ The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 
 | Durations | Milliseconds (integer), field names end in `_ms` |
 | Angles | Degrees (number), field names end in `_deg` |
 | Head frame | `head_link`, ROS REP 103: x forward, y left, z up. **Yaw** positive to the left, **pitch** positive up |
-| Image coordinates | Normalized 0–1, origin at the top-left of the image **as captured in portrait**, x to the right, y down, not mirrored |
+| Image coordinates | Normalized 0–1, origin at the top-left of the image **as captured in landscape, upright for the robot** (the phone is mounted sideways; the app sets the capture orientation so that up is +Z), x to the right, y down, not mirrored |
 | Levels | Battery and gain as 0–1 |
 | Identifiers | `seq`, `session` and `utterance` are unsigned 32-bit integers. `seq` starts at 1 on each connection, increases by 1 per message sent by that side, and wraps to 1 after 4294967295 |
 | Unknown fields | Receivers MUST ignore unknown fields (forward compatibility) |
@@ -60,14 +60,14 @@ Example:
 
 | Type | Direction | Body | Reply |
 | --- | --- | --- | --- |
-| `hello` | app → bridge | `role` (`eye_left` \| `eye_right`), `proto` (array of supported majors), `app_version` (string), `ios_version` (string), `model` (string, marketing name such as `iPhone 7`; no identifiers), `capabilities` (array, see below), `profile_expires` (ISO 8601 date or `null`) | `hello.ack` |
+| `hello` | app → bridge | `role` (`eyes` \| `mouth`), `proto` (array of supported majors), `app_version` (string), `ios_version` (string), `model` (string, marketing name such as `iPhone 7`; no identifiers), `capabilities` (array, see below), `profile_expires` (ISO 8601 date or `null`) | `hello.ack` |
 | `hello.ack` | bridge → app | `proto` (chosen major), `role` (confirmed role), `mic_max_ms` (1000–30000, default 15000), `heartbeat_ms` (500–5000, default 1000), `link_timeout_ms` (1000–10000, default 3000) | — |
 | `heartbeat` | app → bridge | `battery_level` (0–1 or `null`), `battery_state` (`unknown` \| `unplugged` \| `charging` \| `full`), `thermal` (`nominal` \| `fair` \| `serious` \| `critical`), `fps` (number ≥ 0; capture rate, 0 if camera off), `mic_open` (boolean), `clock_synced` (boolean), `video` (`off` \| `snapshot` \| `webrtc`) | — |
 | `safe_state` | bridge → app | `reason` (string ≤ 128) | `ack` |
 | `ack` | app → bridge | `ok` (boolean), `code` (integer, only if `ok` is false) | — |
 | `error` | both | `code` (integer, [section 7](#7-error-codes)), `message` (string ≤ 256) | — |
 
-Capabilities (strings): `camera.front`, `faces.isp`, `faces.vision`, `mic`, `speaker`, `video.snapshot`, `video.webrtc`, `display.eye`. The iPhone 6s (secondary) advertises only `display.eye` while its camera, microphone and speaker are disabled by design.
+Capabilities (strings): `camera.front`, `faces.isp`, `faces.vision`, `mic`, `speaker`, `video.snapshot`, `video.webrtc`, `display.eyes`, `display.mouth`. The iPhone 7 (upper, role `eyes`) advertises `display.eyes` plus its camera, microphone and speaker. The iPhone 6s (lower, role `mouth`) advertises only `display.mouth` while its camera, microphone and speaker are disabled by design.
 
 ### 4.2 Clock
 
@@ -79,13 +79,14 @@ Capabilities (strings): `camera.front`, `faces.isp`, `faces.vision`, `mic`, `spe
 
 The bridge records `t3` on reception of `clock.pong` and estimates offset and round-trip time NTP-style. It sends 5 pings 200 ms apart after `hello.ack`, then one every 10 s, and sends `clock.set` with the estimate of the ping with the lowest round-trip time. The app MUST NOT execute timed commands (`at` in the future) before its first `clock.set`; until then it executes them on reception.
 
-### 4.3 Face and eyes (robot → app)
+### 4.3 Face: eyes and mouth (robot → app)
 
 | Type | Body | Notes |
 | --- | --- | --- |
-| `expression.set` | `name` (`happy` \| `sad` \| `surprise` \| `sleepy` \| `wink` \| `listening` \| `angry` \| `neutral`), `at` (ms, optional), `transition_ms` (0–1000, default 150) | Names from [`multi-screen-head.md`](../design/multi-screen-head.md#expressions) plus `neutral` |
-| `gaze.set` | `yaw_deg` (−45 to 45), `pitch_deg` (−30 to 30), `converge_m` (0.2–5, optional), `at` (optional), `transition_ms` (0–1000, default 80) | Target in `head_link`. Each eye computes its own pupil position from it |
-| `blink` | `at` (optional), `duration_ms` (80–400, default 150) | — |
+| `expression.set` | `name` (`happy` \| `sad` \| `surprise` \| `sleepy` \| `wink` \| `listening` \| `angry` \| `neutral`), `at` (ms, optional), `transition_ms` (0–1000, default 150) | Names from [`multi-screen-head.md`](../design/multi-screen-head.md#expressions) plus `neutral`. Sent to both phones: the `eyes` phone draws the eyes and the `mouth` phone draws the mouth |
+| `gaze.set` | `yaw_deg` (−45 to 45), `pitch_deg` (−30 to 30), `converge_m` (0.2–5, optional), `at` (optional), `transition_ms` (0–1000, default 80) | Target in `head_link`. The `eyes` phone computes the position of each pupil from it. The `mouth` phone ignores it. Yaw within ±45° is covered by the head pan; larger angles need a base turn proposed to the controller. See [`multi-screen-head.md`](../design/multi-screen-head.md#pan-horizontal-turn) |
+| `blink` | `at` (optional), `duration_ms` (80–400, default 150) | The `mouth` phone ignores it |
+| `mouth.track` | `utterance` (u32), `start_at` (common-clock ms), `step_ms` (10–100, default 40), `levels` (array of 1–600 numbers, 0–1) | Mouth opening while the voice plays: `levels[i]` applies from `start_at + i·step_ms`. Only the `mouth` phone uses it; the `eyes` phone ignores it. Longer utterances are sent as several messages, each with its own `start_at` |
 
 `at` absent means "as soon as possible". A command whose `at` is more than 1000 ms in the past MUST be dropped silently; more than 10 s in the future MUST be rejected with error `1004`.
 
@@ -143,7 +144,7 @@ Little-endian, fixed 17-byte header followed by the payload:
 | --- | --- |
 | `0x01` | PCM s16le, 16 000 Hz, mono, **20 ms per frame** (640 bytes) |
 | `0x02` | PCM s16le at the `sample_rate` of `tts.begin`, mono, 20–200 ms per frame |
-| `0x03` | One JPEG image, portrait, not mirrored |
+| `0x03` | One JPEG image, landscape and upright for the robot, not mirrored |
 
 Frames of kind `0x01` are only valid between `mic.open` and `mic.closed`; frames of kind `0x02` only between `tts.begin` and `tts.end` of the same `utterance`. Frames outside those windows MUST be discarded (and MAY be reported with error `2004`).
 

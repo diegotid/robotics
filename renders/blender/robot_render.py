@@ -10,12 +10,21 @@ Usage (from the renders/blender folder):
     ... -- --expressions        also render head close-ups with all the expressions
                                 (robot_face_<name>.png and the sheet robot_expressions.png)
     ... -- --only-expressions   only the expression close-ups
-    ... -- --no-visors         head without visors (total height 391.3 mm instead of 397.3)
+    ... -- --no-visors         (layouts B and current) head without visors (total height 391.3 mm instead of 397.3)
     ... -- --grille             add the speaker grille on the body (off by default: audio comes from the iPhone 7)
     ... -- --axle-x N          X position of the drive axle in mm (default 60; 0 = previous position)
-    ... -- --cap               half-tube cap with 2 slots and a 10 mm brim, instead of the visors (397.25 mm)
+    ... -- --cap               (layout current) half-tube cap with 2 slots and a 10 mm brim, instead of the visors (397.25 mm)
+    ... -- --layout H|B|current  head layout (default: H, the chosen design)
+                                H = two landscape phones stacked: eyes on the upper one (iPhone 7), mouth drawn on the
+                                    lower one (iPhone 6s) rotated 180 degrees; no LED matrix, visors or cap
+                                B = discarded option: phones 10 mm apart, round eyes and a 160 x 64 mm LED mouth;
+                                    half-tube cap with a 10 mm brim (--visors for separate visors instead)
+                                current = discarded option: upright phones 40 mm apart, 128 x 32 mm LED mouth
+                                Outputs of B and current get the suffix _B or _current (robot_preview_B.png, ...)
+    ... -- --pan DEG           pose the head panned by DEG degrees (-90 to 90, positive to the left); outputs get the
+                                suffix _pan+45, _pan-90, ... The geometry checks always run with the head facing front
 Expressions: happy, sad, surprise, sleepy, wink, listening, angry.
-Three-screen head (two phone-eyes and an LED matrix as the mouth): see docs/design/multi-screen-head.md.
+Two-phone head (eyes on the upper iPhone, mouth on the lower one): see docs/design/multi-screen-head.md.
 
 Flow: build scene -> check geometry (mm) -> quick pass 480x320/32 spp
 (+ automatic exposure adjustment) -> final render 2400x1600 / 128 spp with denoise.
@@ -33,8 +42,6 @@ from bpy_extras.object_utils import world_to_camera_view
 MM = 0.001
 HERE = os.path.dirname(os.path.abspath(__file__))
 ARGS = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
-PREVIEW_PNG = os.path.join(HERE, "robot_preview.png")
-FINAL_PNG = os.path.join(HERE, "robot_final.png")
 PARTS = {}          # name -> object, for checks
 
 
@@ -48,8 +55,27 @@ def arg_value(name, default=None):
 
 
 EXPR_MAIN = arg_value("--expression", "happy")
+DEFAULT_LAYOUT = "H"                       # chosen design: two landscape phones stacked, mouth on the lower one
+LAYOUT = arg_value("--layout", DEFAULT_LAYOUT)  # "H", or the discarded options "B" and "current"
+if LAYOUT not in ("current", "B", "H"):
+    print("ERROR: unknown layout %r. Options: H, B, current" % LAYOUT)
+    sys.exit(2)
+PAN_DEG = float(arg_value("--pan", "0"))   # head pan pose for the render, degrees (positive to the left, +Y); 0 = facing front
+if abs(PAN_DEG) > 90.0:
+    print("ERROR: --pan must be between -90 and 90 degrees (range of the pan servo)")
+    sys.exit(2)
+SUFFIX = "" if LAYOUT == DEFAULT_LAYOUT else "_" + LAYOUT
+if PAN_DEG:
+    SUFFIX += "_pan%+d" % round(PAN_DEG)
+PREVIEW_PNG = os.path.join(HERE, "robot_preview%s.png" % SUFFIX)
+FINAL_PNG = os.path.join(HERE, "robot_final%s.png" % SUFFIX)
+GAP = {"current": 40.0, "B": 10.0, "H": 6.0}[LAYOUT]   # between phones (H: vertical gap between the stacked phones)
 NO_VISORS = "--no-visors" in ARGS          # test of the head without visors (height 391.3 mm)
 CAP = "--cap" in ARGS                        # cap with 2 slots over the phones (replaces the visors)
+if LAYOUT == "B" and "--visors" not in ARGS and not NO_VISORS:
+    CAP = True                               # layout B uses the half-tube cap with a 10 mm brim (--visors: separate visors)
+if LAYOUT == "H":                            # landscape phones: no visors or cap in this first pass
+    NO_VISORS, CAP = True, False
 # Drive axle 60 mm ahead of the global CoM (x = 0) per docs/design/tip-over-stability.md; the caster wheel
 # sits at x = -110. With --axle-x 0 the previous position is restored.
 AXLE_X = float(arg_value("--axle-x", "60"))
@@ -614,12 +640,17 @@ def tread_ribs(name, sgn, mat, y_a, y_b, n_ribs=36):
 # ----------------------------------------------------------------------------
 AXIS_Z = 224.0                             # tilt axis, at the level of the body lid
 PH_W, PH_H, PH_T = 67.1, 138.3, 7.1        # iPhone 6s and 7: 67.1 x 138.3 x 7.1 mm
-PH_Y = 20.0 + PH_W / 2                     # 53.55: center of each phone in Y (40 mm between them)
+PH_Y = GAP / 2 + PH_W / 2                  # center of each phone in Y (current: 53.55, 40 mm between them)
 PH_X0 = 26.0                               # rear face of the phone
 PH_X1 = PH_X0 + PH_T                       # 33.1: plane of the screens
 HEAD_ZB = 253.0                            # lower edge of the phones
 HEAD_ZC = HEAD_ZB + PH_H / 2               # vertical center of the phones
 HEAD_ZT = HEAD_ZB + PH_H                   # upper edge of the phones (391.3)
+# Layout H: two landscape phones (138.3 in Y x 67.1 in Z) stacked; centers of the lower and the upper one
+Z_LOW_C = HEAD_ZB + PH_W / 2
+Z_UP_C = HEAD_ZB + PH_W + GAP + PH_W / 2
+if LAYOUT == "H":
+    HEAD_ZT = HEAD_ZB + 2 * PH_W + GAP     # 393.2
 VIS_T, VIS_DROP = 6.0, 10.0                # visor: thickness and side drop
 VIS_X0, VIS_X1 = PH_X0 - 2.0, PH_X1 + 19.0
 CAP_CLR, CAP_WALL, CAP_LIP_X = 0.2, 2.0, 2.0   # cap: clearance, wall and front lip thickness
@@ -633,12 +664,30 @@ else:
     VIS_ZTOP = HEAD_ZT + VIS_T                  # with visors: 397.3
 SCR_W, SCR_H = 58.5, 104.0                 # active area of 4.7"
 X_FACE = PH_X1 + 0.4                       # plane where the eyes are drawn
-EYE_ZC = 328.0                             # center of the eyes within the visible area
-EYE_ZMIN, EYE_ZMAX = 282.0, 374.0          # visible area: above the mouth and below the upper frame
-MOUTH_ZC = AXIS_Z + 40.0                   # center of the mouth: 40 mm above the axis
-MOUTH_W, MOUTH_H = 128.0, 32.0             # 4 modules 8x8: 32 x 8 LEDs
-MOUTH_X = PH_X1 + 20.0                     # plane of the LEDs: 20 mm in front of the screens
 LED_PITCH = 4.0
+MOUTH_X = PH_X1 + 20.0                     # plane of the LEDs: 20 mm in front of the screens
+EYE_DY = 0.0                               # eye centers at +-EYE_DY from the axis (layout H); otherwise on the phone center
+if LAYOUT == "current":
+    EYE_A, EYE_B = 15.0, 26.0              # semi-axes of the eye (Y, Z)
+    EYE_ZC = 328.0                         # center of the eyes within the visible area
+    EYE_ZMIN, EYE_ZMAX = 282.0, 374.0      # visible area: above the mouth and below the upper frame
+    MOUTH_ZC = AXIS_Z + 40.0               # center of the mouth: 40 mm above the axis
+    MOUTH_W, MOUTH_H = 128.0, 32.0         # 4 modules 8x8: 32 x 8 LEDs
+elif LAYOUT == "B":
+    EYE_A, EYE_B = 22.0, 22.0              # round eyes (d 44) in the upper half of the screens
+    EYE_ZC = 347.5
+    EYE_ZMIN, EYE_ZMAX = 321.0, 374.0      # above the mouth (top at 319) and below the upper frame
+    MOUTH_ZC = 255.0 + 32.0                # mouth from z 255 to 319: covers the lower half of the phones
+    MOUTH_W, MOUTH_H = 160.0, 64.0         # 5x2 modules 8x8: 40 x 16 LEDs
+else:                                      # H: eyes on the upper phone, mouth drawn on the lower one
+    EYE_A, EYE_B = 20.0, 20.0
+    EYE_DY = 29.0
+    EYE_ZC = Z_UP_C
+    EYE_ZMIN, EYE_ZMAX = Z_UP_C - 29.25, Z_UP_C + 29.25
+    MOUTH_ZC = Z_LOW_C                     # center of the lower screen (no LED matrix)
+    MOUTH_W, MOUTH_H = 0.0, 0.0
+MOUTH_COLS, MOUTH_ROWS = int(MOUTH_W // LED_PITCH), int(MOUTH_H // LED_PITCH)
+SA, SB = EYE_A / 15.0, EYE_B / 26.0        # scale of the eye shapes with respect to the current design
 HEAD_NAMES = []                            # head parts (to frame close-ups)
 FACE = []                                  # parts of the current face (eyes and mouth)
 
@@ -679,15 +728,77 @@ def eye_arc(w=17.0, h=14.0, dy=0.0, dz=0.0, width=6.0):
     return ("stroke", path, width)
 
 
-# name: (eye function by side (+1 left = +Y, -1 right = -Y), mouth pattern)
+def _grid(cols, rows, inside):
+    """LED pattern (rows of '#' and '.') where inside(x, y) is true; x, y in [-1, 1], y up."""
+    return tuple("".join("#" if inside((j - (cols - 1) / 2.0) / (cols / 2.0),
+                                       ((rows - 1) / 2.0 - i) / (rows / 2.0)) else "."
+                         for j in range(cols)) for i in range(rows))
+
+
+def generated_patterns(cols, rows):
+    """Mouth patterns for matrices other than 32 x 8 (layout B: 40 x 16), drawn with curves."""
+    def band(curve, xmax, t=0.16):
+        return lambda x, y: abs(x) <= xmax and abs(y - curve(x)) <= t
+
+    def ring(rx, ry, t=0.55):
+        return lambda x, y: abs((x / rx) ** 2 + (y / ry) ** 2 - 1.0) <= t
+
+    return {
+        "happy": _grid(cols, rows, band(lambda x: -0.55 + 0.8 * (x / 0.6) ** 2, 0.6)),
+        "sad": _grid(cols, rows, band(lambda x: 0.45 - 0.8 * (x / 0.6) ** 2, 0.6)),
+        "surprise": _grid(cols, rows, ring(0.2, 0.65)),
+        "sleepy": _grid(cols, rows, lambda x, y: abs(x) <= 0.22 and abs(y + 0.05) <= 0.08),
+        "wink": _grid(cols, rows, lambda x, y: abs(x) <= 0.6 and -0.80 + 1.3 * (x / 0.6) ** 2 <= y <= 0.30),
+        "listening": _grid(cols, rows, ring(0.1, 0.38, 0.6)),
+        "angry": _grid(cols, rows, band(lambda x: 0.0 if abs(x) <= 0.5 else -1.6 * (abs(x) - 0.5), 0.64, 0.12)),
+    }
+
+
+if LAYOUT == "current":
+    MOUTH_PATTERNS = {"happy": MOUTH_HAPPY, "sad": MOUTH_SAD, "surprise": MOUTH_O, "sleepy": MOUTH_LINE,
+                      "wink": MOUTH_BIG, "listening": MOUTH_OVAL, "angry": MOUTH_ANGRY}
+elif LAYOUT == "B":
+    MOUTH_PATTERNS = generated_patterns(MOUTH_COLS, MOUTH_ROWS)
+else:
+    MOUTH_PATTERNS = {}
+
+
+def _smile(w, k, z0, n=16):
+    """Parabola from -w to +w (mm): lowest point z0, ends at z0 + k (k > 0 smile, k < 0 frown)."""
+    return [(w * (2.0 * i / n - 1.0), z0 + k * (2.0 * i / n - 1.0) ** 2) for i in range(n + 1)]
+
+
+# Layout H: mouth drawn on the lower screen, relative to its center: ("stroke", path, width) or ("poly", pts)
+SCREEN_MOUTH = {
+    "happy": ("stroke", _smile(38.0, 22.0, -12.0), 6.0),
+    "sad": ("stroke", _smile(38.0, -22.0, 10.0), 6.0),
+    "surprise": ("poly", ellipse_pts(0.0, 0.0, 13.0, 19.0, 28)),
+    "sleepy": ("stroke", [(-18.0, 0.0), (18.0, 0.0)], 5.0),
+    "wink": ("stroke", _smile(44.0, 26.0, -14.0), 9.0),
+    "listening": ("poly", ellipse_pts(0.0, 0.0, 7.0, 11.0, 24)),
+    "angry": ("stroke", [(-36.0, -10.0), (-28.0, 0.0), (28.0, 0.0), (36.0, -10.0)], 6.0),
+}
+
+
+def _eye(a, b, dy=0.0, dz=0.0, cut=None, slope=0.0, out=1):
+    """eye_open with the numbers of the current design (semi-axes 15 x 26) scaled to the layout."""
+    return eye_open(a * SA, b * SB, dy * SA, dz * SB, None if cut is None else cut * SB,
+                    slope * SB / SA, out)
+
+
+SURP = (19.0, 33.0) if LAYOUT == "current" else (16.8, 29.1)      # surprise: 1.12 x the base eye (round eyes)
+LISTEN = (15.0, 28.0, 6.0, 6.0) if LAYOUT == "current" else (15.0, 27.0, 2.0, 3.0)
+WINK_W = 17.0 if LAYOUT == "current" else 14.0
+
+# name: (eye function by side (+1 left = +Y, -1 right = -Y), mouth key)
 EXPRESSIONS = {
-    "happy": (lambda o: eye_open(15, 26), MOUTH_HAPPY),
-    "sad": (lambda o: eye_open(15, 26, cut=8, slope=0.7, out=o), MOUTH_SAD),
-    "surprise": (lambda o: eye_open(19, 33), MOUTH_O),
-    "sleepy": (lambda o: eye_open(16, 22, cut=-4), MOUTH_LINE),
-    "wink": (lambda o: eye_arc() if o < 0 else eye_open(15, 26), MOUTH_BIG),
-    "listening": (lambda o: eye_open(15, 28, dy=6, dz=6), MOUTH_OVAL),
-    "angry": (lambda o: eye_open(16, 24, cut=10, slope=-0.9, out=o), MOUTH_ANGRY),
+    "happy": (lambda o: _eye(15, 26), "happy"),
+    "sad": (lambda o: _eye(15, 26, cut=8, slope=0.7, out=o), "sad"),
+    "surprise": (lambda o: _eye(*SURP), "surprise"),
+    "sleepy": (lambda o: _eye(16, 22, cut=-4), "sleepy"),
+    "wink": (lambda o: eye_arc(WINK_W * SA, 14.0 * SB) if o < 0 else _eye(15, 26), "wink"),
+    "listening": (lambda o: _eye(LISTEN[0], LISTEN[1], dy=LISTEN[2], dz=LISTEN[3]), "listening"),
+    "angry": (lambda o: _eye(16, 24, cut=10, slope=-0.9, out=o), "angry"),
 }
 
 
@@ -773,15 +884,39 @@ def build_cap(M):
     return names
 
 
+def build_head_stacked(M):
+    """Layout H: two landscape phones one above the other (eyes on the upper one, mouth drawn
+    on the lower one). Spine and one arm per phone; no LED matrix, visors or cap."""
+    box("head_spine", -10, 10, -10, 10, AXIS_Z + 24.0, Z_UP_C + 8.0, M["petg_dark"], bev=1.5)
+    for tag, zc in (("low", Z_LOW_C), ("up", Z_UP_C)):
+        box("arm_" + tag, 0, PH_X0, -22, 22, zc - 8, zc + 8, M["petg_dark"], bev=1.0)
+        extrude_x("phone_" + tag, rrect_pts(PH_H, PH_W, 9, cy=0.0, cz=zc), PH_X0, PH_X1,
+                  M["phone"], bev=1.0)
+        flat_poly("screen_" + tag, rrect_pts(SCR_H, SCR_W, 2.5, cy=0.0, cz=zc), PH_X1 + 0.25,
+                  M["screen"])
+    # front cameras at the end of the top edge of each phone (landscape). The upper phone (iPhone 7)
+    # has its top toward +Y; the lower one (iPhone 6s) is rotated 180 degrees, so its camera is at -Y.
+    flat_poly("cam_up", ellipse_pts(PH_H / 2 - 8.5, Z_UP_C, 2.0, 2.0, 16), PH_X1 + 0.35, M["sensor"])
+    flat_poly("cam_low", ellipse_pts(-(PH_H / 2 - 8.5), Z_LOW_C, 2.0, 2.0, 16), PH_X1 + 0.35, M["sensor"])
+    HEAD_NAMES[:] = ["head_spine", "arm_low", "arm_up", "phone_low", "phone_up",
+                     "screen_low", "screen_up"]
+
+
 def build_head(M):
+    if LAYOUT == "H":
+        build_head_stacked(M)
+        return
     zc = HEAD_ZC
     # main frame (spine) over the neck and three branches: two for the eyes and one for the mouth
     box("head_spine", -10, 10, -10, 10, AXIS_Z + 24.0, 340, M["petg_dark"], bev=1.5)
     for tag, sy in (("L", 1), ("R", -1)):
         ya, yb = sorted((sy * 10.0, sy * 40.0))
         box("arm_" + tag, 0, PH_X0, ya, yb, zc - 8, zc + 8, M["petg_dark"], bev=1.0)
-    # the mouth branch passes through the 40 mm gap between the phones
-    box("mouth_arm", 10, MOUTH_X - 8, -14, 14, 256, 272, M["petg_dark"], bev=1.0)
+    # the mouth branch passes through the gap between the phones (40 mm in the current design;
+    # in layout B it is only 10 mm wide, so the arm is 8 mm wide and taller)
+    ma = min(14.0, GAP / 2.0 - 1.0)
+    mz0, mz1 = (256, 272) if LAYOUT == "current" else (265, 305)
+    box("mouth_arm", 10, MOUTH_X - 8, -ma, ma, mz0, mz1, M["petg_dark"], bev=1.0)
     for tag, sy in (("L", 1), ("R", -1)):
         c = sy * PH_Y
         extrude_x("phone_" + tag, rrect_pts(PH_W, PH_H, 9, cy=c, cz=zc), PH_X0, PH_X1,
@@ -824,14 +959,14 @@ def clear_face():
 
 
 def build_mouth(M, rows):
-    if len(rows) != 8 or any(len(r) != 32 for r in rows):
-        raise ValueError("the mouth pattern must have 8 rows of 32 columns")
+    if len(rows) != MOUTH_ROWS or any(len(r) != MOUTH_COLS for r in rows):
+        raise ValueError("the mouth pattern must have %d rows of %d columns" % (MOUTH_ROWS, MOUTH_COLS))
     on_v, on_f, off_v, off_f = [], [], [], []
-    y0 = -LED_PITCH * 31 / 2.0
+    y0 = -LED_PITCH * (MOUTH_COLS - 1) / 2.0
     for i, row in enumerate(rows):
         for j, ch in enumerate(row):
             yc = y0 + LED_PITCH * j
-            zc = MOUTH_ZC + LED_PITCH * 3.5 - LED_PITCH * i
+            zc = MOUTH_ZC + LED_PITCH * (MOUTH_ROWS - 1) / 2.0 - LED_PITCH * i
             lit = ch == "#"
             h = 1.4 if lit else 1.3
             x = (MOUTH_X + (0.15 if lit else 0.08)) * MM
@@ -852,9 +987,9 @@ def build_mouth(M, rows):
 def set_expression(M, name):
     """Draw the expression `name` on the three screens (left eye, right eye and mouth)."""
     clear_face()
-    eye_fn, mouth = EXPRESSIONS[name]
+    eye_fn, mouth_key = EXPRESSIONS[name]
     for tag, sy in (("L", 1), ("R", -1)):
-        c = sy * PH_Y
+        c = sy * (EYE_DY if LAYOUT == "H" else PH_Y)
         item = eye_fn(sy)
         if item[0] == "poly":
             pts = [(c + y, EYE_ZC + z) for y, z in item[1]]
@@ -863,7 +998,34 @@ def set_expression(M, name):
             path = [(c + y, EYE_ZC + z) for y, z in item[1]]
             o = stroke_strip("eye_" + tag, path, item[2], X_FACE, M["face"])
         FACE.append(o.name)
-    build_mouth(M, mouth)
+    if LAYOUT == "H":                       # mouth drawn on the lower screen
+        kind = SCREEN_MOUTH[mouth_key]
+        if kind[0] == "poly":
+            o = flat_poly("mouth_screen", [(y, Z_LOW_C + z) for y, z in kind[1]], X_FACE, M["face"])
+        else:
+            o = stroke_strip("mouth_screen", [(y, Z_LOW_C + z) for y, z in kind[1]], kind[2],
+                             X_FACE, M["face"])
+        FACE.append(o.name)
+    else:
+        build_mouth(M, MOUTH_PATTERNS[mouth_key])
+    if POSED:                               # a new expression is built unrotated: pan it like the rest of the head
+        pose_head(only=set(FACE))
+
+
+POSED = False                                   # True once the head has been panned (see pose_head)
+POSE_PREFIXES = ("neck", "head_spine", "arm_", "phone_", "screen_", "cam_", "visor", "cap_", "tray_",
+                 "mouth_", "eye_")              # parts that rotate with the head (everything above the pan servo)
+
+
+def pose_head(only=None):
+    """Rotate the head parts about the vertical axis by PAN_DEG (they are modeled in world coordinates
+    with the object origin at the world origin, so rotating about Z turns them about the pan axis)."""
+    global POSED
+    POSED = True
+    for name, obj in PARTS.items():
+        if (only is None or name in only) and name.startswith(POSE_PREFIXES):
+            obj.rotation_euler.z = math.radians(PAN_DEG)
+    bpy.context.view_layer.update()
 
 
 def build_robot(M):
@@ -935,6 +1097,8 @@ def build_robot(M):
 
     # --- fabric neck: Ø60, z224-248, 2 folds --------------------------------------
     lathe("neck", neck_profile(), M["fabric_neck"], segs=128, uv_r_mm=27, smooth_angle=50)
+    # static ring at the lid around the rotating neck collar (pan axis: the servo sits inside the body, under the lid)
+    lathe("pan_ring", ring_profile(31.0, 40.0, 224.0, 226.0), M["petg_slate"], segs=96)
     cyl("neck_collar_lo", 27, 224, 229.5, M["petg_dark"], rb1=1.5, segs=64)
     cyl("neck_collar_hi", 26, 242.5, 248, M["petg_dark"], rb0=1.5, segs=64)
 
@@ -958,13 +1122,30 @@ EXPECT = {
     "fabric capsule z124-224, Ø280": (["body_lower", "body_upper"], (-140, 140, -140, 140, 124, 224)),
     "lidar band z130-160": (["lidar_window"], (-140, 140, -140, 140, 130, 160)),
     "neck Ø60, z224-248": (["neck"], (-30, 30, -30, 30, 224, 248)),
-    "frame spine 20x20, z248-340": (["head_spine"], (-10, 10, -10, 10, 248, 340)),
-    "eye phone +Y 67.1x138.3x7.1": (["phone_L"], (26, 33.1, 20, 87.1, 253, 391.3)),
-    "eye phone -Y 67.1x138.3x7.1": (["phone_R"], (26, 33.1, -87.1, -20, 253, 391.3)),
-    "visor +Y (6 mm bar)": (["visor_L"], (24, 52.1, 18.6, 89.5, 391.3, 397.3)),
-    "visor -Y (6 mm bar)": (["visor_R"], (24, 52.1, -89.5, -18.6, 391.3, 397.3)),
-    "mouth plate 128x32, z248-280": (["mouth_pcb"], (45.1, 53.1, -64, 64, 248, 280)),
 }
+if LAYOUT == "H":
+    EXPECT.update({
+        "frame spine 20x20": (["head_spine"], (-10, 10, -10, 10, AXIS_Z + 24.0, Z_UP_C + 8.0)),
+        "lower phone 138.3x67.1x7.1 (landscape)": (
+            ["phone_low"], (PH_X0, PH_X1, -PH_H / 2, PH_H / 2, HEAD_ZB, HEAD_ZB + PH_W)),
+        "upper phone 138.3x67.1x7.1 (landscape)": (
+            ["phone_up"], (PH_X0, PH_X1, -PH_H / 2, PH_H / 2, HEAD_ZB + PH_W + GAP, HEAD_ZT)),
+    })
+else:
+    EXPECT.update({
+        "frame spine 20x20, z248-340": (["head_spine"], (-10, 10, -10, 10, 248, 340)),
+        "eye phone +Y 67.1x138.3x7.1": (
+            ["phone_L"], (PH_X0, PH_X1, PH_Y - PH_W / 2, PH_Y + PH_W / 2, HEAD_ZB, HEAD_ZT)),
+        "eye phone -Y 67.1x138.3x7.1": (
+            ["phone_R"], (PH_X0, PH_X1, -PH_Y - PH_W / 2, -PH_Y + PH_W / 2, HEAD_ZB, HEAD_ZT)),
+        "visor +Y (6 mm bar)": (
+            ["visor_L"], (VIS_X0, VIS_X1, PH_Y - PH_W / 2 - 1.4, PH_Y + PH_W / 2 + 2.4, HEAD_ZT, HEAD_ZT + VIS_T)),
+        "visor -Y (6 mm bar)": (
+            ["visor_R"], (VIS_X0, VIS_X1, -PH_Y - PH_W / 2 - 2.4, -PH_Y + PH_W / 2 + 1.4, HEAD_ZT, HEAD_ZT + VIS_T)),
+        "mouth plate %dx%d, z%d-%d" % (MOUTH_W, MOUTH_H, MOUTH_ZC - MOUTH_H / 2, MOUTH_ZC + MOUTH_H / 2): (
+            ["mouth_pcb"], (MOUTH_X - 8, MOUTH_X, -MOUTH_W / 2, MOUTH_W / 2,
+                            MOUTH_ZC - MOUTH_H / 2, MOUTH_ZC + MOUTH_H / 2)),
+    })
 
 
 if NO_VISORS or CAP:
@@ -973,7 +1154,8 @@ if NO_VISORS or CAP:
 if CAP:
     EXPECT["cap: half tube and brim"] = (
         ["cap_tube", "cap_end_L", "cap_end_R", "cap_brim"],
-        (23.8, 45.3, -89.3, 89.3, 383.3, 397.25))
+        (PH_X0 - CAP_CLR - CAP_WALL, PH_X1 + CAP_CLR + CAP_LIP_X + CAP_BRIM,
+         -(PH_Y + PH_W / 2 + CAP_CLR + CAP_WALL), PH_Y + PH_W / 2 + CAP_CLR + CAP_WALL, 383.3, 397.25))
 
 
 def bbox_mm(names):
@@ -1002,37 +1184,60 @@ def check_geometry(tol=0.8):
     # eyes inside the visible area of their screen
     for tag, sy in (("L", 1), ("R", -1)):
         e = bbox_mm(["eye_" + tag])
-        c = sy * PH_Y
-        good = (e[2] >= c - SCR_W / 2 and e[3] <= c + SCR_W / 2 and
-                e[4] >= EYE_ZMIN and e[5] <= EYE_ZMAX)
+        if LAYOUT == "H":                   # the eyes share the upper screen (104 mm wide, centered on the axis)
+            good = (e[2] >= -SCR_H / 2 and e[3] <= SCR_H / 2 and
+                    e[4] >= EYE_ZMIN and e[5] <= EYE_ZMAX)
+        else:
+            c = sy * PH_Y
+            good = (e[2] >= c - SCR_W / 2 and e[3] <= c + SCR_W / 2 and
+                    e[4] >= EYE_ZMIN and e[5] <= EYE_ZMAX)
         ok &= good
         print("eye %s inside the visible area of its screen: %s" % (tag, "OK" if good else "FAIL"))
-    mo = bbox_mm(["mouth_off"])
-    pc = bbox_mm(["mouth_pcb"])
-    good = mo[2] >= pc[2] and mo[3] <= pc[3] and mo[4] >= pc[4] and mo[5] <= pc[5]
-    ok &= good
-    print("mouth LEDs inside the plate: %s" % ("OK" if good else "FAIL"))
-    # design spacings: 40 mm between phones, mouth 40 mm from the axis and 20 mm in front
-    pl, pr = bbox_mm(["phone_L"]), bbox_mm(["phone_R"])
-    gap = pl[2] - pr[3]
-    good = abs(gap - 40.0) <= tol
-    ok &= good
-    print("gap between phones: %.1f mm (expected 40): %s" % (gap, "OK" if good else "FAIL"))
-    mz = 0.5 * (pc[4] + pc[5]) - AXIS_Z
-    good = abs(mz - 40.0) <= tol
-    ok &= good
-    print("mouth center above the axis: %.1f mm (expected 40): %s" % (mz, "OK" if good else "FAIL"))
-    sc = bbox_mm(["screen_L"])
-    ahead = pc[1] - sc[1]
-    good = abs(ahead - 20.0) <= 0.5
-    ok &= good
-    print("mouth in front of the screens: %.1f mm (expected 20): %s" % (ahead, "OK" if good else "FAIL"))
-    # Home buttons (center 9 mm from the lower edge, Ø11) behind the mouth
-    hz = HEAD_ZB + 9.0
-    good = (pc[4] <= hz - 5.5 and hz + 5.5 <= pc[5] and
-            pc[3] >= PH_Y + 5.5 and pc[2] <= -(PH_Y + 5.5))
-    ok &= good
-    print("Home buttons behind the mouth: %s" % ("OK" if good else "FAIL"))
+    if LAYOUT == "H":
+        ms = bbox_mm(["mouth_screen"])
+        good = (ms[2] >= -SCR_H / 2 and ms[3] <= SCR_H / 2 and
+                ms[4] >= Z_LOW_C - SCR_W / 2 and ms[5] <= Z_LOW_C + SCR_W / 2)
+        ok &= good
+        print("mouth inside the lower screen: %s" % ("OK" if good else "FAIL"))
+        pl, pu = bbox_mm(["phone_low"]), bbox_mm(["phone_up"])
+        gap = pu[4] - pl[5]
+        good = abs(gap - GAP) <= tol
+        ok &= good
+        print("gap between phones: %.1f mm (expected %.0f): %s" % (gap, GAP, "OK" if good else "FAIL"))
+        cu, cl = bbox_mm(["cam_up"]), bbox_mm(["cam_low"])
+        yu, zu = 0.5 * (cu[2] + cu[3]), 0.5 * (cu[4] + cu[5])
+        yl, zl = 0.5 * (cl[2] + cl[3]), 0.5 * (cl[4] + cl[5])
+        good = yu > 0 > yl                  # lower phone rotated 180 degrees: cameras at opposite ends
+        ok &= good
+        print("cameras at opposite ends, baseline %.0f mm (E, diagonal %.0f in Y, %.0f in Z): %s" % (
+            math.hypot(yu - yl, zu - zl), yu - yl, zu - zl, "OK" if good else "FAIL"))
+    else:
+        mo = bbox_mm(["mouth_off"])
+        pc = bbox_mm(["mouth_pcb"])
+        good = mo[2] >= pc[2] and mo[3] <= pc[3] and mo[4] >= pc[4] and mo[5] <= pc[5]
+        ok &= good
+        print("mouth LEDs inside the plate: %s" % ("OK" if good else "FAIL"))
+        # design spacings: gap between phones, mouth height above the axis and 20 mm in front
+        pl, pr = bbox_mm(["phone_L"]), bbox_mm(["phone_R"])
+        gap = pl[2] - pr[3]
+        good = abs(gap - GAP) <= tol
+        ok &= good
+        print("gap between phones: %.1f mm (expected %.0f): %s" % (gap, GAP, "OK" if good else "FAIL"))
+        mz = 0.5 * (pc[4] + pc[5]) - AXIS_Z
+        good = abs(mz - (MOUTH_ZC - AXIS_Z)) <= tol
+        ok &= good
+        print("mouth center above the axis: %.1f mm (expected %.0f): %s" % (mz, MOUTH_ZC - AXIS_Z, "OK" if good else "FAIL"))
+        sc = bbox_mm(["screen_L"])
+        ahead = pc[1] - sc[1]
+        good = abs(ahead - 20.0) <= 0.5
+        ok &= good
+        print("mouth in front of the screens: %.1f mm (expected 20): %s" % (ahead, "OK" if good else "FAIL"))
+        # Home buttons (center 9 mm from the lower edge, Ø11) behind the mouth
+        hz = HEAD_ZB + 9.0
+        good = (pc[4] <= hz - 5.5 and hz + 5.5 <= pc[5] and
+                pc[3] >= PH_Y + 5.5 and pc[2] <= -(PH_Y + 5.5))
+        ok &= good
+        print("Home buttons behind the mouth: %s" % ("OK" if good else "FAIL"))
     # stability: drive axle ahead of the global CoM (x = 0) and caster wheel 110 mm behind
     tr = bbox_mm(["tire_R", "treads_R"])
     ax = 0.5 * (tr[0] + tr[1])
@@ -1351,11 +1556,11 @@ def render_expressions(cam, M, calibrate):
     paths = []
     for name in EXPRESSIONS:
         set_expression(M, name)
-        path = os.path.join(HERE, "robot_face_%s.png" % name)
+        path = os.path.join(HERE, "robot_face%s_%s.png" % (SUFFIX, name))
         render_to(path, w, h, spp)
         paths.append(path)
     try:
-        out = os.path.join(HERE, "robot_expressions.png")
+        out = os.path.join(HERE, "robot_expressions%s.png" % SUFFIX)
         contact_sheet(paths, out)
         print("\nExpressions sheet:", out)
     except Exception as e:
@@ -1379,6 +1584,8 @@ def main():
     if not check_geometry():
         print("\nERROR: the geometry does not match the design measurements. Final render cancelled.")
         sys.exit(2)
+    if PAN_DEG:
+        pose_head()                         # after the geometry check, which assumes the head facing front
     build_world()
     setup_render(sc)
 
@@ -1389,7 +1596,7 @@ def main():
     build_lights(target)
 
     if "--save-blend" in ARGS:
-        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "robot.blend"))
+        bpy.ops.wm.save_as_mainfile(filepath=os.path.join(HERE, "robot%s.blend" % SUFFIX))
 
     if not only:
         if "--skip-preview" not in ARGS:

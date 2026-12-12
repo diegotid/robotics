@@ -10,7 +10,7 @@ Roadmap for building the platform described in [`custom-base.md`](custom-base.md
 | --- | --- | --- | --- |
 | 0 | Sound game on the Mac | None | Already defined in `rolling.md` |
 | 1 | Simulation of the base and the route | None | — |
-| H | Head app on the bench: eye that listens, voice, optional second eye (parallel track) | None (iPhones owned; paid developer account) | — |
+| H | Head app on the bench: eyes that listen, voice, optional second phone for the mouth (parallel track) | None (iPhones owned; paid developer account) | — |
 | 2 | Physical base with safe stop | Block A | Phase 1 results and home route measured |
 | 3 | Map and navigation of one route | Block B | Phase 2 base stable and repeatable |
 | 4 | Mounted head and voice | Block C (reduced) | Phase 0 approved in real use and H1 passed |
@@ -36,7 +36,7 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 
 ## Track H · Head app on the bench (parallel to phases 0–2)
 
-Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face detection, microphone, speaker) and, optionally, the iPhone 6s (second eye, no sound). Full design and risks in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md) (sections 6 and 9); message protocol in [`head-protocol.md`](../software/head-protocol.md), used from H1 through phase 4. H0–H2 here correspond to phases 0–2 of the design document. No robot and no purchases are needed: the iPhones, the paid Apple developer account and the iMac with Xcode 26.3 are already available.
+Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eyes, face detection, microphone, speaker) and, optionally, the iPhone 6s (mouth screen, no sound). Full design and risks in [`iphone-head-sensors.md`](../design/iphone-head-sensors.md) (sections 6 and 9); message protocol in [`head-protocol.md`](../software/head-protocol.md), used from H1 through phase 4. H0–H2 here correspond to phases 0–2 of the design document. No robot and no purchases are needed: the iPhones, the paid Apple developer account and the iMac with Xcode 26.3 are already available.
 
 **Time box:** two weeks for H0 + H1. If exceeded, cut scope; do not extend, so the base phases are not delayed.
 
@@ -52,7 +52,7 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face 
 
 ### H1 · The eye that listens (iPhone 7, bench)
 
-- Full-screen eye that follows faces detected on the phone; only metadata leaves the phone, not video.
+- Two eyes drawn on the landscape screen that follow faces detected on the phone; only metadata leaves the phone, not video.
 - Microphone opened from a key on the Mac (the "Talk" button replaces it in phase 4), PCM to STT on the Mac, TTS audio back; heartbeat with battery and thermal state.
 - Preloaded game sounds from phase 0, played locally by the app.
 - **Acceptance:**
@@ -62,10 +62,10 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face 
   - 2 h plugged in with no `thermalState ≥ serious` and no crash;
   - reconnection < 5 s after cutting Wi-Fi.
 
-### H2 · Two eyes (optional, iPhone 6s)
+### H2 · Eyes and mouth on two phones (optional, iPhone 6s)
 
-- Blink and gaze synchronized across both phones with the common clock.
-- **Acceptance:** blink offset ≤ 1 frame (16.7 ms) in 240 fps video over 50 repetitions over Wi-Fi.
+- The iPhone 6s draws the mouth; the opening follows the voice with `mouth.track` timed from `tts.playout`, and expressions and blinks stay synchronized across both phones with the common clock.
+- **Acceptance:** expression and blink offset between the phones ≤ 1 frame (16.7 ms) in 240 fps video over 50 repetitions over Wi-Fi; the mouth moves within 100 ms of the voice starting (to be refined once measured).
 - If H1 used up the time box, defer H2 until phase 3.
 
 **Out of scope for track H:** mounting in the head, calibration, supervised Single App Mode, debug video (WebRTC), USB link and hysteresis charging. They belong to phase 4 and later.
@@ -96,14 +96,16 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face 
 ## Phase 4 · Mounted head and voice
 
 - **Prerequisite:** H1 passed. The app already exists; this phase puts it in the robot.
-- Purchases of **block C**, reduced: head power with a charge switch per phone (C7), buttons (C5), frame (C8), and tilt servo and mouth if wanted (C4, C6). The microphone array and external speaker (C1, C2) are bought only if H1 failed the echo test. No Android is bought; the screens are the owned iPhones (C3).
-- Eyes: iPhone 7 (master) and iPhone 6s (screen only) with the native Swift app, in supervised Single App Mode. The app is the WebSocket server (Bonjour); `head_bridge` on the Mac, later on the onboard computer, is the client and publishes to ROS 2. Face states: idle, listening, speaking, gaze. This replaces the Android + rosbridge plan of [`android-face.md`](../design/android-face.md), which stays as an alternative.
-- Mounting and system work: phones in the printed head, intrinsic and extrinsic calibration, charging between 40 % and 80 % controlled by the robot, and the thermal ladder in the app (design sections 5 and 7).
+- Purchases of **block C**, core (~€108–257): head power with a charge switch per phone (C7) and servo supply (C13), buttons (C5), tilt and pan servos with the pan bearing (C4a–C4c), frame (C8), and cabling (C10–C12: right-angle Lightning cables, inline connectors, sleeve). The head turns ±90° with its own pan servo. There is no LED mouth to buy: the mouth is drawn on the iPhone 6s. The microphone array and external speaker (C1, C2) are bought only if H1 failed the echo test; the USB hub and OTG adapter (C14) only if the head link moves to USB in phase 5. No Android is bought; the screens are the owned iPhones (C3).
+- Eyes and mouth: iPhone 7 (master, upper, eyes) and iPhone 6s (lower, mouth, rotated 180°) with the native Swift app, in supervised Single App Mode. The app is the WebSocket server (Bonjour); `head_bridge` on the Mac, later on the onboard computer, is the client and publishes to ROS 2. Face states: idle, listening, speaking, gaze, mouth opening. This replaces the Android + rosbridge plan of [`android-face.md`](../design/android-face.md), which stays as an alternative.
+- Head mechanics: tilt ±20° and pan ±90° (180° servo, metal gears, bearing at lid level, stops), frame printed by a service from [`head-frame-brief.md`](../design/head-frame-brief.md) (2–3 iterations, starting with fit coupons), and cabling per [`head-cabling.md`](../design/head-cabling.md) (right-angle Lightning, plug clamps, detachable connector, power-only cables; data over USB waits for phase 5 and a charge-current test).
+- Mounting and system work: phones in the printed head, intrinsic and extrinsic calibration (two joints: pan and tilt), charging between 40 % and 80 % controlled by the robot, and the thermal ladder in the app (design sections 5 and 7).
 - Microphone off by default; it is activated with the "Talk" button, and the app closes it after 15 s even if the host does not. Local STT (for example whisper.cpp), local TTS (Piper or another Spanish voice that sounds good) and local LLM with the measurements from `microduck.md` (phase 1).
 - Agent interface with allowed actions: `go_to(place)`, `say`, `sound`, `stop`. The agent never publishes speeds. Web search results, if enabled, are untrusted data and cannot order actions.
 - The immediate sound response does not wait for the model.
 - **Acceptance:** the immediate sound is heard in < 300 ms from activation (measured as described in `rolling.md`); the model's first sentence is measured separately; without internet, the game and the prepared phrases remain available; with the LLM down, there is no silence and no unexpected movement.
-- **Acceptance (mounted head):** after a phone restart the app comes back on its own; extrinsic calibration error < 1° rotation and < 5 mm translation; 8 h in a row without intervention; if the bridge disappears for 3 s, the eyes go to the safe state with the microphone closed.
+- **Acceptance (head mechanics):** pan reaches ±90° and tilt ±20° with no collision or pinch point at the lid; the cable bundle passes the cycle test (target ≥ 50,000 cycles [A]); each phone stays seated under a 10 N pull and can be removed without cutting anything; the servo supply is cut by the physical stop.
+- **Acceptance (mounted head):** after a phone restart the app comes back on its own; extrinsic calibration error < 1° rotation and < 5 mm translation; 8 h in a row without intervention; if the bridge disappears for 3 s, the face goes to the safe state with the microphone closed.
 
 ## Phase 5 · Dock and autonomous charging
 
@@ -149,7 +151,7 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eye, face 
 - **Old iPhone batteries:** ten-year-old cells inside a printed head are a fire and swelling risk. Check health, replace, and limit charging to 40–80 % before mounting.
 - **Yearly signing expiry:** with the paid account the app stops opening after about a year. Put the renewal date in the calendar a month ahead.
 - **Echo cancellation:** it decides whether C1 and C2 are needed. Measure it in H1, before the block C purchase.
-- **iPhone 6s account lock:** if it cannot be released, run the head with one phone and defer H2 (design risk 9b).
+- **iPhone 6s account lock:** if it cannot be released, run the head with one phone (eyes only) and defer H2 (design risk 9b).
 
 ## First task for Codex (phase 1)
 

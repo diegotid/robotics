@@ -60,14 +60,14 @@ It is normally possible, with these caveats:
 
 Order of preference:
 
-1. **Pan with the base.** With differential wheels, the base turns and the head only needs tilt. It allows a heavier screen.
+1. **Pan with the base** (superseded: the head now has its own pan servo, see [`multi-screen-head.md`](multi-screen-head.md#pan-horizontal-turn)). With differential wheels, the base turns and the head only needs tilt. It allows a heavier screen.
 2. **Mask or frame** 3D-printed around the phone; the head looks bigger and only the eyes show.
 3. **Lightweight screen** of 5–7" over HDMI or DSI to the Pi (the phone audio and microphone are lost).
 4. **Fresnel magnifier** (experiment only). It weighs about 10–40 g (estimated), but it needs spacing from the screen (more depth and moment on the head), shifts the image with viewing angle, distorts the edges, reflects and magnifies the pixel. Useful only up to ~1.3–2×.
 
 ## Alternative architecture: two eyes and a mouth
 
-Status: proposal, untested. One small phone per eye, mounted in a 3D-printed frame that replaces the mask. The mouth is an LED matrix (C6 in the BOM) instead of a third phone.
+Status: proposal, untested. One small phone per eye, mounted in a 3D-printed frame that replaces the mask. The mouth was first an LED matrix (C6 in the BOM, discarded on 12 December 2026); the chosen design draws it on the lower of two stacked phones, see [`multi-screen-head.md`](multi-screen-head.md).
 
 ### Advantages
 
@@ -84,7 +84,7 @@ Status: proposal, untested. One small phone per eye, mounted in a 3D-printed fra
 
 ### Mouth
 
-8×32 LED matrix (MAX7219 or similar) driven by the base microcontroller or by the Pi. Alternative: a 2–3" SPI screen. A third phone only if one is already spare and the tilt servo has torque to spare.
+**Superseded.** The mouth is drawn on the screen of the lower phone ([`multi-screen-head.md`](multi-screen-head.md)). The 8×32 LED matrix (MAX7219 or similar) and the 2–3" SPI screen considered here were discarded: more parts, a controller and wiring for a mouth that a phone screen draws more smoothly.
 
 ### Minimal test (fixed frame, no servos)
 
@@ -96,7 +96,9 @@ Status: proposal, untested. One small phone per eye, mounted in a 3D-printed fra
 
 ## Horizontal turn by the body
 
-Decision: the horizontal turn (pan) is done by the base, which rotates in place with its differential drive. The head has only a tilt servo.
+> **Superseded on 12 December 2026.** The head now has its own pan servo inside the body, under the lid, with ±90° of range ([`multi-screen-head.md`](multi-screen-head.md#pan-horizontal-turn)). The base turns only for angles beyond the head's range. The text below is the original reasoning, kept as a record; the "What needs care" points about safety and odometry still apply to the base turns that remain.
+
+Original decision: the horizontal turn (pan) is done by the base, which rotates in place with its differential drive. The head has only a tilt servo.
 
 ### What gets simpler
 
@@ -111,18 +113,18 @@ Decision: the horizontal turn (pan) is done by the base, which rotates in place 
 3. **Odometry.** Turns in place add drift; the EKF with IMU absorbs it, but it must be measured on carpet and on smooth floor.
 4. **Wear and noise of the drive motors.** Measure in real use.
 
-## Three-screen frame
+## Frame (earlier three-screen version)
 
 Status: preliminary design, not printed or tested. Printing is outsourced to a service (no own printer); plan for 2–3 iterations. An entry-level printer is alternative C9 in the BOM.
 
-**The geometry in this section is superseded by [`multi-screen-head.md`](multi-screen-head.md):** instead of a flat frame with three housings, the main frame is a spine with three branches (two eye branches with a visor and one mouth branch in front), with 40 mm between the phones. What follows (material, cable routing, tests) holds except where it conflicts with that document.
+**The geometry in this section is superseded by [`multi-screen-head.md`](multi-screen-head.md):** instead of a flat frame with three housings, the main frame is a spine with two arms, one per phone, and the two phones are stacked in landscape with 6 mm between them. What follows (material, cable routing, tests) holds except where it conflicts with that document.
 
-- **Part (earlier version):** a single printed part (or two halves) with three housings: two for the eye phones and one for the LED matrix.
+- **Part (earlier version):** a single printed part (or two halves) with three housings: two for the phones and one for the LED matrix.
 - **Material:** PETG or ASA/ABS rather than PLA, because of the heat from the phones while charging (unverified recommendation).
 - **Retention:** tabs and a screw, with removable phones so the battery can be inspected or a phone replaced without discarding the frame.
 - **Openings:** camera, microphone and speaker of the master phone left uncovered; ventilation; access to the USB-C port of each phone.
 - **Cable routing:** a rear channel that gathers the cables from the three housings into a single bundle and takes them out through the tilt axis, with a service loop and strain relief. Angled USB-C connectors so they do not stick out.
-- **Bundle:** 2 USB-C charging cables (plus data if tethering is used), power and signal for the LED matrix, all in a single detachable connector at the base of the head so the head can be removed without unplugging each cable.
+- **Bundle:** 2 USB-C charging cables (plus data if tethering is used), all in a single detachable connector at the base of the head so the head can be removed without unplugging each cable.
 - **Center of gravity:** tilt axis as close as possible to the head center of gravity to minimize servo torque.
 - **"Stop" and "Talk" buttons:** on the body, not on the head. The stop cannot depend on the head.
 

@@ -13,7 +13,7 @@
 </p>
 
 <p align="center">
-  <img src="renders/blender/robot_final.png" alt="Render of the robot: a round base with two wheels, a fabric neck and a three-screen head" width="780">
+  <img src="renders/blender/robot_final.png" alt="Render of the robot: a round base with two wheels, a fabric neck and a head made of two stacked phones" width="780">
 </p>
 
 <p align="center"><sub>Render of the current proposal (Blender, <a href="renders/blender/robot_render.py"><code>robot_render.py</code></a>). Dimensions and masses are unvalidated estimates.</sub></p>
@@ -28,7 +28,7 @@ The project is also a learning bench: mechanics, electronics, firmware, ROS 2, N
 
 ## The face
 
-The head uses two recycled phones as eyes and an LED matrix as the mouth. Expressions are software: seven states (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) rendered by the same script.
+The head uses two recycled iPhones stacked in landscape: the upper one draws the eyes and carries the camera, microphone and speaker; the lower one, rotated 180°, draws the mouth. The head tilts ±20° and pans ±90° on two servos, with a pan servo inside the body, power cables running through the neck and a frame printed by a service. Expressions are software: seven states (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) rendered by the same script.
 
 <p align="center">
   <img src="renders/blender/robot_expressions.png" alt="Seven head expressions: happy, sad, surprise, sleepy, wink, listening and angry" width="780">
@@ -72,9 +72,9 @@ All content lives in [`docs/`](docs/README.md), organized by type.
 
 | Folder | Content |
 | --- | --- |
-| [`docs/platform/`](docs/platform/) | What is built and how: [architecture](docs/platform/custom-base.md), [phases](docs/platform/phases.md) and [bill of materials](docs/platform/bom.md) |
-| [`docs/design/`](docs/design/) | Mechanical and head design: [iPhone head sensors](docs/design/iphone-head-sensors.md), [Android face (alternative)](docs/design/android-face.md), [three-screen head](docs/design/multi-screen-head.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
-| [`docs/software/`](docs/software/) | [Onboard learned policy](docs/software/onboard-policy.md) (trained in Isaac, run in ONNX) |
+| [`docs/platform/`](docs/platform/) | What is built and how: [architecture](docs/platform/custom-base.md), [compute topology](docs/platform/compute-topology.md), [phases](docs/platform/phases.md) and [bill of materials](docs/platform/bom.md) |
+| [`docs/design/`](docs/design/) | Mechanical and head design: [iPhone head sensors](docs/design/iphone-head-sensors.md), [Android face (alternative)](docs/design/android-face.md), [two-phone head](docs/design/multi-screen-head.md), [head cabling](docs/design/head-cabling.md), [head frame brief](docs/design/head-frame-brief.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
+| [`docs/software/`](docs/software/) | [Head protocol](docs/software/head-protocol.md), [head kiosk runbook](docs/software/head-kiosk-runbook.md) and [onboard learned policy](docs/software/onboard-policy.md) (trained in Isaac, run in ONNX) |
 | [`docs/decisions/`](docs/decisions/) | Why each path was chosen: [custom base vs Microduck](docs/decisions/diy-vs-microduck.md) and [PlayBook as a face](docs/decisions/playbook-screen.md) |
 | [`docs/earlier-options/`](docs/earlier-options/) | Alternatives assessed before the custom base: [Microduck](docs/earlier-options/microduck.md) and [Rolling](docs/earlier-options/rolling.md) |
 | [`renders/`](renders/) | Blender model and render, expression images and shell studies |
@@ -93,8 +93,9 @@ All content lives in [`docs/`](docs/README.md), organized by type.
 Requires [Blender](https://www.blender.org/) (the script is compatible with 3.x–4.x). From `renders/blender`:
 
 ```bash
-blender -b -P robot_render.py -- --save-blend
-blender -b -P robot_render.py -- --expression sad     # expression of the main render
+blender -b -P robot_render.py -- --save-blend --expressions   # preview, final render, 7 expressions and robot.blend
+blender -b -P robot_render.py -- --expression sad             # expression of the main render
+blender -b -P robot_render.py -- --pan 45                     # head panned 45° (-90 to 90)
 ```
 
 Options and geometry assumptions are in [`multi-screen-head.md`](docs/design/multi-screen-head.md#how-to-render).

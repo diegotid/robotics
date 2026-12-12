@@ -1,6 +1,6 @@
 # Reused iPhones as the robot's eyes, ears and voice
 
-Design of the setup of two reused iPhones (iPhone 7 and iPhone 6s) as sensors and actuators of the head: camera, microphone, speaker and eye screens. It complements [`multi-screen-head.md`](multi-screen-head.md) (geometry) and [`android-face.md`](android-face.md) (Android alternative and split of functions). There is no app code yet.
+Design of the setup of two reused iPhones (iPhone 7 and iPhone 6s) as sensors and actuators of the head: camera, microphone, speaker, eye screens and mouth screen. It complements [`multi-screen-head.md`](multi-screen-head.md) (geometry) and [`android-face.md`](android-face.md) (Android alternative and split of functions). There is no app code yet.
 
 **Status:** design; nothing tested on hardware. **Date:** 12 December 2026. No personal data, device IDs or credentials.
 
@@ -20,7 +20,7 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 
 | Item | Value | Origin |
 | --- | --- | --- |
-| iPhones | 1 × iPhone 7 and 1 × iPhone 6s, factory restored, no iCloud account, connected to a Mac with Xcode | Author's answer (12/12/2026). **Change from `multi-screen-head.md`**, which uses an iPhone 6 |
+| iPhones | 1 × iPhone 7 and 1 × iPhone 6s, factory restored, no iCloud account, connected to a Mac with Xcode | Author's answer (12/12/2026). `multi-screen-head.md` uses these two |
 | iOS | Both iPhones on **iOS 15.8.8**. The iPhone 6s was on iOS 14.4 and still signed in to an Apple Account whose "Sign Out" button was disabled; signing out and setting it up without an account is still to be confirmed | Author's answers (12/12/2026) |
 | Compute | Mac as host now; light onboard SBC (variant T of [`custom-base.md`](../platform/custom-base.md)) later | Author's answer |
 | Network | Home Wi-Fi | Author's answer |
@@ -34,7 +34,7 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 
 | Topic | Decision | Main trade-off |
 | --- | --- | --- |
-| Roles | **iPhone 7 = master** (screen, camera for faces, microphone and speaker). **iPhone 6s = screen only** (camera optional in a later phase) | The 6s hardware is underused in exchange for a single echo to cancel and less heat |
+| Roles | **iPhone 7 = master**, upper (eyes screen, camera for faces, microphone and speaker). **iPhone 6s = mouth screen**, lower and rotated 180° (camera optional in a later phase) | The 6s hardware is underused in exchange for a single echo to cancel and less heat |
 | Perception | Face detection **on the iPhone 7 itself**; metadata leaves the phone, not video | Less model flexibility on the host in exchange for privacy, latency and bandwidth |
 | Video (when needed) | **WebRTC** (H.264) published via WHIP to a media server on the Mac | More complexity than MJPEG in exchange for congestion control, low latency and a reusable standard |
 | Audio | **Own channel** (PCM over WebSocket) with `AVAudioEngine` and voice processing, not WebRTC audio | Buffering and sync have to be built, but echo cancellation also covers the local sounds |
@@ -50,38 +50,39 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 
 | Function | iPhone 7 (master) | iPhone 6s (secondary) | Reason |
 | --- | --- | --- | --- |
-| Screen (eye) | Yes | Yes | This is the function that justifies two phones |
+| Screen | Yes: draws the two eyes (upper phone) | Yes: draws the mouth (lower phone, rotated 180°) | This is the function that justifies two phones |
 | Front camera | Yes: faces and people | Not in the MVP; optional in phase 4 as an auxiliary view | The 7 records 1080p with the front camera and encodes HEVC; the 6s stays at 720p and H.264 [F] |
 | Microphone | Yes | **Off** | Echo cancellation only works with the microphone and speaker of the same device [F/?] |
 | Speaker | Yes (stereo: bottom and earpiece) | **Muted** | If the 6s played sound, the 7 would pick it up as echo it cannot cancel |
 | Local detection | Faces, audio level, battery, thermal | Battery, thermal | The 6s A9 is slower and its camera is worse |
 
-**Trade-off.** Using both cameras would give a stereo baseline of ~100–110 mm [E], but they are different sensors, with no trigger sync and going over Wi-Fi: they are not usable for reliable depth (already ruled out in `android-face.md`). The second camera adds heat, power draw and complexity for little value in the chosen use cases. Revisit if a use case needs to see to the sides.
+**Trade-off.** Using both cameras would give a stereo baseline of ~142 mm [E] (diagonal: 121 mm in Y and 73 mm in Z, because the lower phone is rotated 180°; it was ~107 mm with the upright phones), but they are different sensors, with no trigger sync and going over Wi-Fi: they are not usable for reliable depth (already ruled out in `android-face.md`). The second camera adds heat, power draw and complexity for little value in the chosen use cases. Revisit if a use case needs to see to the sides.
 
 ### Mounting and orientation
 
 Per [`multi-screen-head.md`](multi-screen-head.md) (convention: mm, Z up, +X robot front, +Y left):
 
-- **Placement:** head, two branches of the spine, phones **upright (portrait)**, screen facing +X, 40 mm between them. Screen plane at x ≈ 33 mm.
-- **Side:** irrelevant for the design. [R] iPhone 7 on +Y (robot's left), and fix it in the calibration; record the role, never the serial number.
-- **Front camera:** near the top edge, ~8.5 mm from it (from memory, **measure**), at z ≈ 383 mm above the floor and ~159 mm above the tilt axis (z = 224) [E].
-- **Tilt:** ±20° (limit from the head document). With a 159 mm arm, the camera moves ~54 mm in X at 20° of tilt; this goes into the extrinsics (section 7).
-- **Horizontal turn:** done by the base; the camera stays fixed relative to the body in yaw.
+- **Placement:** head, two arms of the spine, phones in **landscape**, stacked, screen facing +X, 6 mm between them. Screen plane at x ≈ 33 mm.
+- **Side:** the **iPhone 7 is the upper phone** with its top edge toward +Y (robot's left), so its camera is at y ≈ +60.65 mm; the **iPhone 6s is the lower phone, rotated 180°**, so its camera (if ever enabled) is at y ≈ −60.65 mm. Fix the roles in the calibration; record the role, never the serial number.
+- **Front camera (iPhone 7):** ~8.5 mm from the end of its top edge (from memory, **measure**), at z ≈ 359.65 mm above the floor and ~136 mm above the tilt axis (z = 224), 60.65 mm to the side of the axis [E].
+- **Tilt:** ±20° (limit from the head document). With a 136 mm arm, the camera moves ~46 mm in X at 20° of tilt; this goes into the extrinsics (section 7).
+- **Horizontal turn:** the head has a pan servo (±90°, see [`multi-screen-head.md`](multi-screen-head.md#pan-horizontal-turn)). The camera is no longer fixed in yaw relative to the body: the navigation camera (B3) and the microphones of the body keep their own frame, and the head camera pose depends on both joints (see the transform chain).
 - **Rear cameras:** they face the spine and are covered. Not used. [R] Do not open holes for them unless a use case appears.
-- **Mass:** the iPhone 6s weighs 143 g and measures 138.3 × 67.1 × 7.1 mm [F], versus 129 g and 6.9 mm for the iPhone 6. The head gains ~14 g and the phone slot needs 0.2 mm more thickness. **Update** `multi-screen-head.md` (`PH_T`, masses and servo torque).
+- **Short ends:** the Lightning port, bottom speaker and Home button of each phone are now at a short end, uncovered (the iPhone 7 at −Y, the 6s at +Y). See `multi-screen-head.md`.
+- **Mass:** the iPhone 6s weighs 143 g and measures 138.3 × 67.1 × 7.1 mm [F], versus 129 g and 6.9 mm for the iPhone 6. Head mass and servo torque are in `multi-screen-head.md`.
 
 ### Field of view
 
 Apple does not publish the field of view of these front cameras [F]. The only published focal length is that of the iPhone 7 Plus front camera, ~32 mm equivalent; it is not confirmed that the iPhone 7 uses the same one [F].
 
-With 32 mm equivalent [A], and the phone **in portrait** (the long side of the sensor is vertical):
+With 32 mm equivalent [A], and the phone **in landscape** (the long side of the sensor is horizontal):
 
-| Capture format | Horizontal FOV (short side) | Vertical FOV (long side) |
+| Capture format | Horizontal FOV (long side) | Vertical FOV (short side) |
 | --- | --- | --- |
-| 16:9 (e.g. 1280 × 720) | ~34° [E] | ~57° [E] |
-| 4:3 (e.g. 640 × 480) | ~44° [E] | ~57° [E] |
+| 16:9 (e.g. 1280 × 720) | ~57° [E] | ~34° [E] |
+| 4:3 (e.g. 640 × 480) | ~57° [E] | ~44° [E] |
 
-**Design consequence.** In portrait the horizontal field is narrow. [R] Capture in **4:3** to gain ~10° horizontally for free, and let the body turn when the person leaves the frame (threshold and hysteresis from `android-face.md`). Read the real value with `AVCaptureDevice.Format.videoFieldOfView` and measure it during calibration. *Trade-off:* at the same width, 4:3 gives fewer pixels per degree than 16:9, which is irrelevant for faces at 0.5–3 m.
+**Design consequence.** In landscape the horizontal field is wide (it was ~34–44° in portrait) and the vertical one is the narrow one. [R] Capture in **4:3** to gain ~10° vertically for free, and use the tilt (±20°) to keep faces in view: a standing adult 1.5 m away is ~39° above a camera at 0.36 m, which the tilt covers but a fixed camera would not. Let the body turn when the person leaves the frame sideways (threshold and hysteresis from `android-face.md`). Read the real value with `AVCaptureDevice.Format.videoFieldOfView` and measure it during calibration. *Trade-off:* at the same width, 4:3 gives fewer pixels per degree than 16:9, which is irrelevant for faces at 0.5–3 m.
 
 ## 2. Video pipeline
 
@@ -114,7 +115,7 @@ Two local detectors, from lower to higher cost:
 
 H.264 and not HEVC: the 6s does not encode HEVC in hardware (it needs an A10) [F], and H.264 is the common codec of WebRTC and browsers. HEVC would only save bitrate, which is plentiful here.
 
-Fixed camera settings [R]: format, fps (`activeVideoMin/MaxFrameDuration`), portrait orientation on the connection, no mirroring in the data, stabilization off, and continuous exposure with a time cap to avoid blur. The front cameras of these models are fixed-focus [A], which favours stable intrinsics.
+Fixed camera settings [R]: format, fps (`activeVideoMin/MaxFrameDuration`), landscape orientation on the connection (upright for the robot), no mirroring in the data, stabilization off, and continuous exposure with a time cap to avoid blur. The front cameras of these models are fixed-focus [A], which favours stable intrinsics.
 
 ### Transport: comparison
 
@@ -147,7 +148,7 @@ Fixed camera settings [R]: format, fps (`activeVideoMin/MaxFrameDuration`), port
 ### Echo cancellation: the delicate point
 
 1. **The echo reference is what plays through the voice processing engine.** There are signs that voice processing only cancels well what goes in and out through the same engine [?] (a single forum report). [R] Everything that plays in the head goes through a single `AVAudioEngine`. That is why WebRTC audio is **not** used: libwebrtc brings its own audio module, and mixing the local sounds into it is hard.
-2. **Adverse geometry.** The bottom speaker and the bottom microphone sit on the same edge, behind the mouth plate at 20 mm, which reflects sound back to the microphone. Measure the real echo return loss enhancement (ERLE).
+2. **Geometry.** The bottom speaker and the bottom microphone sit on the same short edge, at the −Y end of the head, and nothing covers them (the mouth plate that reflected sound to the microphone is gone). The sound leaves sideways, not toward the front. Measure the real echo return loss enhancement (ERLE) and the level in front of the robot.
 3. **Convergence.** The canceller needs a short period before it suppresses well (more than 20 dB, according to an Apple engineer [F]). Start the engine when the app launches, not when "Talk" is pressed.
 4. **Volume.** There are reports of lower volume with voice processing active [F, forum]. Measure the level in a room with the mode enabled, not with the bare speaker.
 5. **Barge-in.** With AEC, the microphone can hear the person while the robot speaks. Control over the ducking of other audio only exists from iOS 17 [F], so it is not available on iOS 15.
@@ -160,7 +161,7 @@ Here "syncing with the video" does not mean lip sync of a broadcast (nobody watc
 
 | What is synced | Why | Mechanism |
 | --- | --- | --- |
-| Mouth (LED matrix) with the voice playing on the iPhone | The mouth is driven by the microcontroller or the SBC, not by the phone | The app reports the real playback start time (`tts.playout`) in the common clock; the robot schedules the mouth from that time and the phoneme timings or envelope sent by the TTS |
+| Mouth (iPhone 6s screen) with the voice playing on the iPhone 7 | The mouth is on a different phone from the one that plays the sound | The iPhone 7 reports the real playback start time (`tts.playout`) in the common clock; the bridge sends the iPhone 6s a `mouth.track` (level envelope) timed from that start |
 | Blinking and gaze of both eyes | An offset of a few tens of ms is already noticeable [E] | Events with a future `at` in the common clock: each phone executes them on its next screen refresh |
 | Faces and microphone audio | Knowing who is speaking (later) | Every audio frame and every face list carries its capture time in the common clock |
 
@@ -240,7 +241,7 @@ How it works: the app reports the level (`UIDevice.batteryLevel`; it may come in
 
 [R] **Replace both batteries before mounting the head.** A new battery costs little compared with the risk of a swollen one inside a printed part [E]; monthly visual inspection anyway.
 
-[R] 5 V supply with Apple charge signaling (or "auto-detect") on each output, and angled Lightning cables as already planned in `multi-screen-head.md`.
+[R] 5 V supply with Apple charge signaling (or "auto-detect") on each output, and right-angle Lightning cables with printed plug clamps, as designed in [`head-cabling.md`](head-cabling.md).
 
 ### Thermal ladder in the app [R]
 
@@ -253,7 +254,7 @@ The app reads `ProcessInfo.thermalState` (iOS 11 and later [F]) and acts before 
 | `serious` | Stop D/H video, detection at 5 fps, ask the robot to cut charging |
 | `critical` | Eyes only at minimum brightness; camera off; notify the host of "degraded head" |
 
-Lowering brightness is the cheapest lever: on a phone with the screen always on, the backlight is one of the largest consumers [A]. Mechanical design: an air gap between the back of the phone and the spine, vents in the cap, and PETG or ASA (already in `android-face.md`).
+Lowering brightness is the cheapest lever: on a phone with the screen always on, the backlight is one of the largest consumers [A]. Mechanical design: an air gap between the back of the phone and the spine, vents in the rails, and PETG or ASA (already in `android-face.md`).
 
 ## 6. iOS system configuration
 
@@ -340,18 +341,22 @@ Decided: **paid Apple Developer Program**.
 - `NSLocalNetworkUsageDescription` and `NSBonjourServices` (local network, iOS 14 and later [F]). The dialog appears once; accept it before enabling the kiosk.
 - `NSAppTransportSecurity > NSAllowsLocalNetworking` for `ws://` on the LAN [A].
 - `UIRequiresPersistentWiFi = YES` so iOS does not turn Wi-Fi off while the app is open [A].
-- `UIRequiresFullScreen`, hidden status bar, orientation fixed to portrait.
+- `UIRequiresFullScreen`, hidden status bar, orientation fixed to landscape: `landscapeRight` on the iPhone 7 and `landscapeLeft` on the 6s (rotated 180°), chosen by role.
 - No background modes: the app always lives in the foreground thanks to the kiosk.
 
 ### Kiosk mode
 
 | Option | Survives a restart | Escape | Cost | When |
 | --- | --- | --- | --- | --- |
-| **Guided Access** (triple-click Home, with passcode) | No: it must be re-enabled after a restart [A] | Triple-click Home, which in this design sits behind the mouth | None | Bench and first tests |
+| **Guided Access** (triple-click Home, with passcode) | No: it must be re-enabled after a restart [A] | Triple-click Home, which sits at a short end of the phone and is reachable | None | Bench and first tests |
 | **Single App Mode** (Apple Configurator, supervised device) | **Yes**: the app reopens after a restart [F] | Only from Configurator | Supervising **erases** the device; updating the app requires leaving the mode | Mounted robot |
 | Autonomous Single App Mode (MDM) | Yes | The app decides | Requires an MDM | Overkill here |
 
-There are reports of Guided Access becoming unresponsive after days of use and of freezes when updating an app with the mode active [F, forums]. [R] Supervise with Apple Configurator before mounting and use Single App Mode; this also solves the hidden Home button problem. Plan a periodic restart (weekly [A]) from Configurator with the phone connected to the Mac; cutting the charge does not restart the phone, and I have not verified that the robot can restart it on its own [?].
+There are reports of Guided Access becoming unresponsive after days of use and of freezes when updating an app with the mode active [F, forums]. [R] Supervise with Apple Configurator before mounting and use Single App Mode; this also removes any need to press Home on the robot. Plan a periodic restart (weekly [A]) from Configurator with the phone connected to the Mac; cutting the charge does not restart the phone, and I have not verified that the robot can restart it on its own [?].
+
+The step-by-step procedure (supervision, Single App Mode, maintenance windows, recovery and renewal) is in [`head-kiosk-runbook.md`](../software/head-kiosk-runbook.md).
+
+**Pairing conflict with variant T (12 December 2026).** The supervision option "Allow devices to pair with other computers" can only be changed by erasing the phone again [F]. If it is off, the onboard SBC (Linux, `usbmuxd`) probably cannot pair, which breaks the USB link of phase 5 [?]. [R] Leave it **on**, pair the iMac and the SBC before starting Single App Mode, and rely on touch being disabled in Single App Mode to block new "Trust" prompts; verify on the bench that an unknown Mac cannot pair [?]. Administration also needs a data path from each phone to the iMac without opening the head: the runbook proposes a service lid in the body where each phone's USB plug can be moved from the power board to the iMac.
 
 ### Network
 
@@ -361,7 +366,7 @@ Author's decision: home Wi-Fi. Risks and mitigations [R]:
 - **iOS 15 without recent security updates** [?]: treat the phones as untrusted devices; no browser, no accounts, and on their own segment if the router allows it.
 - **Discovery via Bonjour**, no fixed IPs in the code or in the repository.
 - **Wi-Fi power saving:** it causes latency spikes. A heartbeat every 200 ms keeps the radio awake at the cost of some power [A]; measure with and without it.
-- **Variant T:** **USB** link between the SBC and each iPhone through `usbmuxd` (TCP tunnel over the Lightning cable, as the PeerTalk library does) [A, verify on iOS 15 with the current libimobiledevice version]. USB tethering requires a data plan [A] and does not help. It requires pairing once ("Trust").
+- **Variant T:** **USB** link between the SBC and each iPhone through `usbmuxd` (TCP tunnel over the Lightning cable, as the PeerTalk library does) [A, verify on iOS 15 with the current libimobiledevice version]. USB tethering requires a data plan [A] and does not help. It requires pairing once ("Trust"). **Open risk:** data and fast charging on the same Lightning cable are not verified together, and the Pi Zero 2 W has one USB data port (hub and OTG adapter needed); see [`head-cabling.md`](head-cabling.md#data-and-charging-on-one-cable).
 
 ### Alternative assessed: web app in Safari
 
@@ -371,37 +376,40 @@ Safari on iOS 15 gives access to the camera and microphone through `getUserMedia
 
 ### Intrinsics (iPhone 7; also the 6s if its camera is enabled)
 
-1. Fix the exact capture format (4:3, 640 × 480, portrait, no mirroring, fixed stabilization and zoom). Any format change invalidates the calibration.
+1. Fix the exact capture format (4:3, 640 × 480, landscape upright for the robot, no mirroring, fixed stabilization and zoom). Any format change invalidates the calibration.
 2. Calibrate with a ChArUco board and OpenCV: 30–50 images covering edges and corners, at 0.3–1.5 m. Target: reprojection error < 0.5 px [A].
 3. Compare with the intrinsic matrix that iOS can deliver per frame (`isCameraIntrinsicMatrixDeliveryEnabled`) if the front camera supports it [?]; record `videoFieldOfView`.
-4. Store by **role** (`eye_left`, `eye_right`) and format, never by device identifier.
+4. Store by **role** (`eyes`, `mouth`) and format, never by device identifier.
 
 ### Transform chain (ROS REP 103/105 convention)
 
 ```text
 base_link
- └─ head_tilt_joint      revolute about Y, at (0, 0, 224) mm; servo angle
-     └─ head_link
-         ├─ eye_left_screen     screen plane, x ≈ 33.35 mm
-         │   └─ eye_left_camera_optical   z forward, x right, y down
-         └─ eye_right_screen
-             └─ eye_right_camera_optical
+ └─ head_pan_joint       revolute about Z, at (0, 0, 224) mm; ±90°
+     └─ head_tilt_joint  revolute about Y, at (0, 0, 224) mm; ±20°; servo angle
+         └─ head_link
+             ├─ eyes_screen      upper phone, screen plane x ≈ 33.35 mm, z ≈ 359.65
+             │   └─ eyes_camera_optical   at y ≈ +60.65 mm; z forward, x right, y down
+             └─ mouth_screen     lower phone (rotated 180°), z ≈ 286.55
+                 └─ mouth_camera_optical  at y ≈ −60.65 mm (only if the camera is enabled)
 ```
+
+Both joint angles come from the servo commands (no encoders: hobby servos). Calibrate both zero offsets with the hand-eye procedure, with the head at pan 0 and at two or three other pan angles; with pan ≠ 0 the camera sits 60.65 mm off the axis, so the camera moves on an arc of that radius.
 
 Nominal values from the CAD in `multi-screen-head.md`; the camera position inside the phone is measured on the real unit.
 
 ### Measured extrinsics
 
 1. Floor jig with an AprilTag board at a known pose relative to `base_link`.
-2. For 5 tilt angles (−20° to +20°), capture the board and estimate its pose in the camera.
-3. Solve the `head_link → camera_optical` transform by least squares with the servo angles (a hand-eye-type problem with a single degree of freedom).
+2. For 5 tilt angles (−20° to +20°) at each of 3 pan angles (−45°, 0°, +45°), capture the board and estimate its pose in the camera.
+3. Solve the `head_link → camera_optical` transform and the two joint zero offsets by least squares with the servo angles (a hand-eye-type problem with two degrees of freedom).
 4. Target: < 1° rotation and < 5 mm translation [A].
-5. **Recalibrate after reseating a phone:** with 0.2 mm of clearance per side in the cap, each mounting moves the camera. A quick check (one capture of the board) is enough if the error is within target.
+5. **Recalibrate after reseating a phone:** with 0.2 mm of clearance per side in the rails, each mounting moves the camera. A quick check (one capture of the board) is enough if the error is within target.
 
 ### Other calibrations
 
-- **Screen ↔ head:** for the drawn eyes to "look" at the person, the position of each pixel in `head_link` must be known (active area 58.5 × 104 mm, 750 × 1334 px [F]). The face direction in the camera is converted into a pupil position.
-- **Time:** flash the mouth matrix and measure in which frame it shows up in the camera. This gives the real capture latency and validates the common clock.
+- **Screen ↔ head:** for the drawn eyes to "look" at the person, the position of each pixel in `head_link` must be known (active area 104 × 58.5 mm in landscape, 1334 × 750 px [F]). The camera sits 60.65 mm to the side of the eyes, so the conversion from a face direction to a pupil position includes that offset.
+- **Time:** with an external camera or a mirror in front of the head, measure the delay between the `tts.playout` start on the iPhone 7 and the mouth movement on the 6s. This gives the real end-to-end latency of `mouth.track` and validates the common clock.
 - **Audio:** speaker level at 1 m and ERLE with voice processing active.
 
 ## 8. Risks, assumptions and open questions
@@ -412,14 +420,14 @@ Nominal values from the CAD in `multi-screen-head.md`; the camera position insid
 | --- | --- | --- | --- | --- |
 | 1 | **Ten-year-old battery swelling or overheating** inside a printed head, always plugged in | Safety (fire), damage to the part | Medium | Replace batteries, 40–80 % charging, thermal ladder, monthly inspection |
 | 2 | **Tooling:** Xcode 27.2 does not install or debug on iOS 15, Xcode 26.6 does not run on macOS 27.2.1, and Xcode 27 builds may crash at launch on iOS < 17 | Blocks everything | **Low** now: avoided by building on the iMac (macOS 15.8.3, Xcode 26.3). Comes back if the iMac upgrades to macOS 27 or is retired | Automatic macOS updates off on the iMac; fallbacks B, V and A documented in section 6 |
-| 3 | **Insufficient echo cancellation or low volume** with microphone and speaker on the same edge, behind the mouth | Use case no. 1 fails | Medium | Measure ERLE and level in phase 1; plan B XVF3800 + speaker |
+| 3 | **Insufficient echo cancellation or low volume** with microphone and speaker on the same short edge, facing sideways | Use case no. 1 fails | Medium | Measure ERLE and level in phase 1; plan B XVF3800 + speaker |
 | 4 | **Yearly signing expiry** (paid account) and loss of the iOS 15 toolchain by then | Eyes off until rebuilt | Low if planned | Calendar reminder, expiry warning in `hello`, keep the iOS 15 toolchain (virtual machine or volume) working |
-| 5 | **Narrow horizontal field** in portrait (~34–44°) | Loses people; frequent base turns | High | 4:3, body turn with hysteresis, measure the real FOV |
+| 5 | **Narrow vertical field** in landscape (~44° at 4:3; the horizontal one is ~57°) | Loses tall people close to the robot | Medium | 4:3, tilt ±20°, head pan ±90°, body turn only beyond the head's range with hysteresis, measure the real FOV |
 | 6 | **Home Wi-Fi jitter** and Bonjour failures | Eyes out of sync, slow reflexes | Medium | Dedicated 5 GHz SSID, heartbeat, USB in variant T |
 | 7 | **Thermal throttling** with continuous camera and screen | Lower fps; charging paused | Medium | Thermal ladder, brightness, ventilation |
-| 8 | **Fragile kiosk** (Guided Access after days, hidden Home) | Eyes leave the app | Medium | Supervision and Single App Mode before mounting |
+| 8 | **Fragile kiosk** (Guided Access after days) | Eyes leave the app | Medium | Supervision and Single App Mode before mounting |
 | 9 | **Libraries dropping iOS 15** (WebRTC, others) | Blocks the phase 4 video | Low in the short term | Pin the version; the MVP does not depend on them |
-| 9b | **iPhone 6s cannot be released** (Apple Account cannot be signed out; Activation Lock after erasing if Find My is on) | Second eye missing | Unknown until the cause is found | Only legitimate routes: Screen Time passcode, removing a management profile, or the account owner removing the device. If it cannot be released, do not use it: head with one phone and the second eye on another screen or an LED matrix |
+| 9b | **iPhone 6s cannot be released** (Apple Account cannot be signed out; Activation Lock after erasing if Find My is on) | Mouth screen missing | Unknown until the cause is found | Only legitimate routes: Screen Time passcode, removing a management profile, or the account owner removing the device. If it cannot be released, do not use it: head with one phone (the eyes) and the mouth on another screen, or an LED matrix as the earlier design had |
 | 10 | **Mass** +14 g from the 6s and cables | Servo torque and centre of mass | Low | Recalculate in `multi-screen-head.md` |
 
 ### Assumptions

@@ -1,6 +1,6 @@
 # Materials and origin of each part
 
-Reference render: [`robot_final.png`](../../renders/blender/robot_final.png), generated with [`robot_render.py`](../../renders/blender/robot_render.py) (proposal B · neck and head). The image shows the three-screen head. Script options: `--cap`, `--no-visors`, `--expression`, `--expressions` (head, see `multi-screen-head.md`), `--axle-x` (drive axle position, see `tip-over-stability.md`) and `--grille` (body speaker grille, not modeled by default).
+Reference render: [`robot_final.png`](../../renders/blender/robot_final.png), generated with [`robot_render.py`](../../renders/blender/robot_render.py) (proposal B · neck and head). The image shows the two-phone head (layout `H`, the default). Script options: `--layout` (`H`, or the discarded `B` and `current`), `--expression`, `--expressions` (head, see `multi-screen-head.md`), `--cap` and `--no-visors` (only for the discarded layouts), `--axle-x` (drive axle position, see `tip-over-stability.md`) and `--grille` (body speaker grille, not modeled by default).
 A part is each piece that changes color relative to its neighbors or sticks out of the shape, such as the bumper.
 
 ## Origin legend
@@ -30,17 +30,16 @@ The **Basis** column indicates where the decision comes from: a document in the 
 
 | Part | Material in the render | Physical material | Origin | Basis |
 |---|---|---|---|---|
-| Pleated neck, Ø60 × 24 mm, 2 folds | `Fabric_neck`, #2a7f79, 1.4 mm weave | 4-way stretch fabric with elastane, matte finish | **Flexible**: you cut, sew and fold it by hand | `B-bellows`, `B-section` (tension ring); shortened from 80 to 24 mm; total height 397 mm ([`multi-screen-head.md`](multi-screen-head.md)) |
+| Pleated neck, Ø60 × 24 mm, 2 folds | `Fabric_neck`, #2a7f79, 1.4 mm weave | 4-way stretch fabric with elastane, matte finish | **Flexible**: you cut, sew and fold it by hand | `B-bellows`, `B-section` (tension ring); shortened from 80 to 24 mm; total height 393 mm ([`multi-screen-head.md`](multi-screen-head.md)) |
 | Neck collars | `PETG_dark`, #202a2d, matte | PETG, with a perimeter clip to hold the fabric | 3D printed | `B-bellows`: "frame printed in PETG, with perimeter clip" |
-| Tilt servo (inside the neck, not visible) | — | One tilt servo; the horizontal turn is done by the base | **Purchased** | `bom.md` C4 |
-| Main frame (20 × 20 spine) and three branches (two eye, one mouth) | `PETG_dark`, #202a2d, matte | PETG | 3D printed (service) | `bom.md` C8; [`multi-screen-head.md`](multi-screen-head.md) |
-| Visors (2), with legs that drop 10 mm (script default; removed with `--no-visors`) | `PETG_slate`, #4b6367, matte | PETG or ASA/ABS | 3D printed (service) | Proposal; `multi-screen-head.md` |
-| Half-tube cap of 178 mm, closed at both ends, with two slots and a 10 mm visor (`--cap` option, replaces the visors) | `PETG_slate`, #4b6367, matte | PETG or ASA/ABS, with a foam or TPU strip in the slots | 3D printed (service) | Proposal; `multi-screen-head.md` |
-| Lower phone tray (with `--cap`; bar and two 4 mm brackets per phone, lower edge left free) | `PETG_dark`, #202a2d, matte | PETG | 3D printed (service) | Proposal; `multi-screen-head.md` |
-| Two upright eye phones, iPhone 7 and 6 (67 × 138 × 7 mm) | `Phone_body`, #0b1214, semi-gloss | The iPhones the author already owns | **Purchased** (already owned) | `bom.md` C3 |
-| Eye screens (active area of 58.5 × 104 mm) | `Screen` and `LED_face`, emissive | Phone screen; the eyes are software, with seven expressions (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) | Not a material | `bom.md` C3 |
-| Mouth LED matrix, 128 × 32 mm (32 × 8 LEDs), 20 mm in front | `PCB_matrix`, `LED_off` and `LED_face` | Four 8 × 8 modules with MAX7219 or similar | **Purchased** | `bom.md` C6 |
-| Front cameras (one per phone) | `Sensor_IR`, #111416, glossy | Those of the phones | Included in the phones | `android-face.md`; the navigation camera (B3) is not modeled |
+| Tilt servo (inside the neck, not visible) | — | One tilt servo | **Purchased** | `bom.md` C4 |
+| Pan servo (inside the body under the lid) and ring (`pan_ring`) | `PETG_slate`, #4b6367 (ring) | Servo with metal gears and a turntable bearing; printed PETG ring and plate at lid level | **Purchased** + 3D printed | `bom.md` C4, C8; [`multi-screen-head.md`](multi-screen-head.md#pan-horizontal-turn) |
+| Main frame (20 × 20 spine) and two arms (one per phone) | `PETG_dark`, #202a2d, matte | PETG | 3D printed (service) | `bom.md` C8; [`multi-screen-head.md`](multi-screen-head.md) |
+| Retention rails along the long edges of each phone, cable covers and Home-button plugs | Not modeled | PETG or ASA/ABS, with a foam or TPU strip if the fit is loose | 3D printed (service) | Pending design; `multi-screen-head.md#retention`. The visors, the half-tube cap and the lower tray of the earlier layouts are only drawn with `--layout B` or `--layout current` |
+| Two landscape phones stacked: iPhone 7 (upper) and iPhone 6s (lower, rotated 180°), 138.3 × 67.1 × 7.1 mm each | `Phone_body`, #0b1214, semi-gloss | The iPhones the author already owns | **Purchased** (already owned) | `bom.md` C3 |
+| Eye screen (upper phone, active area of 104 × 58.5 mm in landscape) | `Screen` and `LED_face`, emissive | Phone screen; the eyes are software, with seven expressions (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) | Not a material | `bom.md` C3 |
+| Mouth screen (lower phone) | `Screen` and `LED_face`, emissive | Phone screen; the mouth is software and follows the same seven expressions | Not a material | `bom.md` C3; replaces the LED matrix (C6, discarded) |
+| Front cameras (one per phone, at opposite ends) | `Sensor_IR`, #111416, glossy | Those of the phones | Included in the phones | `android-face.md`; the navigation camera (B3) is not modeled |
 
 ## Running gear
 
@@ -63,8 +62,8 @@ The **Basis** column indicates where the decision comes from: a document in the 
 
 ## Pending render notes
 
-- To review: the booleans, the materials and the look of the seven expressions of the three-screen head.
-- The iPhone dimensions (67 × 138 × 7 mm, active area, camera and Home position) are a placeholder: measure the real ones.
-- The Home buttons, the Lightning port and the iPhone speaker sit behind the mouth and are not visible in the render.
+- To review: the booleans, the materials and the look of the seven expressions of the two-phone head (not rendered yet).
+- The iPhone dimensions (67.1 × 138.3 × 7.1 mm, active area, camera and Home position) are a placeholder: measure the real ones.
+- The Home buttons, the Lightning ports and the iPhone speakers sit at the short ends of the phones and are not drawn in the render.
 - The top lid of the capsule comes out black with radial streaks instead of fabric; it looks like a UV problem at the lid pole.
 - The lidar band looks dark brown and not matte red, because the glass and the black core hide the red band.

@@ -1,21 +1,43 @@
-# Multi-screen head: design reference
+# Two-phone head: design reference
 
-Status: preliminary design reflected in [`renders/blender/robot_render.py`](../../renders/blender/robot_render.py), **not printed or measured**. Date: 12 December 2026. It serves as input for other tasks: center of mass, neck, cabling, servo torque, height budget. The reasoning behind the architecture is in [`android-face.md`](android-face.md); costs are in [`bom.md`](../platform/bom.md) (C3–C9). Roles, camera, audio, power and kiosk of the two phones are designed in [`iphone-head-sensors.md`](iphone-head-sensors.md).
+Status: preliminary design reflected in [`renders/blender/robot_render.py`](../../renders/blender/robot_render.py) (default layout `H`), **not printed or measured**. Date: 12 December 2026. It serves as input for other tasks: center of mass, neck, cabling, servo torque, height budget. The reasoning behind the architecture is in [`android-face.md`](android-face.md); costs are in [`bom.md`](../platform/bom.md) (block C). Cabling is in [`head-cabling.md`](head-cabling.md) and the brief for the printed frame in [`head-frame-brief.md`](head-frame-brief.md). Roles, camera, audio, power and kiosk of the two phones are designed in [`iphone-head-sensors.md`](iphone-head-sensors.md).
 
-**Update of 12 December 2026:** the second phone is an **iPhone 6s**, not an iPhone 6. Dimensions, masses, torque and the render script are updated to the Apple specifications of the iPhone 6s and 7 (identical outline); the renders in `renders/blender/` predate this 0.1 mm change and must be regenerated (see [How to render](#how-to-render)).
+**Change of 12 December 2026.** The earlier three-screen head (two upright phones plus an LED-matrix mouth) is replaced by **two landscape iPhones stacked**, with the mouth drawn on the lower screen and that phone rotated 180°. The old geometry, its renders and the options considered are summarized in [Decision record](#decision-record). The file keeps its name so existing links still work.
 
 Render coordinate convention: mm, Z up, +X robot front, +Y left, −Y right. The vertical axis of the robot is X = 0, Y = 0. "E" marks an unmeasured estimate.
 
 ## Summary
 
-Three screens on three branches of a single main frame, Wall-E style: two phones upright (**iPhone 7 and iPhone 6s**) and a 128 × 32 mm LED matrix as the mouth. Only the main frame moves (tilt); the branches are fixed to it and the horizontal turn is done by the base. Each phone has a visor that wraps its upper corners and drops 10 mm.
+Two phones in **landscape**, one above the other, on a single main frame (spine) with one arm per phone. The head has two degrees of freedom: **tilt** (servo on the axis at z = 224) and **pan** (servo inside the body, under the lid; see [Pan](#pan-horizontal-turn)). The base turns only when the target is beyond the pan range.
 
-Geometry decisions (given by the design):
+- **Upper phone = iPhone 7 (master).** It draws the two eyes (round, Ø40 mm) and carries the front camera, microphone and speaker. Its top edge points to +Y.
+- **Lower phone = iPhone 6s.** It draws the mouth on its screen. It is **rotated 180°** with respect to the upper one: its top edge, and so its front camera, point to −Y.
+- **6 mm** between the phones. No LED matrix, visors or cap in this pass.
+- Head size: **138.3 mm wide**, z 253–393.2 mm. Total robot height **393.2 mm**, within the 400 mm limit of `custom-base.md` with a 6.8 mm margin.
 
-- Phones upright, **40 mm between them**.
-- Mouth center **40 mm above the tilt axis**, and LED plane **20 mm in front of** the screen plane.
-- The phones sit low enough that their Home button and lower edge are **behind the mouth**.
-- Total robot height: **397.3 mm**, within the 400 mm limit of `custom-base.md` with a 2.7 mm margin.
+### Decisions in force (12 December 2026)
+
+1. **Layout H:** two landscape iPhones stacked (7 on top for eyes, camera, mic and speaker; 6s below, rotated 180°, for the mouth). No LED matrix, visors or cap.
+2. **Two degrees of freedom:** tilt ±20° (servo at z = 224, on the pan stage) and pan ±90° (servo inside the body under the lid, bearing at lid level, physical stops). A **180° servo is enough** for the pan. The base turns only beyond the head's range.
+3. **Cabling:** two right-angle Lightning cables pointing backward, printed plug clamps, a channel behind each phone, a detachable connector at the neck and a free span below the stage for the twist. Phase 4 is power-only plus Wi-Fi; data and charge on one cable is an open risk ([`head-cabling.md`](head-cabling.md)).
+4. **Frame:** printed by a service (PETG or ASA/ABS), 2–3 iterations; the final design is a separate task ([`head-frame-brief.md`](head-frame-brief.md)).
+5. **BOM:** block C core ~€108–257 (estimates); microphones, speaker, own printer and USB hub are contingency items outside the totals ([`bom.md`](../platform/bom.md)).
+6. **Stereo depth** from the two phones stays ruled out; use a body depth camera if needed.
+
+## Decision record
+
+| Option | Geometry | Why it was set aside, or chosen |
+| --- | --- | --- |
+| Previous design | Upright phones 40 mm apart, 128 × 32 mm LED mouth 20 mm in front | Eyes were tall ovals (about 30 × 52 mm) on tall screens and read as a crab. The mouth covered only the lower edge |
+| B | Upright phones 10 mm apart, round Ø44 eyes, 160 × 64 mm LED mouth (5 × 2 modules) covering the lower half, half-tube cap | Strong character, but 10 modules (about €25–35 in listings, undated, without shipping), a controller and wiring, more mass in front, the narrowest stereo baseline (~77 mm), and an 8 mm mouth arm through a 10 mm gap |
+| **H (chosen)** | Two landscape phones stacked, eyes on the upper one, mouth on the lower one rotated 180° | No new hardware, lighter head (no matrix), compact, smoother mouth, and the widest camera spacing of the three (~142 mm, diagonal). Less "character" than a pixel mouth; if it is missed, a matrix can be added later without changing the rest |
+
+Side-by-side sketches of eight variants: [`renders/face-options/face-options.png`](../../renders/face-options/face-options.png), made by `make_face_options.py` in the same folder (flat front views, not Blender renders). The discarded layouts can still be rendered with `--layout B` and `--layout current` (see [How to render](#how-to-render)).
+
+Two things to know about the choice:
+
+- **The mouth is on the phone that does not make sound.** The iPhone 7 (upper) plays the voice; the 6s (lower) stays muted. The sound does not come from the mouth. Timing is handled by the protocol (see [`head-protocol.md`](../software/head-protocol.md), `mouth.track`).
+- **Stereo depth is still ruled out.** The two front cameras would now be ~142 mm apart, but they are different sensors without trigger sync and over Wi-Fi ([`iphone-head-sensors.md`](iphone-head-sensors.md#split-of-functions)). The wider spacing only matters if that is revisited. If depth is needed, use a depth camera on the body (OAK-D Lite, optional in `bom.md`).
 
 ## Geometry (mm)
 
@@ -23,136 +45,156 @@ Geometry decisions (given by the design):
 | --- | --- | --- |
 | Fabric neck | Ø60 × 24, 2 folds; the servo sits inside | z 224–248 |
 | Tilt axis | at body lid level | z = 224, x = 0 |
-| Main frame (spine) | 20 × 20 × 92 | x ±10, y ±10, z 248–340 |
-| Eye branches (2) | 26 × 30 × 16 | x 0–26, y ±(10–40), z 314–330 |
-| Mouth branch | 35.1 × 28 × 16, passes through the 40 mm gap between phones | x 10–45.1, y ±14, z 256–272 |
-| Phone (iPhone 6s and 7) | 67.1 × 138.3 × 7.1 | x 26–33.1, y ±(20–87.1), z 253–391.3 |
-| Active screen (4.7") | 58.5 × 104 | centered at z 322.15 (z 270–374), plane x 33.35 |
-| Visor (per phone) | 6 mm thick bar over the top edge, extends 19 mm in front of the screen | x 24–52.1, z 391.3–397.3 |
-| Visor legs | 1.4 mm (inner side) and 2.4 mm (outer), drop 10 mm | z 381.3–391.3 |
-| Mouth plate | 128 × 32 × 8 (32 × 8 LEDs, 4 mm pitch; four 8 × 8 modules) | x 45.1–53.1, y ±64, z 248–280 |
-| Home button of each phone | Ø~11, center ~9 mm from the lower edge (E) | y ±53.55, z ≈ 262: behind the mouth |
+| Main frame (spine) | 20 × 20 × 119.65 | x ±10, y ±10, z 248–367.65 |
+| Phone arms (2) | 26 × 44 × 16 each | x 0–26, y ±22; lower z 278.55–294.55, upper z 351.65–367.65 |
+| Lower phone (iPhone 6s, mouth) | 138.3 (Y) × 67.1 (Z) × 7.1 | x 26–33.1, y ±69.15, z 253–320.1. Rotated 180° |
+| Upper phone (iPhone 7, eyes, camera, mic, speaker) | 138.3 (Y) × 67.1 (Z) × 7.1 | x 26–33.1, y ±69.15, z 326.1–393.2 |
+| Gap between the phones | 6 | z 320.1–326.1 |
+| Active screen (4.7"), each phone | 104 (Y) × 58.5 (Z) | plane x 33.35; lower z 257.3–315.8, upper z 330.4–388.9 |
+| Eyes (default) | Ø40, centers at y ±29 | z 359.65 (center of the upper screen) |
+| Mouth | drawn, up to ~90 × 40 | center of the lower screen, z 286.55 |
+| Front camera, upper phone | ~8.5 mm from the end of the top edge (from memory, **measure**) | y +60.65, z 359.65 |
+| Front camera, lower phone | same, at the opposite end (the phone is rotated 180°) | y −60.65, z 286.55 |
 
-Phone dimensions: iPhone 6s at 138.3 × 67.1 × 7.1 mm (143 g) and iPhone 7 at 138.3 × 67.1 × 7.1 mm (138 g). The outline is the same, so the script uses one value: `PH_W, PH_H, PH_T = 67.1, 138.3, 7.1`, with `PH_Y = 20 + PH_W / 2` (53.55 mm) so the gap between the phones stays at 40 mm. Compared with the earlier iPhone 6/7 value (67 × 138.2 × 7) everything above the phones rises 0.1 mm and everything in front of them moves 0.1 mm forward. **Measure the real phones** and adjust these constants if they differ; the active area and the Home button position are from memory (E).
+Phone dimensions: iPhone 6s at 138.3 × 67.1 × 7.1 mm (143 g) and iPhone 7 at 138.3 × 67.1 × 7.1 mm (138 g). The outline is the same, so the script uses one value: `PH_W, PH_H, PH_T = 67.1, 138.3, 7.1`. **Measure the real phones** and adjust these constants if they differ; the active area, the camera and the Home button positions are from memory (E).
 
-**Cap slot.** The script keeps 0.2 mm of clearance per side, so the slot follows the phone: **67.5 × 7.5 mm** (it was 67.4 × 7.4 for a 7.0 mm phone). Tighten it only if the print service guarantees ±0.1 mm.
+The active area leaves about 4.3 mm free along each long edge of a phone (67.1 − 58.5 = 8.6 mm in total), which sets the maximum lip of any retention piece in front of the screen (see [Retention](#retention)).
 
-Usable area to draw the eyes: z 282–374 on each screen. The lower part of the screen (z 270–280) sits behind the mouth only in its inner zone (|y| < 64), and the rest shows as black background.
+Eyes: the visible area of the upper screen is 104 × 58.5 mm. The script keeps them inside it: y between ±6.6 and ±51.4 mm and z within ±29.25 mm of the screen center, which allows the enlarged eyes of `surprise`.
+
+## Retention
+
+The earlier designs held the phones from above (cap or visors) and from below (a tray). With landscape phones the long edges are the top and the bottom of each phone, and the short ends carry the Lightning port, speaker and Home button. [R] Hold each phone with **rails along its two long edges** and leave both short ends free, with a lip of 2.5 mm at most. The 6 mm between the phones is a printed bar that serves both rails. Not modeled or designed yet; this pass has no cap, visor or tray.
 
 ## Mass and center of mass (all E)
 
 | Element | Mass (g) | Approximate CM (x, z above the axis) |
 | --- | --- | --- |
-| iPhone 6s + iPhone 7 | 281 (143 + 138) | (29.5; +98) |
-| 4-module LED matrix | 30–50 | (49; +40) |
-| Printed spine, branches, visor and hardware | 50–80 | (10; +70) |
+| iPhone 7 (upper) + iPhone 6s (lower) | 281 (138 + 143) | (29.5; +98) |
+| Printed spine, arms and rails, hardware | 50–80 | (10; +75) |
 | Tilt servo | 25–60 | on the axis |
 | Fabric neck | 15–30 | (0; +12) |
-| **Head (without neck or servo)** | **~365–415** | **~(28; +87)** |
+| **Head (without neck or servo)** | **~330–360** | **~(26; +94)** |
 
-The iPhone 6s adds 14 g over the iPhone 6 used before. The head CM barely moves: the extra mass sits at the phone CM, close to the head CM. The two phones are no longer symmetric in mass (143 g on one side, 138 g on the other): the lateral CM offset is ~0.5 mm (E), negligible.
+The LED matrix (30–50 g) is gone, and the visors and cap too. The head CM rises about 7 mm and moves about 2 mm closer to the axis compared with the previous design.
 
 Readings for other tasks:
 
-- **It exceeds the ≤ 300 g criterion** of `playbook-screen.md`: the two iPhones add up to 281 g and with printed parts and the LED matrix the head is around 365–415 g. Weigh a prototype before choosing a servo.
-- **Tilt servo torque.** For a mass of about 0.415 kg with CM at (28; +87) mm, the static moment is m·g·(x·cos θ + z·sin θ): ~1.2 kg·cm at rest and ~2.3 kg·cm at 20° of tilt. With double margin, a servo of **~5 kg·cm or more** (E): unchanged.
-- **Effect on the global CM.** The combined vertical CM is (M·z_b + m·311) / (M + m), with z_b the base CM and 311 mm the head CM above the ground (224 + 87). With a 3.5 kg base at 100 mm and a 0.415 kg head the result is ~122 mm (starting E values; replace with real ones).
-- **Horizontal offset.** The head CM sits ~28 mm in front of the axis. Add it to the tip-over calculation when braking.
+- **It still exceeds the ≤ 300 g criterion** of `playbook-screen.md`: the two iPhones add up to 281 g. Weigh a prototype before choosing a servo.
+- **Tilt servo torque.** For a mass of about 0.345 kg with CM at (26; +94) mm, the static moment is m·g·(x·cos θ + z·sin θ): ~0.9 kg·cm at rest and ~1.95 kg·cm at 20° of tilt. With double margin, ~4 kg·cm; keep the recommendation of a servo of **~5 kg·cm or more** (E).
+- **Effect on the global CM.** The combined vertical CM is (M·z_b + m·318) / (M + m), with z_b the base CM and 318 mm the head CM above the ground (224 + 94). With a 3.5 kg base at 100 mm and a 0.345 kg head the result is ~120 mm (it was ~122 mm; starting E values, replace with real ones).
+- **Horizontal offset.** The head CM sits ~26 mm in front of the axis. Add it to the tip-over calculation when braking.
+- **Pan stage (new).** The pan servo sits in the body (not counted in the head mass). The rotating stage carries the tilt servo, the head and the neck sleeve: ~0.45 kg (E). Its inertia about the vertical axis is ~8×10⁻⁴ kg·m² (E: head ~0.35 kg with CM ~26 mm off-axis plus the width of 138 mm). Torque is not the limit; the choice is driven by bearing, backlash and shaft strength (see [Pan](#pan-horizontal-turn)).
 
-## Tilt range
+## Tilt range (tilt servo on the pan stage)
 
-- The axis is at body lid height (z = 224), so the mouth (lower edge at z 248) is the first part to touch the body when tilting forward. With the LED plane at x = 53 mm, the lower edge reaches the lid at about **24°** of forward tilt (geometric estimate). Limit the range to about **±20°** in software.
-- Backward there is no contact with the body, but the visor sweeps behind the axis; check clearance with the cabling.
+- The axis is at body lid height (z = 224). The lower edge of the lower phone is the first part to approach the body when tilting forward: its front corner (x = 33.1, 29 mm above the axis) reaches the lid at about **41°** (geometric estimate). The previous design touched at about 24°. Limit the range to about **±20°** in software, as before.
+- Backward there is no contact with the body; check clearance with the cabling.
+- The upper camera is ~136 mm above the axis, so at 20° it moves ~46 mm in X (it was ~54 mm). It also sits 60.65 mm to one side of the axis; both go into the extrinsics.
+
+## Pan (horizontal turn)
+
+**Decision of 12 December 2026 (supersedes "turn by the base" in [`android-face.md`](android-face.md)).** The head turns on a vertical axis through the centre of the lid, so the robot can look sideways without driving the wheels.
+
+| Item | Proposal | Status |
+| --- | --- | --- |
+| Axis | Vertical, at (0, 0), through the lid; **below** the tilt axis (the pan stage carries the tilt servo) | [R] |
+| Servo | Inside the body under the lid, shaft pointing up through a hole in the lid. There is no room above the lid: the neck is 24 mm tall and the height margin is 6.8 mm | [R] |
+| Turntable | Printed ring and plate on a thin-section or thrust bearing at lid level (static `pan_ring`, Ø62–80 in the render); the servo shaft only transmits torque, the bearing takes the weight and the moment of the head | [R] |
+| Range | **±90°** with **physical stops** (printed lugs), so a software fault cannot over-twist the cables. A **180° servo is enough** (decided 12 December 2026): ±90° is its full travel, so set the printed stops just inside the servo's own end stops and check on the real unit that it reaches ±90° | [R] |
+| Control | The ESP32 [A] drives tilt and pan; the controller, not the agent, validates the limits and speed (principle 2). The servo supply sits behind the physical stop | [A] |
+| Gaze | The head covers yaw up to **±45°** (the range of `gaze.set`); the base turns only beyond that (tunable) | [A] |
+| Neck | The fabric sleeve is fixed to the rotating stage and its lower skirt overlaps the static ring with ~2 mm clearance. The tilt servo is inside the sleeve and turns with it | [R] |
+| Cables | Pass through a central bore (Ø25 mm or more) and twist in a free span of **≥ ~80 mm** below the stage (E); see [`head-cabling.md`](head-cabling.md) | [R], needs a cycle test |
+
+Notes:
+
+- **Pinch points.** Keep ≥ 3 mm between the sleeve skirt and the ring, and between the stage and the lid cut-out, so fabric and fingers cannot be trapped.
+- **Camera extrinsics.** The chain becomes `base_link → head_pan_joint → head_tilt_joint → head_link`; calibration has two joints now ([`iphone-head-sensors.md`](iphone-head-sensors.md)).
+- **Stability.** A panned head moves the CM ~26 mm sideways; recompute tip-over with the pan angle ([`tip-over-stability.md`](tip-over-stability.md)).
+- **Render.** `--pan DEG` poses the head (see [How to render](#how-to-render)).
 
 ## Fabric neck
 
-- The neck only covers the servo and the cable bundle: the spine passes through its opening and sweeps about 8 mm at ±20° in the upper part of the neck (24 mm above the axis). It does not rotate with the base or flex noticeably.
+- The neck covers the tilt servo and the cable bundle. It turns with the pan stage; the spine passes through its opening and sweeps about 8 mm at ±20° in the upper part of the neck (24 mm above the axis). The fabric does not twist: only its lower skirt slides over the static ring.
 - Dimensions: Ø60 × 24 mm with 2 folds of ~9 mm pitch. With an inner opening of Ø48, the spine (Ø~28 on the diagonal) has clearance.
-- Cable routing: the head bundle (2 Lightning cables, power and signal for the LED matrix) runs down the spine to the neck. Reserve a gap of **Ø20 mm or more** (E) with a service loop. The model does not draw the interior.
+- Cable routing: the head bundle (2 Lightning cables plus the tilt servo lead) runs down the spine, through the neck and the pan bore into the body. Reserve a gap of **Ø20 mm or more** (E) with a service loop. The detailed design is in [`head-cabling.md`](head-cabling.md). The model does not draw the interior.
 - Changes to the neck are made in `neck_profile()` and in the `neck_collar_*` lines of the script.
 
 ## Cabling and power
 
-- The Lightning ports of the phones sit on their lower edge (z 253), with only ~5 mm to the top of the neck. An **angled low-profile Lightning cable** or an opened channel is needed.
-- Speakers and lower ports also sit behind the mouth: leave the lower part open so the sound can exit.
+Full design in [`head-cabling.md`](head-cabling.md); summary:
+
+- The Lightning ports sit on the bottom edge of each phone, which is now a **short side**: the upper phone's port is on the −Y end, the lower phone's on the +Y end. The cables leave sideways and must turn back to the spine. A **right-angle (90°) low-profile Lightning cable** pointing backward, a printed clamp and a channel behind each phone are needed; there is room at the sides, but a printed cover is probably wanted to hide them.
 - Dedicated 5 V supply with 2–3 outputs, ~4–6 A in total (E; see C7 in `bom.md`). Outside the Pi USB ports. Each phone output has **Apple charge signaling** (or "auto-detect") and its own **charge switch** commanded by the robot, so the batteries are kept between 40 and 80 % ([`iphone-head-sensors.md`](iphone-head-sensors.md#5-power-and-thermal)).
-- **Ventilation:** leave an air gap between the back of each phone and the spine, and vents in the cap; the phones run screen, camera and charging continuously.
+- **Ventilation:** leave an air gap between the back of each phone and the spine, and vents in the rails; the phones run screen, camera and charging continuously.
 - "Stop" and "Talk" buttons on the body, not on the head.
-- Navigation camera (B3): **not modeled**. The cameras drawn (`cam_L`, `cam_R`) are the front cameras of the phones, for faces. Only the iPhone 7 camera is used; the iPhone 6s and the mouth only show images.
+- Navigation camera (B3): **not modeled**. The cameras drawn (`cam_up`, `cam_low`) are the front cameras of the phones. Only the iPhone 7 camera is used; the iPhone 6s only shows the mouth.
 
 ## Audio
 
-- **Audio comes out of the iPhone 7** (master): microphone and speaker of the same phone, for echo cancellation. There is no body speaker: C2 is not bought and the render does not draw the front grille (the `--grille` option adds it).
-- **Sound output:** the lower speaker of the iPhone 7 (stereo with the earpiece) sits on the lower edge, behind the mouth. The iPhone 6s (mono speaker) stays **muted** and its microphone off, so the iPhone 7 has a single echo to cancel. The two-bracket tray leaves that edge free. Measure the volume in a room and the distortion caused by having the mouth at 20 mm.
+- **Audio comes out of the iPhone 7** (master, upper): microphone and speaker of the same phone, for echo cancellation. There is no body speaker: C2 is not bought and the render does not draw the front grille (the `--grille` option adds it).
+- **Sound output:** the iPhone 7 bottom speaker sits on the short edge at the −Y end and faces sideways (the earpiece is at the +Y end). Nothing covers it now, which removes the mouth plate at 20 mm that reflected sound to the microphone, but the sound leaves the side of the head, not the front. Measure level, direction and echo in a room.
+- The iPhone 6s stays **muted** and its microphone off, so the iPhone 7 has a single echo to cancel.
 - **If it is not enough:** add C2 together with the XVF3800 (C1), which accepts an external speaker as echo reference.
 - **Principle 5:** the immediate response must be resolved locally by the iPhone app, without depending on the WLAN.
 
-## Hidden Home button
+## Home buttons and kiosk
 
-On iPhone 6s and 7, Guided Access is activated and exited with a triple press of Home, which here sits behind the mouth. Options:
-
-1. Configure Guided Access before assembly, with no way out of it without removing the mouth.
-2. Make the mouth plate removable or hinged.
-3. Use supervised mode with Apple Configurator, which does not depend on Home (erases the device).
-
-**Decision (12 December 2026): option 3**, supervised **Single App Mode** set from Apple Configurator on the iMac, as designed in [`iphone-head-sensors.md`](iphone-head-sensors.md#kiosk-mode): the app reopens by itself after a restart and Home is not needed. Guided Access is used only on the bench, before assembly. Option 2 is kept as a cheap extra: a mouth plate held by two screws, for battery inspection and emergencies. This decision unblocks printing the branches.
+The Home buttons are no longer hidden: the upper phone's is at the −Y end and the lower phone's at the +Y end. The kiosk decision is unchanged: **Guided Access on the bench, supervised Single App Mode on the robot** ([`iphone-head-sensors.md`](iphone-head-sensors.md#kiosk-mode), [`head-kiosk-runbook.md`](../software/head-kiosk-runbook.md)). Single App Mode does not depend on Home, so nobody needs to press it. If accidental presses are a concern, cover each button with a printed plug that can be removed. Removing a phone from its rails now replaces the removable mouth plate for battery inspection and emergencies.
 
 ## Expressions
 
-They are drawn on the three screens at once: left eye, right eye and mouth. The script calls them by name: `happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`.
+They are drawn on the two phones at once: eyes on the upper one, mouth on the lower one. The script calls them by name: `happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`.
 
-| Expression | Eyes | Mouth (8 × 32 matrix) |
+| Expression | Eyes (upper phone) | Mouth (lower phone) |
 | --- | --- | --- |
-| happy | open ovals | smile |
-| sad | ovals with eyelid sloping outward | inverted arc |
-| surprise | large ovals | "O" |
-| sleepy | half-closed ovals | short line |
+| happy | open round eyes | smile |
+| sad | eyes with eyelid sloping outward | frown |
+| surprise | larger round eyes | filled oval "O" |
+| sleepy | half-closed eyes | short line |
 | wink | one eye open, the other an "^" arc | big smile |
-| listening | slightly larger ovals, gaze shifted toward +Y | small oval |
-| angry | ovals with eyelid sloping inward | line with corners |
+| listening | slightly larger eyes, gaze shifted toward +Y | small oval |
+| angry | eyes with eyelid sloping inward | line with corners down |
 
-Proposed mapping to the face states in `phases.md` (to be confirmed): idle → `happy` or `sleepy`, listening → `listening`, speaking → `happy`, error or stop → `sad`. The mouth patterns (`MOUTH_*`) are defined in 16 columns and widened to 32; the script accepts custom 8 × 32 patterns.
+Proposed mapping to the face states in `phases.md` (to be confirmed): idle → `happy` or `sleepy`, listening → `listening`, speaking → `happy`, error or stop → `sad`. In the script the mouth shapes are `SCREEN_MOUTH` (strokes and ellipses). While the voice plays, the mouth opening follows the level track sent with `mouth.track`.
+
+The lower phone is rotated 180°, so its app draws the same picture with the opposite landscape orientation; no mirroring is involved.
 
 ## How to render
 
-From `renders/blender`:
+From `renders/blender` (the default layout is `H`). To rebuild every image of the chosen design in one run:
 
 ```
-/Applications/Blender.app/Contents/MacOS/Blender -b -P robot_render.py -- --save-blend
+/Applications/Blender.app/Contents/MacOS/Blender -b -P robot_render.py -- --save-blend --expressions
+```
+
+It writes `robot_preview.png`, `robot_final.png`, `robot_face_<name>.png` for the seven expressions, `robot_expressions.png` and `robot.blend`. Other options:
+
+```
+... -- --preview-only                    # quick test of the main view only (480 x 320)
+... -- --only-expressions --preview-only  # quick test of the expressions
 ... -- --expression sad                   # expression of the main render
-... -- --expressions                       # also, close-ups of the 7 expressions and a contact sheet
-... -- --only-expressions --preview-only   # quick test of the expressions
-... -- --no-visors                         # head without visors (391.3 mm total height)
-... -- --cap                               # half-tube cap with a 10 mm visor, instead of visors (397.25 mm)
+... -- --layout B                          # discarded option B (files get the suffix _B)
+... -- --layout current                    # previous design (files get the suffix _current)
+... -- --pan 45                            # head panned 45° to the left (-90 to 90; files get the suffix _pan+45)
 ```
 
-### Half-tube cap (`--cap` option, not printed)
+For layout `current`, `--no-visors` and `--cap` still work (the half-tube cap with a 10 mm visor). Layout `B` uses the cap by default (`--visors` for separate visors). Layout `H` has neither.
 
-A single printed part shaped as a half tube, 178 mm long, that covers the top edge of both phones and replaces the visors. It holds the phones, fixes the 40 mm between them and gives shade. Until confirmed otherwise, the visor covers the whole front (the 178 mm).
-
-| Element | Dimension (mm) |
-| --- | --- |
-| Arched tube (profile with axis along Y) | 11.5 wide (x 23.8–35.3), outer radius 5.75 and slot radius 3.75; y ±89.3; z 383.3–397.25 |
-| Slot per phone | 67.5 × 7.5 (0.2 mm clearance per side, E); depth 8 |
-| Rear and side walls | 2 thick |
-| Closed ends | 2 mm stop at each end (y ±87.3 to ±89.3) |
-| Partitions | 2 mm, next to the inner edge of each phone (|y| 17.8–19.8) |
-| Front lip | 2 thick, only 4 high (z 387.3–391.5), so it does not cover the camera |
-| Visor | 10 mm in front of the tube, 2 thick (z 389.5–391.5), over the camera and along the whole front |
-| Lower tray (behind the mouth) | bar x 10–22 plus two brackets 4 mm wide and 3 thick at the ends of each phone; the rest of the lower edge stays free for the Lightning port, speaker and microphone |
-
-Total height with cap: **397.25 mm**. The cap holds the phone from above; the tray prevents it from sliding down. With 0.2 mm clearance per side the fit may be loose: try a foam or TPU strip. The position of the front camera (~8.5 mm from the top edge) is from memory; **measure** before printing.
-
-Visors: they help somewhat against reflections and give an eyebrow look, but they add 6 mm of height, weight and parts, and they do not hold the phones. Without them the robot is 391.3 mm tall and the phone retention has to be solved with a clip or a rear plate. Status: being tested without visors; decide after seeing the render.
-
-The script checks the geometry before the final render (height 397.3 mm, 40 mm between phones, mouth 40 mm from the axis and 20 mm in front, Home behind the mouth, eyes inside the visible area) and stops with code 2 if something does not fit. Outputs: `robot_final.png`, `robot_face_<name>.png`, `robot_expressions.png` and, with `--save-blend`, `robot.blend`. The renders in `renders/blender/` were produced before the iPhone 6s update (0.1 mm smaller phones); run the script again in Blender to regenerate them and to confirm that all checks pass.
+The script checks the geometry before the final render (height 393.2 mm, 6 mm between phones, cameras at opposite ends, eyes and mouth inside their screens) and stops with code 2 if something does not fit.
 
 ## Pending
 
-- Re-run the script in Blender with the iPhone 6s/7 values and regenerate the renders (not done yet).
+- Render the new layout in Blender and review the look of the seven expressions (the geometry was checked without Blender, but no image exists yet).
 - Measure the real iPhones (iPhone 7 and iPhone 6s) and adjust the script constants if they differ from the specifications.
 - Measure the front camera position on each phone (needed for the camera extrinsics in `iphone-head-sensors.md`).
-- Weigh a prototype and recalculate CM and torque; choose a servo (≥ ~5 kg·cm).
-- Solve the low-profile Lightning cable and the 5 mm below the phones.
-- Check the tilt range (~±20°) against the body lid and the visor.
+- Design the retention rails, the side covers for the cables and the Home-button plugs: see [`head-frame-brief.md`](head-frame-brief.md).
+- Weigh a prototype and recalculate CM and torque; choose a tilt servo (≥ ~5 kg·cm).
+- Choose the pan servo and bearing; confirm the ±90° range with stops and the cable twist life (cycle test in [`head-cabling.md`](head-cabling.md)).
+- Solve the right-angle Lightning cables at the short ends (verify the 26 mm of free space behind each phone).
+- Check the tilt range (~±20°) against the body lid.
+- Render the panned head (`--pan 45`, `--pan -90`) and check for collisions with the lid.
+- Measure the volume, direction and echo of the iPhone 7 speaker facing sideways.
+- Decide whether the 7 or the 6s goes on top if the sideways sound or the camera height is a problem.
 - Model the navigation camera and the neck interior if other tasks need them.

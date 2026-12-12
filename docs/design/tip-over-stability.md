@@ -23,15 +23,15 @@ With d = distance of the global CM behind the axle and h = height of the global 
 | Item | Value | Source |
 | --- | --- | --- |
 | Base | 3.5 kg, CM at z = 100 mm | `multi-screen-head.md` |
-| Head | ~0.4 kg (365–415 g with the iPhone 6s; the figures below use 0.4 kg and change by less than 1 mm), CM at z ≈ 311 mm and ~28 mm in front of the axis | `multi-screen-head.md` |
-| Global CM | z ≈ 122 mm | `multi-screen-head.md` |
-| Total height | 397.3 mm | `multi-screen-head.md` |
+| Head | ~0.35 kg (330–360 g, two landscape iPhones and no LED matrix; the figures below use 0.35 kg and change by less than 1 mm), CM at z ≈ 318 mm and ~26 mm in front of the axis | `multi-screen-head.md` |
+| Global CM | z ≈ 120 mm | `multi-screen-head.md` |
+| Total height | 393.2 mm | `multi-screen-head.md` |
 | Mass target | ≤ 5 kg | `multi-screen-head.md` |
 
 ## Reading
 
-1. **The head is not the horizontal lever.** With 0.4 kg at 28 mm in front of the axis, it pushes the global CM ~3 mm forward (0.4 · 28 / 3.9). With the tilt axis at the base and ±25°, the head CM advances about 26 mm more: another ~3 mm. In the worst case, ~6 mm of margin lost. Moving the head back to recover them does not justify the redesign; it may still be decided for servo torque (pending decision in the head document).
-2. **The head does raise the CM.** It takes it from ~100 to ~122 mm, which cuts ~20 % of the tip-over limit. The 400 mm height is fixed, so the base mass has to come down.
+1. **The head is not the horizontal lever.** With 0.35 kg at 26 mm in front of the axis, it pushes the global CM ~2 mm forward (0.35 · 26 / 3.85). The head can now pan (±90°): the same ~2 mm offset can point sideways, where the track is wider (wheels at y ≈ ±158 mm), so the worst case stays the forward one. The pan stage and servo add ~0.1 kg low in the body (E), which does not change the reading. With the tilt axis at the base and ±25°, the head CM (~94 mm above the axis) advances about 37 mm more (geometric estimate): another ~3 mm. In the worst case, ~6 mm of margin lost. Moving the head back to recover them does not justify the redesign; it may still be decided for servo torque (pending decision in the head document).
+2. **The head does raise the CM.** It takes it from ~100 to ~120 mm, which cuts ~20 % of the tip-over limit. The 400 mm height is fixed (the head now ends at 393.2 mm), so the base mass has to come down.
 3. **The base masses dominate.** Each 1 kg of battery moved 50 mm backward shifts the CM ~12 mm, about four times what the head would give.
 
 ## Recommended decisions
@@ -49,7 +49,7 @@ With the robot loaded and the real masses, tilt the chassis forward until the ca
 
 - Criterion: **≥ 20°** at rest and braking at maximum speed without noticeable pitching. With that, no skid is needed.
 - If it fails: increase d (move the axle forward, move the battery back), or add the skid.
-- Repeat with the head tilted ±25° and with the battery in its final position.
+- Repeat with the head tilted ±25°, panned 90° (side tip-over) and with the battery in its final position.
 
 ## Render
 

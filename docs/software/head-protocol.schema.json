@@ -28,6 +28,7 @@
         "mic.close",
         "mic.closed",
         "mic.open",
+        "mouth.track",
         "safe_state",
         "sound.play",
         "tts.begin",
@@ -194,6 +195,22 @@
         "properties": {
           "body": {
             "$ref": "#/$defs/faces"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mouth.track"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/mouth.track"
           }
         }
       }
@@ -519,8 +536,8 @@
       "properties": {
         "role": {
           "enum": [
-            "eye_left",
-            "eye_right"
+            "eyes",
+            "mouth"
           ]
         },
         "proto": {
@@ -555,7 +572,8 @@
               "speaker",
               "video.snapshot",
               "video.webrtc",
-              "display.eye"
+              "display.eyes",
+              "display.mouth"
             ]
           },
           "uniqueItems": true
@@ -592,8 +610,8 @@
         },
         "role": {
           "enum": [
-            "eye_left",
-            "eye_right"
+            "eyes",
+            "mouth"
           ]
         },
         "mic_max_ms": {
@@ -853,6 +871,40 @@
         }
       },
       "required": []
+    },
+    "mouth.track": {
+      "type": "object",
+      "properties": {
+        "utterance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "start_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "step_ms": {
+          "type": "integer",
+          "minimum": 10,
+          "maximum": 100
+        },
+        "levels": {
+          "type": "array",
+          "items": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "minItems": 1,
+          "maxItems": 600
+        }
+      },
+      "required": [
+        "utterance",
+        "start_at",
+        "levels"
+      ]
     },
     "mic.open": {
       "type": "object",
@@ -1295,6 +1347,7 @@
       "expression.set",
       "gaze.set",
       "blink",
+      "mouth.track",
       "mic.open",
       "mic.close",
       "sound.play",

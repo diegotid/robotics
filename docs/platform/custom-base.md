@@ -122,18 +122,18 @@ LiFePO4 is the preferred chemistry for safety, since the robot charges at home. 
 
 Block B subtotal by variant: **T ~€155–300**, **M ~€465–650**, **E ~€520–900**.
 
-### Block C · Head and voice (phase 4) · ~€125–290
+### Block C · Head and voice (phase 4) · ~€108–257
 
 | Item | Candidate | Qty | € | Notes |
 | --- | --- | --- | --- | --- |
-| Microphones | ReSpeaker XVF3800 USB, 4-mic array | 1 | 56–72 | Echo cancellation; check VAT, stock and Linux ARM compatibility. Optional: audio goes through the iPhone 7; buy only if the H1 echo test fails (see [`phases.md`](phases.md)) |
-| Speaker | USB or amplifier of ≥ 3 W | 1 | 15–30 | Do not buy until the iPhone 7 speaker has been tested; without it there is no front grille. See `multi-screen-head.md` and `bom.md` (totals without C1 and C2) |
-| Screen | iPhone 7 and iPhone 6s already owned (native Swift app, supervised Single App Mode); alternatives: a recycled Android (≥ 9, 6–7", ≤ 250–300 g) or a 5–7" display | 1–2 | 0–70 | See [`iphone-head-sensors.md`](../design/iphone-head-sensors.md); Android alternative in [`android-face.md`](../design/android-face.md) |
-| Tilt (optional) | One tilt servo; the base provides horizontal rotation | 1 | 10–20 | To follow the speaker with the face |
-| Head frame | Printed by a service, with cable channel | 1 | 15–40 | Own printer (~€150–250) only if many parts are needed; see `bom.md` (C9) |
-| Physical buttons | "Stop" and "Talk", clearly visible | 2 | 5–10 | Microphone off unless pressed |
-| Mouth (optional) | 128 × 32 mm LED matrix (32 × 8 LEDs) | 1 | 10–25 | Covers the iPhone Home buttons; see `multi-screen-head.md` |
-| Head power | 5 V step-down with 2–3 outputs and flexible cables | 1 | 12–25 | Outside the Pi USB ports |
+| Screens | iPhone 7 (eyes) and iPhone 6s (mouth) already owned, stacked in landscape (native Swift app, supervised Single App Mode) | 2 | 0 | See [`iphone-head-sensors.md`](../design/iphone-head-sensors.md) |
+| Tilt and pan | One tilt servo (~5 kg·cm), one metal-gear pan servo (~25 kg·cm) in the body under the lid and a pan bearing | 3 | 28–63 | The head turns ±90°; the base turns only beyond that. See [`multi-screen-head.md`](../design/multi-screen-head.md#pan-horizontal-turn) |
+| Head frame | Spine, cradles with retention rails, pan plate and ring, printed by a service | 1 set | 20–60 | Brief in [`head-frame-brief.md`](../design/head-frame-brief.md); own printer (C9) only as contingency |
+| Physical buttons | "Stop" and "Talk", clearly visible | 2 | 6–10 | Microphone off unless pressed |
+| Head power | 5 V step-down with 2–3 outputs, charge switch per phone; separate 5–6 V servo supply | 2 | 18–37 | Outside the Pi USB ports |
+| Cabling | 3 right-angle Lightning cables (one spare), inline connectors, sleeve and clamps | 1 set | 36–87 | See [`head-cabling.md`](../design/head-cabling.md) |
+
+Contingency outside the total: XVF3800 microphones and speaker (~€71–102, only if the H1 echo test fails), 3D printer, and a USB hub with an OTG adapter (phase 5). See `bom.md`.
 
 ### Block D · Dock (phase 5) · ~€30–60
 
@@ -150,9 +150,9 @@ SO-101 with LeRobot, for imitation learning. Only if a concrete task arises that
 
 | Variant | A + B + C + D |
 | --- | --- |
-| **T · light robot** | ~€480–970 |
-| **M · Pi 5 onboard** | ~€790–1,320 |
-| **E · Jetson onboard** | ~€845–1,570 |
+| **T · light robot** | ~€463–937 |
+| **M · Pi 5 onboard** | ~€773–1,287 |
+| **E · Jetson onboard** | ~€828–1,537 |
 
 Adding the arm (E) and a depth camera: about €380–470 more.
 | Agent host (mini-PC) or NVIDIA GPU | Outside this budget; decide after measuring (see `microduck.md`) |
