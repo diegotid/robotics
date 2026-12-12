@@ -17,12 +17,14 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`android-face.md`](design/android-face.md) | Robot face with a recycled Android: split of functions, kiosk mode, power and minimal test |
 | [`multi-screen-head.md`](design/multi-screen-head.md) | Three-screen head: geometry, mass and centre of mass, neck, wiring, expressions and how to render |
 | [`tip-over-stability.md`](design/tip-over-stability.md) | Forward tip-over stability: drive axle, battery, deceleration limits, bumper and tilt test |
+| [`iphone-head-sensors.md`](design/iphone-head-sensors.md) | iPhone 7 and 6s as eyes, ears and voice: roles, video and audio pipelines, latency, power, iOS setup, calibration, app–robot API and phases |
 | [`materials.md`](design/materials.md) | Material and origin (purchased, printed, built) of each part in the render |
 
 ## Software
 
 | Document | Content |
 | --- | --- |
+| [`head-protocol.md`](software/head-protocol.md) | Head protocol v1 between the iPhone app and `head_bridge`: transport, messages, units, timeouts, errors and versioning, with its [JSON Schema](software/head-protocol.schema.json) |
 | [`onboard-policy.md`](software/onboard-policy.md) | Onboard learned policy (system 0): obstacle avoidance and image-based dock approach, trained in Isaac and run in ONNX |
 
 ## Decisions

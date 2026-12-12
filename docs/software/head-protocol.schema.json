@@ -1,0 +1,1308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/robotics/head-protocol/v1.schema.json",
+  "title": "Head protocol v1 text message",
+  "description": "JSON messages between the iPhone head app and head_bridge. Normative text: head-protocol.md. Binary frames are not covered here.",
+  "type": "object",
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "type": {
+      "enum": [
+        "ack",
+        "blink",
+        "clock.ping",
+        "clock.pong",
+        "clock.set",
+        "error",
+        "expression.set",
+        "faces",
+        "gaze.set",
+        "heartbeat",
+        "hello",
+        "hello.ack",
+        "log",
+        "log.dump",
+        "log.request",
+        "mic.close",
+        "mic.closed",
+        "mic.open",
+        "safe_state",
+        "sound.play",
+        "tts.begin",
+        "tts.cancel",
+        "tts.end",
+        "tts.playout",
+        "video.config"
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "t": {
+      "anyOf": [
+        {
+          "type": "integer",
+          "minimum": 0
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "re": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4294967295
+    },
+    "body": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "v",
+    "type",
+    "seq",
+    "t",
+    "body"
+  ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ack"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/ack"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "blink"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/blink"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "clock.ping"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/clock.ping"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "clock.pong"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/clock.pong"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "clock.set"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/clock.set"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "error"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/error"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "expression.set"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/expression.set"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "faces"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/faces"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "gaze.set"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/gaze.set"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "heartbeat"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/heartbeat"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hello"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/hello"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "hello.ack"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/hello.ack"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "log"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/log"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "log.dump"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/log.dump"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "log.request"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/log.request"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mic.close"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/mic.close"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mic.closed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/mic.closed"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "mic.open"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/mic.open"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "safe_state"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/safe_state"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "sound.play"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/sound.play"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tts.begin"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/tts.begin"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tts.cancel"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/tts.cancel"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tts.end"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/tts.end"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "tts.playout"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/tts.playout"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "video.config"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "body": {
+            "$ref": "#/$defs/video.config"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ack"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "re"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "clock.pong"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "re"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "type": {
+            "const": "log.dump"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "re"
+        ]
+      }
+    }
+  ],
+  "$defs": {
+    "hello": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "eye_left",
+            "eye_right"
+          ]
+        },
+        "proto": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 999
+          },
+          "minItems": 1
+        },
+        "app_version": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "ios_version": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "model": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "camera.front",
+              "faces.isp",
+              "faces.vision",
+              "mic",
+              "speaker",
+              "video.snapshot",
+              "video.webrtc",
+              "display.eye"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "profile_expires": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "role",
+        "proto",
+        "app_version",
+        "ios_version",
+        "model",
+        "capabilities",
+        "profile_expires"
+      ]
+    },
+    "hello.ack": {
+      "type": "object",
+      "properties": {
+        "proto": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 999
+        },
+        "role": {
+          "enum": [
+            "eye_left",
+            "eye_right"
+          ]
+        },
+        "mic_max_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000
+        },
+        "heartbeat_ms": {
+          "type": "integer",
+          "minimum": 500,
+          "maximum": 5000
+        },
+        "link_timeout_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 10000
+        }
+      },
+      "required": [
+        "proto",
+        "role"
+      ]
+    },
+    "heartbeat": {
+      "type": "object",
+      "properties": {
+        "battery_level": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "battery_state": {
+          "enum": [
+            "unknown",
+            "unplugged",
+            "charging",
+            "full"
+          ]
+        },
+        "thermal": {
+          "enum": [
+            "nominal",
+            "fair",
+            "serious",
+            "critical"
+          ]
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mic_open": {
+          "type": "boolean"
+        },
+        "clock_synced": {
+          "type": "boolean"
+        },
+        "video": {
+          "enum": [
+            "off",
+            "snapshot",
+            "webrtc"
+          ]
+        }
+      },
+      "required": [
+        "battery_level",
+        "battery_state",
+        "thermal",
+        "fps",
+        "mic_open",
+        "clock_synced",
+        "video"
+      ]
+    },
+    "safe_state": {
+      "type": "object",
+      "properties": {
+        "reason": {
+          "type": "string",
+          "maxLength": 128
+        }
+      },
+      "required": [
+        "reason"
+      ]
+    },
+    "ack": {
+      "type": "object",
+      "properties": {
+        "ok": {
+          "type": "boolean"
+        },
+        "code": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 4999
+        }
+      },
+      "required": [
+        "ok"
+      ]
+    },
+    "error": {
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 4999
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 256
+        }
+      },
+      "required": [
+        "code",
+        "message"
+      ]
+    },
+    "clock.ping": {
+      "type": "object",
+      "properties": {
+        "t0": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "t0"
+      ]
+    },
+    "clock.pong": {
+      "type": "object",
+      "properties": {
+        "t0": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t1_us": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "t2_us": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "t0",
+        "t1_us",
+        "t2_us"
+      ]
+    },
+    "clock.set": {
+      "type": "object",
+      "properties": {
+        "offset_us": {
+          "type": "integer"
+        },
+        "rtt_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "error_ms": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "offset_us",
+        "rtt_ms",
+        "error_ms"
+      ]
+    },
+    "expression.set": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "enum": [
+            "happy",
+            "sad",
+            "surprise",
+            "sleepy",
+            "wink",
+            "listening",
+            "angry",
+            "neutral"
+          ]
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transition_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "name"
+      ]
+    },
+    "gaze.set": {
+      "type": "object",
+      "properties": {
+        "yaw_deg": {
+          "type": "number",
+          "minimum": -45,
+          "maximum": 45
+        },
+        "pitch_deg": {
+          "type": "number",
+          "minimum": -30,
+          "maximum": 30
+        },
+        "converge_m": {
+          "type": "number",
+          "minimum": 0.2,
+          "maximum": 5
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "transition_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      },
+      "required": [
+        "yaw_deg",
+        "pitch_deg"
+      ]
+    },
+    "blink": {
+      "type": "object",
+      "properties": {
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 80,
+          "maximum": 400
+        }
+      },
+      "required": []
+    },
+    "mic.open": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "max_ms": {
+          "type": "integer",
+          "minimum": 1000,
+          "maximum": 30000
+        }
+      },
+      "required": [
+        "session",
+        "max_ms"
+      ]
+    },
+    "mic.close": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "session"
+      ]
+    },
+    "mic.closed": {
+      "type": "object",
+      "properties": {
+        "session": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "reason": {
+          "enum": [
+            "requested",
+            "timeout",
+            "interrupted",
+            "safe_state",
+            "link_lost"
+          ]
+        }
+      },
+      "required": [
+        "session",
+        "reason"
+      ]
+    },
+    "sound.play": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_]{1,32}$"
+        },
+        "gain": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "tts.begin": {
+      "type": "object",
+      "properties": {
+        "utterance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "sample_rate": {
+          "enum": [
+            16000,
+            22050,
+            24000,
+            48000
+          ]
+        },
+        "channels": {
+          "const": 1
+        },
+        "format": {
+          "const": "s16le"
+        }
+      },
+      "required": [
+        "utterance",
+        "sample_rate",
+        "channels",
+        "format"
+      ]
+    },
+    "tts.end": {
+      "type": "object",
+      "properties": {
+        "utterance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "utterance"
+      ]
+    },
+    "tts.cancel": {
+      "type": "object",
+      "properties": {
+        "utterance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        }
+      },
+      "required": [
+        "utterance"
+      ]
+    },
+    "tts.playout": {
+      "type": "object",
+      "properties": {
+        "utterance": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4294967295
+        },
+        "started_at": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "ended_at": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "underruns": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "cancelled": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "utterance",
+        "started_at",
+        "ended_at",
+        "underruns",
+        "cancelled"
+      ]
+    },
+    "faces": {
+      "type": "object",
+      "properties": {
+        "t_capture": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "w": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "h": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            }
+          },
+          "required": [
+            "w",
+            "h"
+          ]
+        },
+        "faces": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object",
+            "properties": {
+              "track_id": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "box": {
+                "type": "object",
+                "properties": {
+                  "x": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "y": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "w": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "h": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                },
+                "required": [
+                  "x",
+                  "y",
+                  "w",
+                  "h"
+                ]
+              },
+              "yaw_deg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": -90,
+                    "maximum": 90
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "roll_deg": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": -180,
+                    "maximum": 180
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "confidence": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "track_id",
+              "box"
+            ]
+          }
+        }
+      },
+      "required": [
+        "t_capture",
+        "frame",
+        "faces"
+      ]
+    },
+    "video.config": {
+      "type": "object",
+      "properties": {
+        "mode": {
+          "enum": [
+            "off",
+            "snapshot",
+            "webrtc"
+          ]
+        },
+        "snapshot_fps": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 2
+        },
+        "jpeg_quality": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 0.9
+        },
+        "whip_url": {
+          "type": "string",
+          "maxLength": 512
+        }
+      },
+      "required": [
+        "mode"
+      ]
+    },
+    "log": {
+      "type": "object",
+      "properties": {
+        "level": {
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ]
+        },
+        "subsystem": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1024
+        }
+      },
+      "required": [
+        "level",
+        "subsystem",
+        "message"
+      ]
+    },
+    "log.request": {
+      "type": "object",
+      "properties": {
+        "max_lines": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "min_level": {
+          "enum": [
+            "debug",
+            "info",
+            "warn",
+            "error"
+          ]
+        }
+      },
+      "required": []
+    },
+    "log.dump": {
+      "type": "object",
+      "properties": {
+        "lines": {
+          "type": "array",
+          "maxItems": 1000,
+          "items": {
+            "type": "object",
+            "properties": {
+              "t": {
+                "anyOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "level": {
+                "enum": [
+                  "debug",
+                  "info",
+                  "warn",
+                  "error"
+                ]
+              },
+              "subsystem": {
+                "type": "string",
+                "maxLength": 32
+              },
+              "message": {
+                "type": "string",
+                "maxLength": 1024
+              }
+            },
+            "required": [
+              "t",
+              "level",
+              "subsystem",
+              "message"
+            ]
+          }
+        },
+        "dropped": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "lines",
+        "dropped"
+      ]
+    }
+  },
+  "x-direction": {
+    "app": [
+      "hello",
+      "heartbeat",
+      "ack",
+      "error",
+      "clock.pong",
+      "mic.closed",
+      "tts.playout",
+      "faces",
+      "log",
+      "log.dump"
+    ],
+    "bridge": [
+      "hello.ack",
+      "safe_state",
+      "error",
+      "clock.ping",
+      "clock.set",
+      "expression.set",
+      "gaze.set",
+      "blink",
+      "mic.open",
+      "mic.close",
+      "sound.play",
+      "tts.begin",
+      "tts.end",
+      "tts.cancel",
+      "video.config",
+      "log.request"
+    ]
+  }
+}

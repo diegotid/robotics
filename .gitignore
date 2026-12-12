@@ -6,3 +6,6 @@ __pycache__/
 
 # Local copy with prices (not tracked by Git)
 docs/platform/bom-prices.md
+
+# Local notes about this household's setup (machines, devices, accounts)
+*.local.md

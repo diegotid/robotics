@@ -73,7 +73,7 @@ All content lives in [`docs/`](docs/README.md), organized by type.
 | Folder | Content |
 | --- | --- |
 | [`docs/platform/`](docs/platform/) | What is built and how: [architecture](docs/platform/custom-base.md), [phases](docs/platform/phases.md) and [bill of materials](docs/platform/bom.md) |
-| [`docs/design/`](docs/design/) | Mechanical and head design: [Android face](docs/design/android-face.md), [three-screen head](docs/design/multi-screen-head.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
+| [`docs/design/`](docs/design/) | Mechanical and head design: [iPhone head sensors](docs/design/iphone-head-sensors.md), [Android face (alternative)](docs/design/android-face.md), [three-screen head](docs/design/multi-screen-head.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
 | [`docs/software/`](docs/software/) | [Onboard learned policy](docs/software/onboard-policy.md) (trained in Isaac, run in ONNX) |
 | [`docs/decisions/`](docs/decisions/) | Why each path was chosen: [custom base vs Microduck](docs/decisions/diy-vs-microduck.md) and [PlayBook as a face](docs/decisions/playbook-screen.md) |
 | [`docs/earlier-options/`](docs/earlier-options/) | Alternatives assessed before the custom base: [Microduck](docs/earlier-options/microduck.md) and [Rolling](docs/earlier-options/rolling.md) |
@@ -107,6 +107,7 @@ Options and geometry assumptions are in [`multi-screen-head.md`](docs/design/mul
 - Separate what is verified automatically from what needs manual or audible checking.
 - Mark deliberate shortcuts and known limits in the document itself.
 - Do not store credentials, recordings, photos or personal configuration in Git.
+- Before working on the iPhone head app, read `docs/software/dev-environment.local.md` (local and ignored by Git: machines, iOS versions, device state and toolchain rules). If it is missing, ask the author instead of assuming a setup.
 
 ## License
 
