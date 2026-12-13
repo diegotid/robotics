@@ -58,7 +58,10 @@ struct SetupPanel: View {
                     }
                     Toggle("Rotate picture 180°", isOn: $store.rotate180)
                     Toggle("Blink by itself", isOn: $store.autoBlink)
-                    Toggle("Demo loop (no bridge yet)", isOn: $store.demo)
+                    Toggle("Demo loop (stops when a bridge connects)", isOn: $store.demo)
+                }
+                Section("Bridge link") {
+                    Text(store.linkStatus)
                 }
                 Section("Expression") {
                     ForEach(HeadCore.Expression.allCases, id: \.self) { expression in

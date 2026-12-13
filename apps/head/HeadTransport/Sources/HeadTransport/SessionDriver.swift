@@ -12,6 +12,10 @@ public protocol SessionOutput: AnyObject {
 /// What the app does when the session asks for it. Every method runs on the serial queue of the
 /// transport; implementations that touch UIKit or AVFoundation hop to their own queue.
 public protocol SessionHost: AnyObject, Sendable {
+    /// A bridge connected and the driver of this session is ready, before `makeHello`. Keep it
+    /// (weakly) to reply to commands; use it only on the transport queue. A new connection
+    /// gets a new driver. The default does nothing.
+    func sessionOpened(driver: SessionDriver)
     /// Describes the phone for `hello`. Never put device identifiers in it.
     func makeHello() -> Hello
     /// Snapshot for the periodic heartbeat. `clockSynced` is set by the session.
@@ -27,6 +31,10 @@ public protocol SessionHost: AnyObject, Sendable {
     func sessionPeerError(code: Int, message: String)
     /// A valid binary frame from the bridge (TTS audio).
     func sessionReceived(binary frame: BinaryFrame)
+}
+
+extension SessionHost {
+    public func sessionOpened(driver: SessionDriver) {}
 }
 
 /// Executes the effects of `SessionStateMachine` against a socket and a host.
@@ -81,6 +89,7 @@ public final class SessionDriver {
         heartbeatIntervalMs = nil
         lastHeartbeatMs = 0
         open = true
+        host.sessionOpened(driver: self)
         run(.connected(nowMs: nowMs()))
     }
 

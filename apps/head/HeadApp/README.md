@@ -1,0 +1,52 @@
+# HeadApp
+
+The iPhone app of the head: it draws its half of the face ([`HeadFace`](../HeadFace)) and obeys `head_bridge` over the network ([`HeadTransport`](../HeadTransport)). Protocol: [`head-protocol.md`](../../../docs/software/head-protocol.md). Build rules (iOS 15.6, Xcode 26.3 on the iMac): see `docs/software/dev-environment.local.md`.
+
+## What the bridge can do today
+
+| Message | Eyes phone | Mouth phone |
+| --- | --- | --- |
+| `expression.set` | draws the eyes | draws the mouth |
+| `gaze.set`, `blink` | applied | ignored |
+| `mouth.track` | ignored | applied |
+| `safe_state`, link timeout, link lost | `neutral` after the command, `sleepy` after a timeout or a closed link; the mouth track stops | same |
+| `mic.open`, `tts.begin`, `sound.play`, `video.config` (not `off`) | refused (`3005` / `2003`), as the capability does not exist yet | same |
+| `log.request` | empty `log.dump` | same |
+
+`hello` carries the role, the marketing name (`iPhone 7`, `iPhone 6s`), the iOS version, only the capabilities that work (`display.eyes` or `display.mouth`) and `profile_expires`, the `YYYY-MM-DD` (UTC) of the embedded provisioning profile (`null` in the simulator and in App Store builds). The heartbeat reports battery and thermal state; `fps` is 0, `mic_open` false and `video` off.
+
+`at` and `start_at` follow section 4.3 through `CommandTiming` (HeadCore): before the first `clock.set` they run on reception; a time more than 1 s in the past is dropped silently; more than 10 s ahead is answered with `error 1004`. The face model uses `PhoneClock`, the same clock as the transport, so a converted time is directly a model time.
+
+## Files
+
+| File | Purpose |
+| --- | --- |
+| `HeadSessionHost.swift` | `SessionHost`: hello, heartbeat, commands, safe state |
+| `HeadLink.swift` | Starts a `HeadServer` for the phone's role; restarts it when the role changes |
+| `FaceStore.swift` | Model, role, demo loop (stops by itself when a bridge connects) and link status |
+| `PhoneClock.swift`, `DeviceInfo.swift`, `DeviceStatus.swift`, `ProvisioningProfile.swift` | Clock, model name, battery and thermal cache, profile expiry |
+
+## Bench test
+
+1. Build and run on the phone from the iMac. Accept the local network prompt. Hold the screen for 1.5 s: *Bridge link* shows the port (`Listening as eyes on port N`).
+2. From the Mac, in `apps/head-bridge` with its virtualenv:
+
+   ```sh
+   python examples/face_check.py --role eyes              # discovers over Bonjour
+   python examples/face_check.py --url ws://PHONE:PORT/head   # or by address
+   ```
+
+   It runs one step every 2 s: expression, gaze, blink, a timed expression (1 s ahead), a past one (dropped), the mouth track, `safe_state`, and closing the link. Run it once per phone.
+3. Expected: the demo loop stops when the bridge connects; the scheduled `surprise` appears about 1 s after it is sent, not at once; after `safe_state` the face is `neutral`; after the script ends it is `sleepy`.
+
+## Verified and not verified
+
+Verified automatically: `CommandTiming` (`HeadCore` tests) and the delivery of the driver to the host (`HeadTransport` tests). Nothing in this folder was compiled where it was written (no Swift toolchain there), and the app target has no tests: the first Xcode 26.3 build on the iMac is the real check.
+
+Not verified: that the project file still opens in Xcode after the `HeadTransport` package was added by hand (if not, remove the reference and add `../HeadTransport` with *File > Add Package Dependencies > Add Local*); Bonjour discovery from the Mac; the timing of a scheduled command on a real phone (watch for a visible offset against `clock.set`'s `error_ms`); behaviour with the screen locked or the app in the background (the idle timer is off, nothing else is done).
+
+## Known limits
+
+- After a safe state the face stays in `neutral` or `sleepy` until the bridge sends an `expression.set`; a `gaze.set` alone does not bring the expression back.
+- The camera, microphone, speaker, video and the log ring buffer are not implemented; their commands are refused as listed above.
+- A command refused in `ack` or `error` is the app's choice where the protocol leaves the code open (`2002` for closing a session that does not exist, `2003` for `sound.play`, `3005` for the rest).

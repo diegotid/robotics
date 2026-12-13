@@ -33,6 +33,7 @@ The tests read the shared corpus in [`../conformance`](../conformance); do not m
 | `Envelope.swift` | Envelope, `HeadCodec` (text frames), `SequenceCounter` |
 | `BinaryFrame.swift` | 17-byte little-endian header and payload checks |
 | `ClockSync.swift` | NTP-style offset and round trip, lowest-round-trip estimator |
+| `CommandTiming.swift` | What to do with `at` / `start_at`: run now, run at a phone-clock time, drop (> 1 s past) or reject (> 10 s ahead) |
 | `SessionStateMachine.swift` | `hello`, `hello.ack`, clock sync, normal operation and safe state, as pure events and effects |
 
 ## How the app layer uses the state machine

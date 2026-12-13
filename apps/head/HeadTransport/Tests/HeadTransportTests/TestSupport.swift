@@ -51,7 +51,11 @@ final class RecordingHost: SessionHost, @unchecked Sendable {
     private var _binaries: [BinaryFrame] = []
     private var _clocks: [ClockSet] = []
     private var _causes: [SafeStateCause] = []
+    private var _drivers: [SessionDriver] = []
 
+    /// Drivers received by `sessionOpened`, one per connection. Kept out of `events` so the
+    /// exact event lists asserted by older tests do not change.
+    var drivers: [SessionDriver] { lock.locked { _drivers } }
     var events: [String] { lock.locked { _events } }
     var executed: [Envelope] { lock.locked { _executed } }
     var binaries: [BinaryFrame] { lock.locked { _binaries } }
@@ -60,6 +64,10 @@ final class RecordingHost: SessionHost, @unchecked Sendable {
 
     private func record(_ event: String) {
         lock.locked { _events.append(event) }
+    }
+
+    func sessionOpened(driver: SessionDriver) {
+        lock.locked { _drivers.append(driver) }
     }
 
     func makeHello() -> Hello {

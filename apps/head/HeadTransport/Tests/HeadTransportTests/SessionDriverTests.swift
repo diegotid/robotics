@@ -55,6 +55,16 @@ final class SessionDriverTests: XCTestCase {
         XCTAssertEqual(rig.driver.state, .awaitingHelloAck)
     }
 
+    func testHostReceivesTheDriverOnEachConnection() {
+        let rig = makeRig()
+        XCTAssertTrue(rig.host.drivers.isEmpty)
+        rig.driver.connectionOpened()
+        rig.driver.connectionClosed()
+        rig.driver.connectionOpened()
+        XCTAssertEqual(rig.host.drivers.count, 2)
+        XCTAssertTrue(rig.host.drivers.allSatisfy { $0 === rig.driver })
+    }
+
     func testPingIsAnsweredWithPhoneTimestampsAndRe() throws {
         let rig = makeRig()
         rig.driver.connectionOpened()

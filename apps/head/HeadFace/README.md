@@ -39,9 +39,9 @@ let frame = model.frame(at: model.clock())           // once per video frame
 let eye = FaceGeometry.eyePolygon(frame.leftEye, side: .left, blink: frame.blink, height: h)
 ```
 
-`at` and `start_at` are common-clock milliseconds in the protocol. Convert them to the model's clock (monotonic seconds) with the offset from `clock.set` before calling `apply`; `nil` means now. The model is not thread safe: call it from the main thread.
+`at` and `start_at` are common-clock milliseconds in the protocol. Convert them to the model's clock (monotonic seconds) with the offset from `clock.set` before calling `apply`; `nil` means now. The model is not thread safe: call it from the main thread. `HeadCore.CommandTiming` does the conversion and the 1 s past / 10 s future rules; the app gives the model the same clock as the transport, so the result is directly a model time.
 
-`apps/head/HeadApp` has the SwiftUI side: `FaceView` (a `Canvas` driven by `TimelineView`), `FaceStore` (role, demo loop) and a setup panel opened by pressing and holding the screen for 1.5 s.
+`apps/head/HeadApp` has the SwiftUI side: `FaceView` (a `Canvas` driven by `TimelineView`), `FaceStore` (role, demo loop), `HeadSessionHost` (applies the bridge's commands to the model) and a setup panel opened by pressing and holding the screen for 1.5 s. See its [README](../HeadApp/README.md).
 
 ## Verified and not verified
 

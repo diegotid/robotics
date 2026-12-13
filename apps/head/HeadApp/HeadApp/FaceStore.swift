@@ -4,23 +4,30 @@ import SwiftUI
 import HeadCore
 import HeadFace
 
-/// Owns the face model of this phone, its role and the local demo that stands in for the bridge
-/// until the transport is wired to `FaceModel` (apply the `expression.set`, `gaze.set`, `blink`
-/// and `mouth.track` bodies with `model.apply(_:)`, converting `at` to `model.clock()` time).
+/// Owns the face model of this phone, its role, the link to the bridge (`HeadLink`) and the
+/// local demo for the bench. The demo stops by itself when a bridge connects, because both
+/// would fight over the same face.
 final class FaceStore: ObservableObject {
-    let model = FaceModel(expression: .neutral)
+    /// Its clock is `PhoneClock`, the one the transport uses, so the host converts `at` to the
+    /// model's time with the offset of `clock.set` alone.
+    let model = FaceModel(expression: .neutral, clock: { PhoneClock.nowSeconds() })
 
     /// Which half of the face this phone draws. Stored on the phone; not an identifier.
     @Published var role: Role {
-        didSet { defaults.set(role.rawValue, forKey: Keys.role) }
+        didSet {
+            defaults.set(role.rawValue, forKey: Keys.role)
+            if role != oldValue { link?.start(role: role) }
+        }
     }
+    /// One line for the setup panel: where the server listens, or why it failed.
+    @Published var linkStatus = "Not started"
     /// Manual fallback for the lower phone if iOS does not turn the interface by itself.
     @Published var rotate180: Bool {
         didSet { defaults.set(rotate180, forKey: Keys.rotate180) }
     }
     @Published var demo: Bool {
         didSet {
-            defaults.set(demo, forKey: Keys.demo)
+            if persistDemo { defaults.set(demo, forKey: Keys.demo) }
             demo ? startDemo() : stopDemo()
         }
     }
@@ -37,6 +44,8 @@ final class FaceStore: ObservableObject {
     private let defaults = UserDefaults.standard
     private var demoTimer: Timer?
     private var demoStep = 0
+    private var persistDemo = true
+    private var link: HeadLink?
 
     init() {
         let storedRole = UserDefaults.standard.string(forKey: Keys.role).flatMap(Role.init(rawValue:))
@@ -45,17 +54,31 @@ final class FaceStore: ObservableObject {
         demo = UserDefaults.standard.object(forKey: Keys.demo) as? Bool ?? true
         autoBlink = true
         if demo { startDemo() }
+
+        link = HeadLink(
+            model: model,
+            onBridgeConnected: { [weak self] in
+                Task { @MainActor in self?.bridgeConnected() }
+            },
+            onStatus: { [weak self] text in
+                Task { @MainActor in self?.linkStatus = text }
+            }
+        )
+        link?.start(role: role)
     }
 
     /// The iPhone 6s is the lower phone (mouth); anything else starts as the eyes. The model
-    /// string is read locally to pick a default and is never sent anywhere.
+    /// identifier is read locally to pick a default and is never sent anywhere.
     private static func defaultRole() -> Role {
-        var info = utsname()
-        uname(&info)
-        let machine = withUnsafeBytes(of: &info.machine) { raw in
-            String(decoding: raw.prefix(while: { $0 != 0 }), as: UTF8.self)
-        }
-        return machine == "iPhone8,1" ? .mouth : .eyes
+        DeviceInfo.machineIdentifier() == "iPhone8,1" ? .mouth : .eyes
+    }
+
+    /// A bridge took over the face: stop the demo without changing the stored preference.
+    private func bridgeConnected() {
+        guard demo else { return }
+        persistDemo = false
+        demo = false
+        persistDemo = true
     }
 
     // MARK: Manual control (setup panel)
