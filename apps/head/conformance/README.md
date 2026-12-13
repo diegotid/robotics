@@ -47,6 +47,14 @@ These points are not settled by the specification. They are implemented as liste
 | D10 | Maximum string length | Counted in Unicode code points, as JSON Schema does |
 | D11 | Timeouts the specification does not give (bridge waits for `hello`, for the pongs) | 5 s and 2 s, configurable in `BridgeConfig` |
 
+### Added with `HeadTransport` (proposed, not yet accepted)
+
+| # | Question | Decision implemented |
+| --- | --- | --- |
+| D12 | Does a binary frame, or a text frame that fails to decode, keep the link alive? | Yes (`SessionEvent.activity`). A long TTS utterance is only binary frames and must not trigger the link timeout. Only an actual silence ends the link |
+| D13 | Binary kinds accepted from the bridge | Only `0x02` (TTS PCM). `0x01` and `0x03` travel app to bridge; from the bridge they get `error 1003`, as in D2 |
+| D14 | Path `/head` and close reason | Network.framework does not expose the request path to a server, so the app accepts any path (the bridge always uses `/head`). It cannot send a close reason either, only the code |
+
 ## Not covered by this corpus
 
 - Sequences and timeouts: tested in `SessionStateMachineTests.swift` and in the bridge tests with the phone simulator.

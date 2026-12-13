@@ -1,0 +1,40 @@
+# HeadTransport
+
+Network side of the head app: WebSocket server, Bonjour advertisement and the glue between the network and the [`HeadCore`](../HeadCore) session state machine. Protocol: [`head-protocol.md`](../../../docs/software/head-protocol.md).
+
+## Contents
+
+- `SessionDriver`: executes the effects of `SessionStateMachine` (send `hello`, answer pings with phone timestamps, apply `clock.set`, heartbeat, safe state, close codes). It has no timer, thread or socket: the owner calls `tick()` at least every 100 ms, and the phone clock is injected. This is where almost all the logic is tested.
+- `SessionOutput` and `SessionHost`: the two protocols the app implements. `SessionHost` is where the face, camera and audio code will plug in (pieces 3 to 6); the transport never imports UIKit or AVFoundation.
+- `HeadServer`: `NWListener` with the WebSocket protocol, Bonjour `_robohead._tcp` (TXT `role`, `proto`, `app`), the one-connection rule (a second bridge completes the handshake and is closed with `4001`) and a 50 ms timer that drives `tick()`.
+
+## Use
+
+```swift
+let server = HeadServer(
+    configuration: .init(role: .eyes, appVersion: "0.1.0"),
+    host: myHost  // implements SessionHost
+)
+try server.start(onReady: { port in /* log it */ })
+```
+
+Replies to commands go through the driver the host receives access to (to be wired in piece 3): `driver.send(.ack(Ack(ok: true)), re: envelope.seq)`.
+
+## Test
+
+```
+cd apps/head/HeadTransport
+swift test
+```
+
+Same rules as `HeadCore`: tools 6.2, Swift 6 mode, iOS 15 and macOS 12, no SDK 26 or 27 APIs, no dependencies besides `HeadCore`.
+
+Verified automatically: `SessionDriverTests` (fake socket and manual clock) and `HeadServerTests` (a real `NWConnection` client over the loopback interface, with Bonjour switched off). Nothing was compiled where this code was written; the first `swift test` on the MacBook Pro and on the iMac is the real check.
+
+Not verified: Bonjour discovery from another machine (needs the app on a phone or a second Mac), and behaviour on iOS 15 itself.
+
+## Known limitations
+
+- The server cannot enforce the path `/head` (D14 in the [conformance notes](../conformance/README.md)).
+- A close frame carries the code but not the reason text.
+- Written before the H0 gate passed, at the author's request; it needs no iPhone to test. Piece 3 onwards waits for H0.

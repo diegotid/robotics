@@ -88,6 +88,20 @@ final class SessionStateMachineTests: XCTestCase {
         XCTAssertEqual(afterLongSilence, [.enterSafeState(.linkTimeout)])
     }
 
+    func testBinaryActivityPostponesTheTimeoutWithoutEndingTheSafeState() {
+        var machine = machineInNormalState()
+        let onActivity = machine.handle(.activity(nowMs: 2500))
+        XCTAssertEqual(onActivity, [])
+        let beforeNewDeadline = machine.handle(.tick(nowMs: 4400))
+        XCTAssertEqual(beforeNewDeadline, [])
+        let afterNewDeadline = machine.handle(.tick(nowMs: 4500))
+        XCTAssertEqual(afterNewDeadline, [.enterSafeState(.linkTimeout)])
+
+        var idle = SessionStateMachine()
+        XCTAssertEqual(idle.handle(.activity(nowMs: 10)), [])
+        XCTAssertEqual(idle.state, .disconnected)
+    }
+
     func testPingsDoNotEndTheSafeStateButACommandDoes() {
         var machine = machineInNormalState()
         _ = machine.handle(.tick(nowMs: 2030))

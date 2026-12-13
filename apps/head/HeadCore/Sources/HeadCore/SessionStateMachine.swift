@@ -65,6 +65,10 @@ public enum SessionEvent: Sendable, Equatable {
     case received(Envelope, nowMs: Int64)
     /// Call at least every 100 ms while connected so that the link timeout is detected.
     case tick(nowMs: Int64)
+    /// Something arrived from the bridge that is not a text message (a binary frame, or a
+    /// text frame that could not be decoded). It keeps the link alive: a long TTS utterance
+    /// is only binary frames and must not trigger the link timeout.
+    case activity(nowMs: Int64)
 }
 
 /// What the app layer has to do. The machine performs no I/O and reads no clock.
@@ -158,6 +162,12 @@ public struct SessionStateMachine: Sendable {
             linkTimedOut = true
             safeCause = .linkTimeout
             return [.enterSafeState(.linkTimeout)]
+
+        case .activity(let nowMs):
+            guard connected else { return [] }
+            lastReceivedMs = nowMs
+            linkTimedOut = false
+            return []
 
         case .received(let envelope, let nowMs):
             guard connected else { return [] }
