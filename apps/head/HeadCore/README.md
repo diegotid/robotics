@@ -33,6 +33,7 @@ The tests read the shared corpus in [`../conformance`](../conformance); do not m
 | `Envelope.swift` | Envelope, `HeadCodec` (text frames), `SequenceCounter` |
 | `BinaryFrame.swift` | 17-byte little-endian header and payload checks |
 | `ClockSync.swift` | NTP-style offset and round trip, lowest-round-trip estimator |
+| `LogRing.swift` | In-memory ring of 1000 log lines: `log.request` answers (`dump`) and live `log` lines (`takeLive`). Thread safe, no disk |
 | `CommandTiming.swift` | What to do with `at` / `start_at`: run now, run at a phone-clock time, drop (> 1 s past) or reject (> 10 s ahead) |
 | `SessionStateMachine.swift` | `hello`, `hello.ack`, clock sync, normal operation and safe state, as pure events and effects |
 

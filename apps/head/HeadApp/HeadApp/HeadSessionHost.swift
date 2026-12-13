@@ -2,14 +2,22 @@ import Foundation
 import HeadCore
 import HeadFace
 import HeadTransport
-import os
 
 /// The app side of `SessionHost`: what the phone does when the bridge talks to it.
 ///
 /// Today it draws: `expression.set`, `gaze.set`, `blink` and `mouth.track` go to `FaceModel`,
 /// with `at` and `start_at` converted from the common clock to the face's clock. Microphone,
-/// speaker, camera and video are not implemented yet (pieces 4 to 6), so `hello` does not
+/// speaker, camera and video are not implemented yet (pieces 5 and 6), so `hello` does not
 /// advertise them and their commands are refused with the codes of the protocol.
+///
+/// Heartbeat, safe state and log (piece 4). The heartbeat reads battery and thermal state from
+/// `DeviceStatus` and the camera and microphone from `mediaStatus`, which is idle until those
+/// pieces exist. In the safe state the host first calls every `SafeStateResponder` (where the
+/// microphone and the camera will stop), then stops the mouth track and shows the cause's
+/// expression. Every notable event goes to `AppLog`; `log.request` is answered from its ring,
+/// and lines at `warn` or above are also sent live as `log`, at most `liveLogLimit` per
+/// heartbeat. That shortcut avoids a second timer: the heartbeat already runs on the transport
+/// queue, the only place where the driver may be used.
 ///
 /// Threads. The transport calls this class on its serial queue. `FaceModel` is main-thread only,
 /// so every model call hops to the main queue; the hop keeps order because the source is serial.
@@ -17,6 +25,8 @@ import os
 nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     /// The transition into the safe-state expression. The protocol gives none.
     static let safeStateTransitionMs = 300
+    /// Most live `log` messages per heartbeat; the rest wait in the ring for `log.request`.
+    static let liveLogLimit = 10
 
     private let role: Role
     private let model: FaceModel
@@ -24,6 +34,9 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     private let appVersion: String
     private let phoneClockUs: @Sendable () -> Int64
     private let onBridgeConnected: @Sendable () -> Void
+    private let ring: LogRing
+    private let mediaStatus: @Sendable () -> MediaStatus
+    private let responders: [SafeStateResponder]
 
     // Transport queue only.
     private weak var driver: SessionDriver?
@@ -37,6 +50,9 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         status: DeviceStatus,
         appVersion: String = DeviceInfo.appVersion,
         phoneClockUs: @escaping @Sendable () -> Int64 = PhoneClock.nowUs,
+        ring: LogRing = AppLog.ring,
+        mediaStatus: @escaping @Sendable () -> MediaStatus = { .idle },
+        responders: [SafeStateResponder] = [],
         onBridgeConnected: @escaping @Sendable () -> Void = {}
     ) {
         self.role = role
@@ -45,12 +61,18 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         self.appVersion = appVersion
         self.phoneClockUs = phoneClockUs
         self.onBridgeConnected = onBridgeConnected
+        self.ring = ring
+        self.mediaStatus = mediaStatus
+        self.responders = responders
     }
 
     // MARK: - Session
 
     func sessionOpened(driver: SessionDriver) {
         self.driver = driver
+        // A new connection does not replay old lines live; `log.request` can ask for them.
+        ring.skipLive()
+        AppLog.info("session", "bridge connected, role \(role.rawValue)")
     }
 
     func makeHello() -> Hello {
@@ -67,26 +89,30 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     }
 
     func makeHeartbeat(clockSynced: Bool) -> Heartbeat {
+        forwardLiveLogs()
         let snapshot = status.snapshot()
+        let media = mediaStatus()
         return Heartbeat(
             batteryLevel: snapshot.batteryLevel,
             batteryState: snapshot.batteryState,
             thermal: snapshot.thermal,
-            fps: 0,
-            micOpen: false,
+            fps: media.fps,
+            micOpen: media.micOpen,
             clockSynced: clockSynced,
-            video: .off
+            video: media.video
         )
     }
 
     func sessionConfigured(_ parameters: SessionParameters) {
         // A new `hello.ack` is a new session: the old offset belongs to the previous bridge.
         offsetUs = nil
+        AppLog.info("session", "hello.ack: heartbeat \(parameters.heartbeatMs) ms, link timeout \(parameters.linkTimeoutMs) ms")
         onBridgeConnected()
     }
 
     func sessionApplied(clock: ClockSet) {
         offsetUs = clock.offsetUs
+        AppLog.debug("clock", "clock.set rtt \(clock.rttMs) ms, error \(clock.errorMs) ms")
     }
 
     /// Microphone, utterance and camera are not running, so only the face has anything to do:
@@ -94,6 +120,13 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     /// A pending `expression.set` for later is replaced, because it would start at or after now.
     func sessionEnteredSafeState(_ cause: SafeStateCause) {
         if case .linkLost = cause { offsetUs = nil }
+        switch cause {
+        case .bridgeCommand(let reason): AppLog.info("safe", "safe_state command: \(reason)")
+        case .linkTimeout: AppLog.warn("safe", "link timeout, showing sleepy")
+        case .linkLost: AppLog.warn("safe", "connection closed, showing sleepy")
+        }
+        // Microphone, utterance and camera first (pieces 5 and 6); then the face.
+        for responder in responders { responder.closeForSafeState(cause) }
         let expression = cause.expression
         onMain { model in
             model.clearMouthTrack()
@@ -106,7 +139,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     }
 
     func sessionPeerError(code: Int, message: String) {
-        Log.session.warning("bridge reported error \(code): \(message)")
+        AppLog.warn("session", "bridge reported error \(code): \(message)")
     }
 
     func sessionReceived(binary frame: BinaryFrame) {
@@ -138,22 +171,27 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
 
         // Not implemented yet: refuse as the protocol says, so the bridge does not wait.
         case .micOpen:
+            AppLog.info("refused", "mic.open: no microphone yet")
             reply(.ack(Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
         case .micClose, .ttsCancel:
             reply(.ack(Ack(ok: false, code: ErrorCode.noSuchSession)), to: envelope)
         case .ttsBegin:
+            AppLog.info("refused", "tts.begin: no speaker yet")
             reply(.error(ErrorBody(code: ErrorCode.capabilityMissing, message: "no speaker on this app yet")), to: envelope)
         case .ttsEnd:
             break
         case .soundPlay:
+            AppLog.info("refused", "sound.play: no sounds are preloaded")
             reply(.error(ErrorBody(code: ErrorCode.unknownSound, message: "no sounds are preloaded")), to: envelope)
         case .videoConfig(let body):
             // Video is already off, so asking for off is fine.
             let ok = body.mode == .off
+            if !ok { AppLog.info("refused", "video.config \(body.mode.rawValue): no camera yet") }
             reply(.ack(ok ? Ack(ok: true) : Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
-        case .logRequest:
-            // No ring buffer yet: an empty dump answers the request.
-            reply(.logDump(LogDump(lines: [], dropped: 0)), to: envelope)
+        case .logRequest(let body):
+            // Lines carry phone-clock times; the offset of the last `clock.set` turns them into
+            // common-clock ones (nil, so `t` is null, before the first).
+            reply(.logDump(ring.dump(body, offsetUs: offsetUs)), to: envelope)
 
         default:
             break  // The state machine already refused or consumed everything else.
@@ -176,8 +214,9 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
             let start = Double(phoneUs) / 1_000_000
             onMain { apply($0, start) }
         case .drop:
-            break
+            AppLog.debug("timing", "dropped \(envelope.message.type.rawValue): more than 1 s late")
         case .reject:
+            AppLog.warn("timing", "rejected \(envelope.message.type.rawValue): time more than 10 s ahead")
             reply(.error(ErrorBody(code: ErrorCode.invalidField, message: "time is more than 10 s ahead")), to: envelope)
         }
     }
@@ -189,9 +228,15 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     private func reply(_ message: Message, to envelope: Envelope) {
         driver?.send(message, re: envelope.seq)
     }
-}
 
-/// Logging without personal data or identifiers.
-nonisolated enum Log {
-    static let session = Logger(subsystem: "es.com.diegorivera.robotics.HeadApp", category: "session")
+    /// Sends the newest lines at `warn` or above as `log` messages. Transport queue only.
+    private func forwardLiveLogs() {
+        guard let driver else { return }
+        let live = ring.takeLive(minLevel: .warn, limit: Self.liveLogLimit)
+        for entry in live.entries { driver.send(.log(entry)) }
+        if live.skipped > 0 {
+            let note = "\(live.skipped) older warnings not sent live; use log.request"
+            driver.send(.log(LogEntry(level: .warn, subsystem: "log", message: note)))
+        }
+    }
 }

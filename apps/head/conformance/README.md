@@ -55,6 +55,13 @@ These points are not settled by the specification. They are implemented as liste
 | D13 | Binary kinds accepted from the bridge | Only `0x02` (TTS PCM). `0x01` and `0x03` travel app to bridge; from the bridge they get `error 1003`, as in D2 |
 | D14 | Path `/head` and close reason | Network.framework does not expose the request path to a server, so the app accepts any path (the bridge always uses `/head`). It cannot send a close reason either, only the code |
 
+### Added with the log ring buffer (proposed, not yet accepted)
+
+| # | Question | Decision implemented |
+| --- | --- | --- |
+| D15 | What does `dropped` in `log.dump` count? | Lines the ring overwrote since the app started (it is cumulative, not per request). Lines left out by `max_lines` or `min_level` are not counted |
+| D16 | When does the app send `log` on its own? | For `warn` and `error` lines, at most 10 per heartbeat period, plus one `warn` line saying how many were skipped. Everything stays in the ring for `log.request`. The protocol does not say when to send `log`, so this is the app's choice |
+
 ## Not covered by this corpus
 
 - Sequences and timeouts: tested in `SessionStateMachineTests.swift` and in the bridge tests with the phone simulator.
