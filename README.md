@@ -96,7 +96,10 @@ Requires [Blender](https://www.blender.org/) (the script is compatible with 3.xâ
 blender -b -P robot_render.py -- --save-blend --expressions   # preview, final render, 7 expressions and robot.blend
 blender -b -P robot_render.py -- --expression sad             # expression of the main render
 blender -b -P robot_render.py -- --pan 45                     # head panned 45Â° (-90 to 90)
+blender -b -P robot_render.py -- --palette teal --face-style visor   # first colorway and flat face (files get a suffix)
 ```
+
+The README images (`robot_final.png`, `robot_expressions.png`) are plain files in the repo: after regenerating, commit the new PNGs and GitHub shows them. Nothing updates automatically.
 
 Options and geometry assumptions are in [`multi-screen-head.md`](docs/design/multi-screen-head.md#how-to-render).
 

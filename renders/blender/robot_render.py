@@ -23,6 +23,10 @@ Usage (from the renders/blender folder):
                                 Outputs of B and current get the suffix _B or _current (robot_preview_B.png, ...)
     ... -- --pan DEG           pose the head panned by DEG degrees (-90 to 90, positive to the left); outputs get the
                                 suffix _pan+45, _pan-90, ... The geometry checks always run with the head facing front
+    ... -- --palette sand|teal  colorway (default: sand = "Nordic Sand": cream fabric, taupe body, coral accent;
+                                teal = the first colorway). A palette other than sand adds the suffix _teal
+    ... -- --face-style comic|visor  layout H only. comic (default) = cream eyes with pupils and glints, filled smile;
+                                visor = flat glowing eyes and strokes (adds the suffix _visor to the outputs)
 Expressions: happy, sad, surprise, sleepy, wink, listening, angry.
 Two-phone head (eyes on the upper iPhone, mouth on the lower one): see docs/design/multi-screen-head.md.
 
@@ -64,9 +68,22 @@ PAN_DEG = float(arg_value("--pan", "0"))   # head pan pose for the render, degre
 if abs(PAN_DEG) > 90.0:
     print("ERROR: --pan must be between -90 and 90 degrees (range of the pan servo)")
     sys.exit(2)
+PALETTE_NAME = arg_value("--palette", "sand")           # colorway: see PALETTES
+if PALETTE_NAME not in ("sand", "teal"):
+    print("ERROR: unknown palette %r. Options: sand, teal" % PALETTE_NAME)
+    sys.exit(2)
+FACE_STYLE = arg_value("--face-style", "comic")         # comic (default) or visor; only layout H has both
+if FACE_STYLE not in ("comic", "visor"):
+    print("ERROR: unknown face style %r. Options: comic, visor" % FACE_STYLE)
+    sys.exit(2)
+COMIC = LAYOUT == "H" and FACE_STYLE == "comic"
 SUFFIX = "" if LAYOUT == DEFAULT_LAYOUT else "_" + LAYOUT
 if PAN_DEG:
     SUFFIX += "_pan%+d" % round(PAN_DEG)
+if PALETTE_NAME != "sand":
+    SUFFIX += "_" + PALETTE_NAME
+if LAYOUT == "H" and FACE_STYLE != "comic":
+    SUFFIX += "_" + FACE_STYLE
 PREVIEW_PNG = os.path.join(HERE, "robot_preview%s.png" % SUFFIX)
 FINAL_PNG = os.path.join(HERE, "robot_final%s.png" % SUFFIX)
 GAP = {"current": 40.0, "B": 10.0, "H": 6.0}[LAYOUT]   # between phones (H: vertical gap between the stacked phones)
@@ -230,26 +247,56 @@ def mat_gloss(name, hexcol, rough=0.18, spec=0.5):
     return mat
 
 
+# Colorways. The values are material base colors, not the colors seen in the render: the view transform (AgX)
+# and the automatic exposure change them. "sand" was derived from the "teal" materials so that each part
+# renders close to the colorway picked from renders/colorways/robot_1_nordic_sand.png
+# (fabric #E8E0D2, body and bumper #8A7F73, accent #D9704F, wheels #2E2B28, phones #3A3633).
+# If a first preview looks off, tune the values here (the face colors are the most sensitive ones).
+PALETTES = {
+    "sand": dict(
+        chassis="#3e372f", petg_dark="#312c25", petg_slate="#716559", accent="#b54f24",
+        fabric_body="#b7afa1", fabric_neck="#cc5c2c", lidar_red="#c9854e", glass="#d3cfc8",
+        rubber="#13110f", tpu="#4e453c", phone="#080706",
+        screen="#2a1d17", screen_base="#0b0807", screen_strength=0.9,
+        face="#f7936e", face_strength=6.0,                 # mouth (comic) or whole face (visor): coral
+        eye_white="#fff1de", eye_white_strength=6.0, pupil="#1c1311",
+        floor="#dcdbd1", world="#d6d5cf"),
+    "teal": dict(
+        chassis="#2a3538", petg_dark="#202a2d", petg_slate="#4b6367", accent="#3f8f88",
+        fabric_body="#8fa9ab", fabric_neck="#2a7f79", lidar_red="#c2553f", glass="#c9d3d6",
+        rubber="#161a1b", tpu="#34454a", phone="#0b1214",
+        screen="#14302f", screen_base="#06100f", screen_strength=0.9,
+        face="#7fe3d6", face_strength=9.0,
+        eye_white="#e8fbf7", eye_white_strength=6.0, pupil="#0b1214",
+        floor="#d6dbdc", world="#cfd5d6"),
+}
+PAL = PALETTES[PALETTE_NAME]
+
+
 def build_materials():
     M = {}
-    M["chassis"] = mat_plastic("PETG_chassis", "#2a3538")
-    M["petg_dark"] = mat_plastic("PETG_dark", "#202a2d")
-    M["petg_slate"] = mat_plastic("PETG_slate", "#4b6367")
-    M["accent"] = mat_plastic("PETG_accent", "#3f8f88", rough=0.5)
-    M["fabric_body"] = mat_fabric("Fabric_body", "#8fa9ab")
-    M["fabric_neck"] = mat_fabric("Fabric_neck", "#2a7f79", period_mm=1.4)
-    M["lidar_red"] = mat_plastic("Lidar_red_matte", "#c2553f", rough=0.7, spec=0.3, bump=0.02)
-    M["glass"] = mat_glass("Lidar_band_transparent")
-    M["rubber"] = mat_rubber("Tire", "#161a1b")
-    M["tpu"] = mat_rubber("TPU_bumper", "#34454a", rough=0.6)
-    M["phone"] = mat_gloss("Phone_body", "#0b1214", rough=0.3)
-    M["screen"] = mat_emissive("Screen", "#14302f", 0.9, base_hex="#06100f")
-    M["face"] = mat_emissive("LED_face", "#7fe3d6", 9.0)
+    M["chassis"] = mat_plastic("PETG_chassis", PAL["chassis"])
+    M["petg_dark"] = mat_plastic("PETG_dark", PAL["petg_dark"])
+    M["petg_slate"] = mat_plastic("PETG_slate", PAL["petg_slate"])
+    M["accent"] = mat_plastic("PETG_accent", PAL["accent"], rough=0.5)
+    M["fabric_body"] = mat_fabric("Fabric_body", PAL["fabric_body"])
+    M["fabric_neck"] = mat_fabric("Fabric_neck", PAL["fabric_neck"], period_mm=1.4)
+    M["lidar_red"] = mat_plastic("Lidar_red_matte", PAL["lidar_red"], rough=0.7, spec=0.3, bump=0.02)
+    M["glass"] = mat_glass("Lidar_band_transparent", PAL["glass"])
+    M["rubber"] = mat_rubber("Tire", PAL["rubber"])
+    M["tpu"] = mat_rubber("TPU_bumper", PAL["tpu"], rough=0.6)
+    M["phone"] = mat_gloss("Phone_body", PAL["phone"], rough=0.3)
+    M["screen"] = mat_emissive("Screen", PAL["screen"], PAL["screen_strength"], base_hex=PAL["screen_base"])
+    M["face"] = mat_emissive("LED_face", PAL["face"], PAL["face_strength"])
+    # comic face: eye whites and glints glow, pupils are dark and glossy
+    M["eye_white"] = mat_emissive("Eye_white", PAL["eye_white"], PAL["eye_white_strength"])
+    M["glint"] = mat_emissive("Eye_glint", "#ffffff", 10.0)
+    M["pupil"] = mat_gloss("Eye_pupil", PAL["pupil"], rough=0.25)
     M["cavity"] = mat_plastic("Cavity", "#050808", rough=0.9, spec=0.1, bump=0.0)
     M["sensor"] = mat_gloss("Sensor_IR", "#111416", rough=0.15, spec=0.6)
     M["led_off"] = mat_gloss("LED_off", "#0d1719", rough=0.4, spec=0.3)
     M["pcb"] = mat_plastic("PCB_matrix", "#0a0f10", rough=0.5, spec=0.3, bump=0.0)
-    M["floor"] = mat_plastic("Studio", "#d6dbdc", rough=0.85, spec=0.2, bump=0.0)
+    M["floor"] = mat_plastic("Studio", PAL["floor"], rough=0.85, spec=0.2, bump=0.0)
     return M
 
 
@@ -780,6 +827,66 @@ SCREEN_MOUTH = {
 }
 
 
+# --- Comic face (layout H, --face-style comic): cream eyes with pupil and glint, filled smile ----------------
+def _d_mouth(w, top, depth, n=20):
+    """Filled smile: flat top edge at z = top and a half ellipse below it (convex)."""
+    return [(w * math.cos(-math.pi * i / n), top + depth * math.sin(-math.pi * i / n)) for i in range(n + 1)]
+
+
+SCREEN_MOUTH_COMIC = dict(SCREEN_MOUTH)
+SCREEN_MOUTH_COMIC.update({
+    "happy": ("poly", _d_mouth(33.0, 11.0, 24.0)),
+    "sad": ("stroke", _smile(38.0, -22.0, 10.0), 7.0),
+    "wink": ("stroke", _smile(44.0, 26.0, -14.0), 7.5),
+    "listening": ("poly", ellipse_pts(0.0, 0.0, 5.5, 8.5, 24)),
+})
+COMIC_A, COMIC_B = 20.0, 23.0              # semi-axes (Y, Z) of the eye white; the visible screen is 58.5 mm high
+
+
+def _comic_eye(a=COMIC_A, b=COMIC_B, pa=8.5, pb=9.5, pdy=0.0, pdz=-2.0, cut=None, slope=0.0, out=1,
+               glint=True, lid_line=False):
+    """Layers of one comic eye relative to its center: [(role, "poly", pts) or (role, "stroke", path, width)].
+    Roles are material keys: eye_white, pupil, glint. `cut` trims the top with an eyelid:
+    z <= cut - slope*out*y (slope > 0 sad, slope < 0 angry); the pupil is trimmed by the same lid."""
+    def clip(pts):                         # Sutherland-Hodgman against the half plane below the lid
+        if cut is None:
+            return pts
+        d = [cut - slope * out * y - z for y, z in pts]      # >= 0 below the lid
+        res = []
+        for i, p in enumerate(pts):
+            j = (i + 1) % len(pts)
+            q = pts[j]
+            if d[i] >= 0:
+                res.append(p)
+            if (d[i] >= 0) != (d[j] >= 0):
+                t = d[i] / (d[i] - d[j])
+                res.append((p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])))
+        return res
+
+    layers = [("eye_white", "poly", clip(ellipse_pts(0.0, 0.0, a, b, 36))),
+              ("pupil", "poly", clip(ellipse_pts(pdy, pdz, pa, pb, 28)))]
+    if glint:                              # small highlight at the upper right of the pupil, skipped if the lid covers it
+        g = ellipse_pts(pdy + 0.36 * pa, pdz + 0.40 * pb, 2.6, 2.6, 14)
+        if cut is None or all(z < cut - slope * out * y - 0.5 for y, z in g):
+            layers.append(("glint", "poly", g))
+    if lid_line and cut is not None:       # dark line along the lid (sleepy)
+        hw = a * math.sqrt(max(0.0, 1.0 - (cut / b) ** 2))
+        layers.append(("pupil", "stroke", [(-hw, cut), (0.0, cut), (hw, cut)], 2.4))
+    return layers
+
+
+COMIC_EYES = {
+    "happy": lambda o: _comic_eye(),
+    "sad": lambda o: _comic_eye(b=21.0, pa=8.0, pb=9.0, pdz=-6.0, cut=8.0, slope=0.75, out=o),
+    "surprise": lambda o: _comic_eye(a=21.5, b=25.0, pa=5.2, pb=6.2, pdz=0.0),
+    "sleepy": lambda o: _comic_eye(pa=7.0, pb=5.0, pdz=-6.5, cut=-3.0, glint=False, lid_line=True),
+    "wink": lambda o: ([("eye_white", "stroke", eye_arc(17.0, 11.0, 0.0, -3.0, 5.5)[1], 5.5)] if o < 0
+                       else _comic_eye()),
+    "listening": lambda o: _comic_eye(pa=9.5, pb=10.5, pdy=3.0, pdz=2.0),
+    "angry": lambda o: _comic_eye(b=21.0, pa=6.5, pb=7.5, pdz=-4.0, cut=9.0, slope=-0.9, out=o),
+}
+
+
 def _eye(a, b, dy=0.0, dz=0.0, cut=None, slope=0.0, out=1):
     """eye_open with the numbers of the current design (semi-axes 15 x 26) scaled to the layout."""
     return eye_open(a * SA, b * SB, dy * SA, dz * SB, None if cut is None else cut * SB,
@@ -990,6 +1097,15 @@ def set_expression(M, name):
     eye_fn, mouth_key = EXPRESSIONS[name]
     for tag, sy in (("L", 1), ("R", -1)):
         c = sy * (EYE_DY if LAYOUT == "H" else PH_Y)
+        if COMIC:                           # layers stacked 0.12 mm apart toward +X; the first one is eye_<tag>
+            for k, (role, kind, data, *width) in enumerate(COMIC_EYES[name](sy)):
+                nm = "eye_" + tag if k == 0 else "eye_%s_%d" % (tag, k)
+                x = X_FACE + 0.12 * k
+                pts = [(c + y, EYE_ZC + z) for y, z in data]
+                o = (flat_poly(nm, pts, x, M[role]) if kind == "poly"
+                     else stroke_strip(nm, pts, width[0], x, M[role]))
+                FACE.append(o.name)
+            continue
         item = eye_fn(sy)
         if item[0] == "poly":
             pts = [(c + y, EYE_ZC + z) for y, z in item[1]]
@@ -999,7 +1115,7 @@ def set_expression(M, name):
             o = stroke_strip("eye_" + tag, path, item[2], X_FACE, M["face"])
         FACE.append(o.name)
     if LAYOUT == "H":                       # mouth drawn on the lower screen
-        kind = SCREEN_MOUTH[mouth_key]
+        kind = (SCREEN_MOUTH_COMIC if COMIC else SCREEN_MOUTH)[mouth_key]
         if kind[0] == "poly":
             o = flat_poly("mouth_screen", [(y, Z_LOW_C + z) for y, z in kind[1]], X_FACE, M["face"])
         else:
@@ -1309,7 +1425,7 @@ def build_world():
     nt = w.node_tree
     nt.nodes.clear()
     bg = nt.nodes.new("ShaderNodeBackground")
-    bg.inputs["Color"].default_value = hexc("#cfd5d6")
+    bg.inputs["Color"].default_value = hexc(PAL["world"])
     bg.inputs["Strength"].default_value = 0.35
     out = nt.nodes.new("ShaderNodeOutputWorld")
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])

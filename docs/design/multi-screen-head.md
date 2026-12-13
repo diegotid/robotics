@@ -178,7 +178,11 @@ It writes `robot_preview.png`, `robot_final.png`, `robot_face_<name>.png` for th
 ... -- --layout B                          # discarded option B (files get the suffix _B)
 ... -- --layout current                    # previous design (files get the suffix _current)
 ... -- --pan 45                            # head panned 45° to the left (-90 to 90; files get the suffix _pan+45)
+... -- --palette teal                      # first colorway instead of the default "sand" (files get the suffix _teal)
+... -- --face-style visor                  # flat glowing face instead of the default comic one (files get the suffix _visor)
 ```
+
+The default look is the "Nordic Sand" colorway (cream fabric, taupe body and bumper, coral accent and mouth) with the comic face: cream eyes with a pupil and a glint, and a filled smile. The colors are in `PALETTES` at the top of the materials section of `robot_render.py`; they are base colors, so tune them after the first preview.
 
 For layout `current`, `--no-visors` and `--cap` still work (the half-tube cap with a 10 mm visor). Layout `B` uses the cap by default (`--visors` for separate visors). Layout `H` has neither.
 

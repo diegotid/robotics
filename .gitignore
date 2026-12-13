@@ -9,3 +9,5 @@ docs/platform/bom-prices.md
 
 # Local notes about this household's setup (machines, devices, accounts)
 *.local.md
+generated_images
+renders/colorways
