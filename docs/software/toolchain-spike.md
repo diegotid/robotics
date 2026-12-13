@@ -141,5 +141,8 @@ Fill in one row per path tried. No UDIDs, serial numbers or account names.
 | | 2 (Swift) | | | | — | | — | |
 | | 2 (Objective-C) | | | | — | | — | |
 | | 3 | | | | | | | |
+| 13 Dec 2026 | Keep the iMac (Xcode 26.3 on the Intel iMac) | macOS 15.8.3 / Xcode 26.3 | Installed, runs, opens after unplugging and after restart | Same result (breakpoint, unplugged, restart) | Yes, on both | Yes, on both | — | Real project `HeadApp`, target iOS 15.6. Profile expires 13 Dec 2027 15:42 UTC (about one year, paid team); Xcode regenerated it when the iPhone 6s was added, so the earlier 00:06 UTC date no longer applies. The first run looked blank until the breakpoint was released; the phone was in the app's landscape-only orientation |
 
-**Decision:** _(path chosen, or "keep the iMac")_. Then update `dev-environment.local.md`, the Toolchain row and section 6 of `iphone-head-sensors.md`, and H0 in `phases.md`, and create the Xcode project with the toolchain that passed.
+Path 2 failed earlier: Xcode 27.2 offers iOS 17 as its lowest deployment target. Paths 1 and 3 were not tried.
+
+**Decision (13 Dec 2026):** keep the iMac as the iOS 15 build station. The host (bridge, STT, LLM, TTS) runs on the MacBook Pro, which is a proposal still to confirm after the iMac benchmark. Still to update: `dev-environment.local.md` (done for the iPhone 7), the Toolchain row and section 6 of `iphone-head-sensors.md`, and H0 in `phases.md`, and create the Xcode project with the toolchain that passed.
