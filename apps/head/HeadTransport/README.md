@@ -18,7 +18,7 @@ let server = HeadServer(
 try server.start(onReady: { port in /* log it */ })
 ```
 
-Replies to commands go through the driver the host receives access to (to be wired in piece 3): `driver.send(.ack(Ack(ok: true)), re: envelope.seq)`.
+Replies to commands go through the driver the host receives access to (to be wired when the app implements `SessionHost`; piece 3 only draws the faces, see [`HeadFace`](../HeadFace)): `driver.send(.ack(Ack(ok: true)), re: envelope.seq)`.
 
 ## Test
 
