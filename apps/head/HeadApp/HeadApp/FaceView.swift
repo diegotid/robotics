@@ -15,8 +15,12 @@ struct FaceView: View {
     var animated = true
 
     var body: some View {
-        TimelineView(.animation(paused: !animated)) { _ in
+        TimelineView(.animation(paused: !animated)) { timeline in
+            // SwiftUI redraws a Canvas only if its closure changed. The closure must use the
+            // timeline date, otherwise it looks identical on every tick and the face freezes.
+            let tick = timeline.date.timeIntervalSinceReferenceDate
             Canvas { context, size in
+                _ = tick
                 let frame = model.frame(at: model.clock())
                 switch role {
                 case .eyes: drawEyes(&context, size: size, frame: frame)
