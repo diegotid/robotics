@@ -41,9 +41,11 @@ The iPhone app of the head: it draws its half of the face ([`HeadFace`](../HeadF
 
 ## Verified and not verified
 
-Verified automatically: `CommandTiming` (`HeadCore` tests) and the delivery of the driver to the host (`HeadTransport` tests). Nothing in this folder was compiled where it was written (no Swift toolchain there), and the app target has no tests: the first Xcode 26.3 build on the iMac is the real check.
+Verified automatically: `CommandTiming` (`HeadCore` tests) and the delivery of the driver to the host (`HeadTransport` tests). The app target has no tests.
 
-Not verified: that the project file still opens in Xcode after the `HeadTransport` package was added by hand (if not, remove the reference and add `../HeadTransport` with *File > Add Package Dependencies > Add Local*); Bonjour discovery from the Mac; the timing of a scheduled command on a real phone (watch for a visible offset against `clock.set`'s `error_ms`); behaviour with the screen locked or the app in the background (the idle timer is off, nothing else is done).
+Verified by hand on 14 December 2026, built with Xcode 26.3 on the iMac and run on the iPhone 7 (`eyes`) and the iPhone 6s (`mouth`) with `examples/face_check.py` from the MacBook Pro: Bonjour discovery, `hello` (role, model, capabilities, `profile_expires`), clock sync (error under 8 ms), `expression.set`, a scheduled command, a command in the past (dropped), `gaze.set`, `blink`, `mouth.track`, `safe_state` (`neutral`), link closed by the bridge (`sleepy`) and the heartbeat. The author watched both screens and saw what the script lists. The local network permission must be accepted first; until then nothing is advertised.
+
+Not verified: the `1004` answer to a command more than 10 s ahead (the bridge refuses to send one; covered only by `CommandTimingTests`); the link timeout without a closed connection; the visible offset of a scheduled command against `clock.set`'s `error_ms`, measured; behaviour with the screen locked or the app in the background (the idle timer is off, nothing else is done).
 
 ## Known limits
 

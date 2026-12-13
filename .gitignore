@@ -11,3 +11,8 @@ docs/platform/bom-prices.md
 *.local.md
 generated_images
 renders/colorways
+.build
+
+# Xcode per-user state (open tabs, scheme order): differs on every Mac and blocks git pull
+xcuserdata/
+*.xcuserstate
