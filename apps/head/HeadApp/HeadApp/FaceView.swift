@@ -50,17 +50,14 @@ struct FaceView: View {
         let fillOpacity = FaceGeometry.eyeFillOpacity(shape)
         let polygon = FaceGeometry.eyePolygon(shape, side: side, blink: blink, height: height)
         if fillOpacity > 0.01, polygon.count >= 3 {
-            let eyeball = path(polygon, around: center)
-            let pupil = FaceGeometry.pupil(shape, side: side, gaze: gaze, height: height)
-            context.drawLayer { layer in
-                layer.opacity = fillOpacity
-                layer.fill(eyeball, with: .color(NordicSand.eyeball))
-                layer.clip(to: eyeball)  // the lid hides what it covers of the pupil
-                layer.fill(circle(pupil.center, pupil.radius, around: center), with: .color(NordicSand.pupil))
-                layer.fill(
-                    circle(pupil.highlightCenter, pupil.highlightRadius, around: center),
-                    with: .color(NordicSand.highlight)
-                )
+            // Plain fills only: the lid cut of the pupil is done in HeadFace, no layers or clips.
+            context.fill(path(polygon, around: center), with: .color(NordicSand.eyeball.opacity(fillOpacity)))
+            let parts = FaceGeometry.pupilPolygons(shape, side: side, gaze: gaze, blink: blink, height: height)
+            if parts.pupil.count >= 3 {
+                context.fill(path(parts.pupil, around: center), with: .color(NordicSand.pupil.opacity(fillOpacity)))
+            }
+            if parts.highlight.count >= 3 {
+                context.fill(path(parts.highlight, around: center), with: .color(NordicSand.highlight.opacity(fillOpacity)))
             }
         }
         let arcOpacity = FaceGeometry.arcOpacity(shape)
@@ -94,13 +91,6 @@ struct FaceView: View {
     }
 
     // MARK: Helpers
-
-    private func circle(_ at: HeadFace.Point, _ radius: Double, around center: HeadFace.Point) -> Path {
-        Path(ellipseIn: CGRect(
-            x: center.x + at.x - radius, y: center.y + at.y - radius,
-            width: 2 * radius, height: 2 * radius
-        ))
-    }
 
     private func path(_ points: [HeadFace.Point], around center: HeadFace.Point) -> Path {
         var path = Path()

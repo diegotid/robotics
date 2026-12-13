@@ -88,12 +88,38 @@ public enum FaceGeometry {
             let a = 2 * Double.pi * Double(k) / Double(n)
             ellipse.append(Point(x: rx * cos(a), y: ry * sin(a)))
         }
-        // The lid is the line y = y0 + k * x; the eye is what lies below it. The inner end is
-        // toward +x for the left eye and toward -x for the right one.
+        let lid = lidLine(shape, side: side, ry: ry)
+        return clipBelowLine(ellipse, y0: lid.y0, k: lid.k)
+    }
+
+    /// The lid is the line y = y0 + k * x; the eye is what lies below it. The inner end is
+    /// toward +x for the left eye and toward -x for the right one.
+    static func lidLine(_ shape: EyeShape, side: EyeSide, ry: Double) -> (y0: Double, k: Double) {
         let y0 = -ry + min(1, max(0, shape.cover)) * 2 * ry
         let direction = side == .left ? 1.0 : -1.0
-        let k = tan(shape.slope * Double.pi / 180) * direction
-        return clipBelowLine(ellipse, y0: y0, k: k)
+        return (y0, tan(shape.slope * Double.pi / 180) * direction)
+    }
+
+    /// Pupil and highlight as polygons, already cut by the lid and squashed by the blink, so the
+    /// app only fills them (no clipping layers). Relative to the centre of the eyeball.
+    public static func pupilPolygons(
+        _ shape: EyeShape, side: EyeSide, gaze: GazeState, blink: Double, height: Double, samples: Int = 40
+    ) -> (pupil: [Point], highlight: [Point]) {
+        let open = (1 - min(1, max(0, shape.shut))) * (1 - 0.96 * min(1, max(0, blink)))
+        let ry = shape.ry * height * open
+        guard ry > 1 else { return ([], []) }
+        let p = pupil(shape, side: side, gaze: gaze, height: height)
+        let lid = lidLine(shape, side: side, ry: ry)
+
+        func disc(_ center: Point, _ radius: Double) -> [Point] {
+            let n = max(8, samples)
+            let points = (0..<n).map { k -> Point in
+                let a = 2 * Double.pi * Double(k) / Double(n)
+                return Point(x: center.x + radius * cos(a), y: (center.y + radius * sin(a)) * open)
+            }
+            return clipBelowLine(points, y0: lid.y0, k: lid.k)
+        }
+        return (disc(p.center, p.radius), disc(p.highlightCenter, p.highlightRadius))
     }
 
     /// Opacity of the filled eye while it turns into the "^" arc (wink).

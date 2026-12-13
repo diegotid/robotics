@@ -182,6 +182,21 @@ final class FaceModelTests: XCTestCase {
         XCTAssertLessThan(nearRight.center.x, farRight.center.x)
     }
 
+    func testLidCutsThePupilAndBlinkSquashesIt() {
+        let sleepy = ExpressionLibrary.eye(.sleepy, side: .left)
+        let lid = FaceGeometry.lidLine(sleepy, side: .left, ry: sleepy.ry * 375)
+        let parts = FaceGeometry.pupilPolygons(sleepy, side: .left, gaze: GazeState(), blink: 0, height: 375)
+        XCTAssertGreaterThan(parts.pupil.count, 3)
+        XCTAssertTrue(parts.pupil.allSatisfy { $0.y >= lid.y0 + lid.k * $0.x - 0.001 })
+        XCTAssertTrue(parts.pupil.allSatisfy { $0.x.isFinite && $0.y.isFinite })
+
+        let happy = ExpressionLibrary.eye(.happy, side: .left)
+        let open = FaceGeometry.pupilPolygons(happy, side: .left, gaze: GazeState(), blink: 0, height: 375)
+        let shut = FaceGeometry.pupilPolygons(happy, side: .left, gaze: GazeState(), blink: 1, height: 375)
+        func span(_ points: [Point]) -> Double { (points.map(\.y).max() ?? 0) - (points.map(\.y).min() ?? 0) }
+        XCTAssertLessThan(span(shut.pupil), span(open.pupil) * 0.1)
+    }
+
     func testSadPupilsLookDownTowardTheNose() {
         let sad = FaceGeometry.pupil(ExpressionLibrary.eye(.sad, side: .left), side: .left, gaze: GazeState(), height: 375)
         let happy = FaceGeometry.pupil(ExpressionLibrary.eye(.happy, side: .left), side: .left, gaze: GazeState(), height: 375)
