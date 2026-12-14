@@ -38,3 +38,7 @@ Not verified: Bonjour discovery from another machine (needs the app on a phone o
 - The server cannot enforce the path `/head` (D14 in the [conformance notes](../conformance/README.md)).
 - A close frame carries the code but not the reason text.
 - Written before the H0 gate passed, at the author's request; it needs no iPhone to test. Piece 3 onwards waits for H0.
+
+## `perform`
+
+`HeadServer.perform(_:)` runs a closure on the server's own queue, in order with the rest of the transport work, even before `start()`. The app uses it so the camera logic (which is not thread-safe) shares the queue of the session driver.

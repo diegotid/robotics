@@ -43,6 +43,9 @@ from .protocol import (
 
 logger = logging.getLogger("head_bridge")
 
+# Most messages kept for `wait_for` (about 2 minutes of faces at 15 Hz).
+INBOX_LIMIT = 2000
+
 # Reconnection delays after a failure (head-protocol.md, section 6); the last one repeats.
 BACKOFF_SECONDS = (0.5, 1.0, 2.0, 5.0)
 
@@ -116,7 +119,9 @@ class HeadClient:
         self._clock_estimate: ClockEstimate | None = None
         self._last_sent_us = 0
         self._last_heartbeat_us = 0
-        self._inbox: deque[Message] = deque()
+        # Bounded: `faces` arrive at up to 15 Hz and a caller that only uses `on_message` never
+        # drains the inbox. The oldest messages are dropped first.
+        self._inbox: deque[Message] = deque(maxlen=INBOX_LIMIT)
         self._inbox_cond = asyncio.Condition()
         self._frames: asyncio.Queue[BinaryFrame] = asyncio.Queue()
         self._closed = asyncio.Event()
@@ -530,10 +535,26 @@ class HeadClient:
         snapshot_fps: float | None = None,
         jpeg_quality: float | None = None,
         whip_url: str | None = None,
+        faces: bool | None = None,
+        timeout: float = 30.0,
     ) -> Message:
-        body = {"mode": mode, "snapshot_fps": snapshot_fps, "jpeg_quality": jpeg_quality, "whip_url": whip_url}
+        """Configure the video. ``mode="off"`` with ``faces=True`` turns the camera on for face
+        detection only (no image leaves the phone); ``mode="off"`` alone turns it off.
+
+        The first activation on a phone can show the system permission prompt, and the ``ack``
+        comes after the person answers, so ``timeout`` is long. A refusal is an ``ack`` with
+        ``ok`` false and code 3002 (permission denied), 3001 (camera unavailable) or 3005 (no such
+        capability).
+        """
+        body = {
+            "mode": mode,
+            "snapshot_fps": snapshot_fps,
+            "jpeg_quality": jpeg_quality,
+            "whip_url": whip_url,
+            "faces": faces,
+        }
         self._snapshots_enabled = mode == "snapshot"
-        reply = await self.request("video.config", _drop_none(body))
+        reply = await self.request("video.config", _drop_none(body), timeout=timeout)
         if reply.type != "ack" or not reply.body["ok"]:
             self._snapshots_enabled = False
         return reply

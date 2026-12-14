@@ -128,6 +128,8 @@ class PhoneSimulator:
         self.sounds: list[str] = []
         self.mouth_tracks: list[dict[str, Any]] = []
         self.video_mode = "off"
+        # Camera on for face detection only (video.config faces): no image leaves the phone.
+        self.faces_enabled = False
         self.safe_cause: str | None = None
         self.mic_session: int | None = None
         self.tts_utterance: int | None = None
@@ -250,6 +252,7 @@ class PhoneSimulator:
         self.mic_session = None
         self.tts_utterance = None
         self.video_mode = "off"
+        self.faces_enabled = False
         self._timed_out = False
         self._seq = SequenceCounter()
 
@@ -417,7 +420,7 @@ class PhoneSimulator:
                         "battery_level": 0.8,
                         "battery_state": "charging",
                         "thermal": "nominal",
-                        "fps": 15 if self.config.role == "eyes" and self.safe_cause is None else 0,
+                        "fps": 15 if self.camera_on else 0,
                         "mic_open": self.mic_session is not None,
                         "clock_synced": True,
                         "video": self.video_mode,
@@ -465,8 +468,14 @@ class PhoneSimulator:
         elif kind == "mic.open":
             await self._on_mic_open(message)
 
+    @property
+    def camera_on(self) -> bool:
+        """True while the camera runs, for images or for face detection only."""
+        return self.config.role == "eyes" and (self.faces_enabled or self.video_mode != "off")
+
     async def _on_video_config(self, message: Message) -> None:
         mode = message.body["mode"]
+        faces = bool(message.body.get("faces", False))
         capabilities = (
             self.config.capabilities
             if self.config.capabilities is not None
@@ -476,7 +485,13 @@ class PhoneSimulator:
         if needed is not None and needed not in capabilities:
             await self._ack(message.seq, ok=False, code=Err.CAPABILITY_MISSING)
             return
+        # Face detection needs the camera and a detector.
+        detector = {"faces.isp", "faces.vision"} & set(capabilities)
+        if faces and ("camera.front" not in capabilities or not detector):
+            await self._ack(message.seq, ok=False, code=Err.CAPABILITY_MISSING)
+            return
         self.video_mode = mode
+        self.faces_enabled = faces
         await self._ack(message.seq)
 
     # Microphone ----------------------------------------------------------------
@@ -571,6 +586,7 @@ class PhoneSimulator:
         self.events.append(f"safe_state:{cause}")
         self.expression = "sleepy" if cause == "link_timeout" else "neutral"
         self.video_mode = "off"
+        self.faces_enabled = False
         self.tts_utterance = None
         if self.mic_session is not None:
             session, self.mic_session = self.mic_session, None

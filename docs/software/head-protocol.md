@@ -114,9 +114,19 @@ Rules:
 | Type | Direction | Body |
 | --- | --- | --- |
 | `faces` | app → bridge | `t_capture` (common-clock ms), `frame` (`w`, `h` in pixels), `faces` (array, ≤ 10, each: `track_id` (integer ≥ 0), `box` (`x`, `y`, `w`, `h`, 0–1), `yaw_deg` (−90 to 90 or `null`), `roll_deg` (−180 to 180 or `null`), `confidence` (0–1 or `null`)) |
-| `video.config` | bridge → app | `mode` (`off` \| `snapshot` \| `webrtc`), `snapshot_fps` (0.5–2, default 1), `jpeg_quality` (0.3–0.9, default 0.6), `whip_url` (string, only with `webrtc`) |
+| `video.config` | bridge → app | `mode` (`off` \| `snapshot` \| `webrtc`), `snapshot_fps` (0.5–2, default 1), `jpeg_quality` (0.3–0.9, default 0.6), `whip_url` (string, only with `webrtc`), `faces` (boolean, optional, default `false`; added 14 December 2026) |
 
 `faces` is sent at most at the capture rate (≤ 15 Hz) and only when the list changes or every 500 ms while faces are present. An empty list is sent once when the last face disappears. `video.config` is answered with `ack`.
+
+**Camera for faces only (added 14 December 2026).** The field `faces` of `video.config` turns the camera on for face detection without sending any image:
+
+| `mode` | `faces` | Effect |
+| --- | --- | --- |
+| `off` | `true` | Camera on, `faces` messages sent. No image leaves the phone. `heartbeat.video` stays `off`; `heartbeat.fps` is the real capture rate |
+| `off` | `false` or absent | Camera stopped, face detection off |
+| `snapshot` or `webrtc` | any | The camera is on for the images, and `faces` says whether `faces` messages are also sent |
+
+The `ack` of `video.config` carries the result: `ok: true` once the camera is running (or stopped), and `ok: false` with code `3002` if the camera permission is denied or restricted, `3001` if the camera is unavailable or stopped before it started, and `3005` if the phone has no camera capability (the `mouth` phone, by design) or does not implement the mode. The first activation on a phone can show the system permission prompt; the `ack` is sent after the person answers, so the bridge SHOULD wait up to 30 s for it. A failure while the camera runs (interruption, runtime error) is reported with an unsolicited `error` message (`3001`), the camera stops and `heartbeat.fps` falls to 0.
 
 ### 4.6 Logs
 
@@ -166,7 +176,7 @@ Frames of kind `0x01` are only valid between `mic.open` and `mic.closed`; frames
 | Bridge | No `heartbeat` for `link_timeout_ms` | Mark the head as degraded, close with `4002`, reconnect with backoff 0.5, 1, 2, 5 s (then every 5 s) |
 | Bridge | Nothing to send for 1 s | Send `clock.ping` (it doubles as keepalive) |
 
-**Safe state** (`safe_state` command or link timeout): microphone closed, active utterance cancelled, video `off`, expression `neutral` (`sleepy` on timeout). It ends with the next valid command.
+**Safe state** (`safe_state` command or link timeout): microphone closed, active utterance cancelled, video `off`, camera stopped and face detection off, expression `neutral` (`sleepy` on timeout). It ends with the next valid command.
 
 ## 7. Error codes
 
@@ -197,7 +207,7 @@ These hold for every implementation and every version:
 
 1. The app **never** sends motion requests. Turning the body to follow a face is decided by the agent and validated by the controller, from `faces`.
 2. Microphone closed at start-up, and closed by the app itself on timeout, `safe_state` and link loss.
-3. Video `off` at start-up. Snapshots and WebRTC only after an explicit `video.config`.
+3. Video `off` at start-up, and the camera off too. Snapshots, WebRTC and face detection only after an explicit `video.config`. With face detection alone only metadata leaves the phone: never an image, and the app does not retain any frame.
 4. Nothing is written to disk on the phone or the bridge: no audio, images, transcripts or logs with personal data.
 5. No device identifiers (UDID, serial number, IMEI) in any message. Devices are identified by `role`.
 
@@ -212,3 +222,4 @@ These hold for every implementation and every version:
 | Date | Change |
 | --- | --- |
 | 2026-12-12 | Draft 1 |
+| 2026-12-14 | `video.config`: optional field `faces` (camera for face detection only, no image). Reply codes of `video.config` and the safe state now mention the camera. No change of major version (optional field) |

@@ -246,6 +246,34 @@ final class HeadServerTests: XCTestCase {
     }
 }
 
+/// Collects values written from another queue.
+final class OrderBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var _values: [Int] = []
+
+    var values: [Int] { lock.locked { _values } }
+
+    func append(_ value: Int) {
+        lock.locked { _values.append(value) }
+    }
+}
+
+final class HeadServerPerformTests: XCTestCase {
+    func testPerformRunsTheWorkInOrderEvenBeforeTheServerStarts() async {
+        let server = HeadServer(
+            configuration: HeadServer.Configuration(role: .eyes, appVersion: "0.0.0-test", advertise: false),
+            host: RecordingHost()
+        )
+        let box = OrderBox()
+        server.perform { box.append(1) }
+        server.perform { box.append(2) }
+        server.perform { box.append(3) }
+        let done = await waitUntil { box.values.count == 3 }
+        XCTAssertTrue(done)
+        XCTAssertEqual(box.values, [1, 2, 3])
+    }
+}
+
 /// Carries the port from the listener callback to the test.
 final class PortBox: @unchecked Sendable {
     private let lock = NSLock()

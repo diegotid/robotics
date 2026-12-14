@@ -6,18 +6,19 @@ import HeadTransport
 /// The app side of `SessionHost`: what the phone does when the bridge talks to it.
 ///
 /// Today it draws: `expression.set`, `gaze.set`, `blink` and `mouth.track` go to `FaceModel`,
-/// with `at` and `start_at` converted from the common clock to the face's clock. Microphone,
-/// speaker, camera and video are not implemented yet (pieces 5 and 6), so `hello` does not
-/// advertise them and their commands are refused with the codes of the protocol.
+/// with `at` and `start_at` converted from the common clock to the face's clock. The camera and
+/// face detection (piece 5) are in `PerceptionController`: `video.config` goes to it and `hello`
+/// advertises what it reports. Microphone and speaker are not implemented yet (piece 6), so
+/// `hello` does not advertise them and their commands are refused with the codes of the protocol.
 ///
 /// Heartbeat, safe state and log (piece 4). The heartbeat reads battery and thermal state from
-/// `DeviceStatus` and the camera and microphone from `mediaStatus`, which is idle until those
-/// pieces exist. In the safe state the host first calls every `SafeStateResponder` (where the
-/// microphone and the camera will stop), then stops the mouth track and shows the cause's
-/// expression. Every notable event goes to `AppLog`; `log.request` is answered from its ring,
-/// and lines at `warn` or above are also sent live as `log`, at most `liveLogLimit` per
-/// heartbeat. That shortcut avoids a second timer: the heartbeat already runs on the transport
-/// queue, the only place where the driver may be used.
+/// `DeviceStatus` and the camera and microphone from `mediaStatus` (the real capture rate of
+/// the camera; the microphone is idle until piece 6). In the safe state the host first calls
+/// every `SafeStateResponder` (the camera stops there; the microphone will too), then stops the
+/// mouth track and shows the cause's expression. Every notable event goes to `AppLog`;
+/// `log.request` is answered from its ring, and lines at `warn` or above are also sent live as
+/// `log`, at most `liveLogLimit` per heartbeat. That shortcut avoids a second timer: the
+/// heartbeat already runs on the transport queue, the only place where the driver may be used.
 ///
 /// Threads. The transport calls this class on its serial queue. `FaceModel` is main-thread only,
 /// so every model call hops to the main queue; the hop keeps order because the source is serial.
@@ -37,13 +38,18 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     private let ring: LogRing
     private let mediaStatus: @Sendable () -> MediaStatus
     private let responders: [SafeStateResponder]
+    private let perception: PerceptionController?
 
     // Transport queue only.
     private weak var driver: SessionDriver?
     private var offsetUs: Int64?
 
-    /// - Parameter model: Must use `PhoneClock` as its clock, so `at` converts to its time with
-    ///   the offset alone.
+    /// - Parameters:
+    ///   - model: Must use `PhoneClock` as its clock, so `at` converts to its time with the
+    ///     offset alone.
+    ///   - perception: The camera and face detection. It answers `video.config` and adds its
+    ///     capabilities to `hello`. Pass it also in `responders` (it stops the camera in the safe
+    ///     state) and through `mediaStatus` (the capture rate of the heartbeat).
     init(
         role: Role,
         model: FaceModel,
@@ -53,6 +59,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         ring: LogRing = AppLog.ring,
         mediaStatus: @escaping @Sendable () -> MediaStatus = { .idle },
         responders: [SafeStateResponder] = [],
+        perception: PerceptionController? = nil,
         onBridgeConnected: @escaping @Sendable () -> Void = {}
     ) {
         self.role = role
@@ -64,26 +71,31 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         self.ring = ring
         self.mediaStatus = mediaStatus
         self.responders = responders
+        self.perception = perception
     }
 
     // MARK: - Session
 
     func sessionOpened(driver: SessionDriver) {
         self.driver = driver
+        perception?.sessionOpened(driver: driver)
         // A new connection does not replay old lines live; `log.request` can ask for them.
         ring.skipLive()
         AppLog.info("session", "bridge connected, role \(role.rawValue)")
     }
 
     func makeHello() -> Hello {
-        Hello(
+        // Only what works today. The camera is declared only if the phone has one, and
+        // `faces.isp` only once this phone confirmed it. The microphone and speaker of the eyes
+        // phone are added with piece 6.
+        var capabilities: [Capability] = role == .eyes ? [.displayEyes] : [.displayMouth]
+        capabilities += perception?.capabilities ?? []
+        return Hello(
             role: role,
             appVersion: appVersion,
             iosVersion: DeviceInfo.iosVersion,
             model: DeviceInfo.modelName,
-            // Only what works today. The camera, microphone and speaker of the eyes phone are
-            // added with their pieces.
-            capabilities: role == .eyes ? [.displayEyes] : [.displayMouth],
+            capabilities: capabilities,
             profileExpires: ProvisioningProfile.embeddedExpiry
         )
     }
@@ -106,26 +118,32 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     func sessionConfigured(_ parameters: SessionParameters) {
         // A new `hello.ack` is a new session: the old offset belongs to the previous bridge.
         offsetUs = nil
+        perception?.setClockOffset(nil)
         AppLog.info("session", "hello.ack: heartbeat \(parameters.heartbeatMs) ms, link timeout \(parameters.linkTimeoutMs) ms")
         onBridgeConnected()
     }
 
     func sessionApplied(clock: ClockSet) {
         offsetUs = clock.offsetUs
+        perception?.setClockOffset(clock.offsetUs)
         AppLog.debug("clock", "clock.set rtt \(clock.rttMs) ms, error \(clock.errorMs) ms")
     }
 
-    /// Microphone, utterance and camera are not running, so only the face has anything to do:
-    /// stop the mouth following a voice and show `sleepy` (link failure) or `neutral` (command).
-    /// A pending `expression.set` for later is replaced, because it would start at or after now.
+    /// The camera stops (through its responder), then the face: stop the mouth following a voice
+    /// and show `sleepy` (link failure) or `neutral` (command). The microphone and the utterance
+    /// are not running yet. A pending `expression.set` for later is replaced, because it would
+    /// start at or after now.
     func sessionEnteredSafeState(_ cause: SafeStateCause) {
-        if case .linkLost = cause { offsetUs = nil }
+        if case .linkLost = cause {
+            offsetUs = nil
+            perception?.setClockOffset(nil)
+        }
         switch cause {
         case .bridgeCommand(let reason): AppLog.info("safe", "safe_state command: \(reason)")
         case .linkTimeout: AppLog.warn("safe", "link timeout, showing sleepy")
         case .linkLost: AppLog.warn("safe", "connection closed, showing sleepy")
         }
-        // Microphone, utterance and camera first (pieces 5 and 6); then the face.
+        // Camera first, then (piece 6) microphone and utterance; then the face.
         for responder in responders { responder.closeForSafeState(cause) }
         let expression = cause.expression
         onMain { model in
@@ -184,10 +202,17 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
             AppLog.info("refused", "sound.play: no sounds are preloaded")
             reply(.error(ErrorBody(code: ErrorCode.unknownSound, message: "no sounds are preloaded")), to: envelope)
         case .videoConfig(let body):
-            // Video is already off, so asking for off is fine.
-            let ok = body.mode == .off
-            if !ok { AppLog.info("refused", "video.config \(body.mode.rawValue): no camera yet") }
-            reply(.ack(ok ? Ack(ok: true) : Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
+            if let perception {
+                // The camera for faces (`faces: true`), and the refusal of snapshot and webrtc,
+                // which would send images: the answer comes from there, possibly after the
+                // permission prompt.
+                perception.handle(videoConfig: body, envelope: envelope)
+            } else {
+                // No camera code in this host: video is off, so asking for off is fine.
+                let ok = body.mode == .off && body.faces != true
+                if !ok { AppLog.info("refused", "video.config \(body.mode.rawValue): no camera") }
+                reply(.ack(ok ? Ack(ok: true) : Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
+            }
         case .logRequest(let body):
             // Lines carry phone-clock times; the offset of the last `clock.set` turns them into
             // common-clock ones (nil, so `t` is null, before the first).

@@ -62,6 +62,17 @@ These points are not settled by the specification. They are implemented as liste
 | D15 | What does `dropped` in `log.dump` count? | Lines the ring overwrote since the app started (it is cumulative, not per request). Lines left out by `max_lines` or `min_level` are not counted |
 | D16 | When does the app send `log` on its own? | For `warn` and `error` lines, at most 10 per heartbeat period, plus one `warn` line saying how many were skipped. Everything stays in the ring for `log.request`. The protocol does not say when to send `log`, so this is the app's choice |
 
+### Added with the camera and face detection (proposed, not yet accepted)
+
+| # | Question | Decision implemented |
+| --- | --- | --- |
+| D17 | When has a face list "changed"? | When the set of `track_id` differs, a box edge moves more than 0.01 (normalized) or yaw or roll moves more than 5 degrees, always compared with the last list **sent**, not the last frame seen. Otherwise a list is repeated every 500 ms. The protocol does not define the tolerances |
+| D18 | Sign of `yaw_deg` and `roll_deg` | Apple does not document it and the protocol does not say. The app passes the values through (`AngleConvention.passThrough`) and shows them in the debug overlay so the sign can be checked with a real face and then fixed in one place |
+| D19 | Empty list when the camera stops | If faces were last reported, one empty list is sent before the camera stops (safe state, `faces: false`, link loss), so the bridge never keeps a face that is gone |
+| D20 | `confidence` | `null`: the ISP face detector gives no score |
+| D21 | When is `faces.isp` declared? | After the first successful activation on this iOS version (stored in `UserDefaults`), because the metadata types depend on the camera input, which needs the permission. Until then only `camera.front` is declared and `video.config faces` is answered by trying |
+| D22 | How is a refusal of `video.config` sent? | As `ack` with `ok: false` and the code (3002, 3001, 3005), not as a separate `error`. The `ack` of the first activation waits for the permission prompt, so the bridge uses a 30 s timeout. A failure while running is an unsolicited `error` 3001 and `fps` drops to 0 |
+
 ## Not covered by this corpus
 
 - Sequences and timeouts: tested in `SessionStateMachineTests.swift` and in the bridge tests with the phone simulator.

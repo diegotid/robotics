@@ -678,17 +678,22 @@ public struct VideoConfig: MessageBody, Equatable {
     /// Default 0.6 when nil.
     public var jpegQuality: Double?
     public var whipUrl: String?
+    /// Face detection on the camera, with no image leaving the phone (added 14 December 2026).
+    /// Default false when nil. With `mode` off, `true` is the only way to turn the camera on.
+    public var faces: Bool?
 
     public init(
         mode: VideoMode,
         snapshotFps: Double? = nil,
         jpegQuality: Double? = nil,
-        whipUrl: String? = nil
+        whipUrl: String? = nil,
+        faces: Bool? = nil
     ) {
         self.mode = mode
         self.snapshotFps = snapshotFps
         self.jpegQuality = jpegQuality
         self.whipUrl = whipUrl
+        self.faces = faces
     }
 
     private enum CodingKeys: String, CodingKey {
@@ -696,6 +701,7 @@ public struct VideoConfig: MessageBody, Equatable {
         case snapshotFps = "snapshot_fps"
         case jpegQuality = "jpeg_quality"
         case whipUrl = "whip_url"
+        case faces
     }
 
     public func validate() throws {

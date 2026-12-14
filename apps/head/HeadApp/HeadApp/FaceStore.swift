@@ -34,6 +34,16 @@ final class FaceStore: ObservableObject {
     @Published var autoBlink: Bool {
         didSet { model.autoBlink = autoBlink }
     }
+    /// Debug switch: draw the detected face boxes over the screen. It is not stored, so the
+    /// robot never starts with it on. It does not turn the camera on: only the bridge does.
+    @Published var showFaceBoxes = false {
+        didSet {
+            link?.setOverlay(enabled: showFaceBoxes)
+            if !showFaceBoxes { debugFaces.faces = [] }
+        }
+    }
+    /// The faces of the last frame (metadata only, in memory) and the camera status line.
+    let debugFaces = DebugFacesModel()
 
     private enum Keys {
         static let role = "face.role"
@@ -57,6 +67,7 @@ final class FaceStore: ObservableObject {
 
         link = HeadLink(
             model: model,
+            debugFaces: debugFaces,
             onBridgeConnected: { [weak self] in
                 Task { @MainActor in self?.bridgeConnected() }
             },

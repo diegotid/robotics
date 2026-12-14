@@ -28,7 +28,10 @@ python -m head_bridge simulate                      # fake phone; prints its ws:
 python -m head_bridge connect --url ws://localhost:PORT/head --expression happy --seconds 5
 python -m head_bridge discover --role eyes          # needs the real app and mDNS on the network
 python -m head_bridge connect --role eyes           # discover, then connect
+python -m head_bridge faces --seconds 20            # camera on for faces only; prints every `faces` message
 ```
+
+`faces` sends `video.config {mode: off, faces: true}` and waits up to 30 s for the answer, because the first activation can show the camera permission prompt on the phone. It prints each `faces` message (one line per face: `track_id`, box, yaw, roll, confidence; an empty list is shown too) and the heartbeat `fps`, then turns the camera off. A refusal is printed with its code (3002 permission denied, 3001 camera unavailable, 3005 no camera or detector). No image is requested or received.
 
 From code:
 
@@ -57,6 +60,7 @@ asyncio.run(main())
 | `discovery.py` | `_robohead._tcp` browsing and TXT parsing |
 | `client.py` | `HeadClient`: handshake, clock sync, keepalive, heartbeat watchdog, commands, reconnection |
 | `simulator.py` | `PhoneSimulator`: the app side, with the rules a bridge could break |
+| `display.py` | Text of `faces` messages and of `video.config` refusals |
 | `cli.py` | `python -m head_bridge` |
 
 ## Known limits

@@ -1,4 +1,4 @@
-"""Command line: ``python -m head_bridge discover | connect | simulate``."""
+"""Command line: ``python -m head_bridge discover | connect | faces | simulate``."""
 
 from __future__ import annotations
 
@@ -9,6 +9,8 @@ import sys
 
 from .client import BridgeConfig, HandshakeError, HeadClient
 from .discovery import discover
+from .display import describe_refusal, format_faces
+from .protocol import Message
 from .simulator import PhoneSimulator, SimConfig
 
 
@@ -55,6 +57,61 @@ async def _connect(args: argparse.Namespace) -> int:
     return 0
 
 
+async def _faces(args: argparse.Namespace) -> int:
+    """Turn the camera on for face detection only and print every ``faces`` message."""
+    url = args.url
+    if url is None:
+        heads = await discover(role="eyes", timeout=args.discovery_timeout, stop_after=1)
+        if not heads:
+            print("no eyes head found")
+            return 1
+        url = heads[0].url
+    client = HeadClient(url, BridgeConfig(), on_message=_print_faces)
+    try:
+        hello = await client.connect()
+    except HandshakeError as error:
+        print(f"handshake failed: {error}")
+        return 1
+    capabilities = hello.body.get("capabilities", [])
+    print(f"connected: role={client.role} capabilities={','.join(capabilities)}")
+    status = 0
+    try:
+        print(f"asking for the camera (waiting up to {args.timeout:.0f} s for the permission prompt)...")
+        ack = await client.video_config("off", faces=True, timeout=args.timeout)
+        if ack.type != "ack" or not ack.body.get("ok"):
+            print(describe_refusal(ack) if ack.type == "ack" else f"error: {ack.body}")
+            return 1
+        print("camera on; no image leaves the phone")
+        deadline = asyncio.get_running_loop().time() + args.seconds
+        last_fps_print = 0.0
+        while asyncio.get_running_loop().time() < deadline and not client.is_closed:
+            await asyncio.sleep(0.2)
+            now = asyncio.get_running_loop().time()
+            beat = client.last_heartbeat
+            if beat is not None and now - last_fps_print >= 2.0:
+                print(f"heartbeat: fps={beat.body['fps']} video={beat.body['video']}")
+                last_fps_print = now
+    except TimeoutError:
+        print("no answer to video.config (is the permission prompt still open on the phone?)")
+        status = 1
+    finally:
+        if not client.is_closed:
+            try:
+                await client.video_config("off", faces=False, timeout=5.0)
+                print("camera off")
+            except (TimeoutError, OSError):
+                pass
+        await client.close()
+    return status
+
+
+def _print_faces(message: Message) -> None:
+    if message.type == "faces":
+        print(format_faces(message), flush=True)
+    elif message.type == "error":
+        print(f"error from the phone: {message.body}", flush=True)
+
+
 async def _simulate(args: argparse.Namespace) -> int:
     async with PhoneSimulator(SimConfig(role=args.role, port=args.port)) as phone:
         print(f"simulated {args.role} phone listening at {phone.url}  (Ctrl-C to stop)")
@@ -82,6 +139,13 @@ def main(argv: list[str] | None = None) -> int:
     link.add_argument("--seconds", type=float, default=10.0, help="how long to stay connected")
     link.add_argument("--expression", help="expression to set after connecting")
     link.set_defaults(run=_connect)
+
+    faces = sub.add_parser("faces", help="turn the eyes camera on for face detection and print the faces")
+    faces.add_argument("--url", help="ws://host:port/head; omit to discover")
+    faces.add_argument("--seconds", type=float, default=15.0, help="how long to listen")
+    faces.add_argument("--timeout", type=float, default=30.0, help="wait for the camera permission prompt")
+    faces.add_argument("--discovery-timeout", type=float, default=3.0)
+    faces.set_defaults(run=_faces)
 
     sim = sub.add_parser("simulate", help="run a fake phone for testing without an iPhone")
     sim.add_argument("--role", choices=["eyes", "mouth"], default="eyes")

@@ -150,6 +150,13 @@ public final class HeadServer: @unchecked Sendable {
         }
     }
 
+    /// Runs `work` later on the server queue, in the order of the calls. That queue is the only
+    /// place where the `SessionDriver` of the host may be used, so a part of the app that lives on
+    /// another queue (the camera, which sends `faces`) hands its work over with this method.
+    public func perform(_ work: @escaping @Sendable () -> Void) {
+        queue.async(execute: work)
+    }
+
     // MARK: - Connections (queue-confined)
 
     private func accept(_ nwConnection: NWConnection) {

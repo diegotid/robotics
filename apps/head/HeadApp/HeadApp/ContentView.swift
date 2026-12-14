@@ -16,9 +16,16 @@ struct ContentView: View {
 
     var body: some View {
         FaceView(model: store.model, role: store.role, rotate180: store.rotate180)
+            .overlay {
+                // Debug only: boxes of the faces the camera found, drawn from memory.
+                if store.showFaceBoxes {
+                    FaceDebugOverlay(model: store.debugFaces)
+                        .rotationEffect(.degrees(store.rotate180 ? 180 : 0))
+                }
+            }
             .contentShape(Rectangle())
             .onLongPressGesture(minimumDuration: 1.5) { showSetup = true }
-            .sheet(isPresented: $showSetup) { SetupPanel(store: store) }
+            .sheet(isPresented: $showSetup) { SetupPanel(store: store, debug: store.debugFaces) }
             .statusBar(hidden: true)
             .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
     }
@@ -46,6 +53,7 @@ struct ContentView_Previews: PreviewProvider {
 /// Bench controls. The head will run without anyone touching this screen.
 struct SetupPanel: View {
     @ObservedObject var store: FaceStore
+    @ObservedObject var debug: DebugFacesModel
     @Environment(\.dismiss) private var dismiss
 
     var body: some View {
@@ -62,6 +70,16 @@ struct SetupPanel: View {
                 }
                 Section("Bridge link") {
                     Text(store.linkStatus)
+                }
+                Section(
+                    footer: Text(
+                        "Draws boxes, track numbers and angles over the screen while the camera runs. "
+                            + "No image is shown or saved. Only the bridge turns the camera on "
+                            + "(video.config with faces)."
+                    )
+                ) {
+                    Toggle("Show detected face boxes", isOn: $store.showFaceBoxes)
+                    Text(debug.cameraStatus)
                 }
                 Section("Expression") {
                     ForEach(HeadCore.Expression.allCases, id: \.self) { expression in
