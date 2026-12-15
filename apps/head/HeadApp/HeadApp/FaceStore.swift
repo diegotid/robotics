@@ -21,6 +21,9 @@ final class FaceStore: ObservableObject {
     }
     /// One line for the setup panel: where the server listens, or why it failed.
     @Published var linkStatus = "Not started"
+    /// One line about the audio engine (idle or running). Nothing here says anything about what
+    /// was heard: the microphone is closed until the bridge opens it.
+    @Published var audioStatus = "Audio idle"
     /// Manual fallback for the lower phone if iOS does not turn the interface by itself.
     @Published var rotate180: Bool {
         didSet { defaults.set(rotate180, forKey: Keys.rotate180) }
@@ -73,9 +76,17 @@ final class FaceStore: ObservableObject {
             },
             onStatus: { [weak self] text in
                 Task { @MainActor in self?.linkStatus = text }
+            },
+            onAudioStatus: { [weak self] text in
+                Task { @MainActor in self?.audioStatus = text }
             }
         )
         link?.start(role: role)
+    }
+
+    /// Bench control: plays a local sound without the bridge (it must work with the link down).
+    func playTestSound(_ id: String) {
+        link?.playTestSound(id: id)
     }
 
     /// The iPhone 6s is the lower phone (mouth); anything else starts as the eyes. The model

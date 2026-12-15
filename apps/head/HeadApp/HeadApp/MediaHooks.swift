@@ -1,8 +1,10 @@
 import Foundation
 import HeadCore
 
-/// What the heartbeat says about the camera and the microphone. Both are off until pieces 5
-/// (camera, video) and 6 (microphone, speaker) exist, so the default is the idle state.
+/// What the heartbeat says about the camera and the microphone. Both are off until the bridge
+/// turns them on, so the default is the idle state. The camera part comes from
+/// `PerceptionController` (piece 5) and `micOpen` from `AudioController` (piece 6): `HeadLink`
+/// merges them.
 nonisolated struct MediaStatus: Sendable, Equatable {
     /// Capture rate; 0 when the camera is off.
     var fps: Double = 0
@@ -13,7 +15,8 @@ nonisolated struct MediaStatus: Sendable, Equatable {
 }
 
 /// A part of the app that must stop by itself in the safe state: the microphone, the active
-/// utterance, the camera. Pieces 5 and 6 implement it and are passed to `HeadSessionHost`.
+/// utterance, the camera. `PerceptionController` (piece 5) and `AudioController` (piece 6)
+/// implement it and are passed to `HeadSessionHost`.
 ///
 /// `closeForSafeState` runs on the transport queue, before the face changes, for the safe state
 /// command, the link timeout and a closed connection. It must be quick and must not block. An

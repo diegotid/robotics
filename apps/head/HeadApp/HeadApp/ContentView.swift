@@ -7,6 +7,7 @@
 
 import SwiftUI
 import UIKit
+import HeadAudio
 import HeadCore
 import HeadFace
 
@@ -70,6 +71,20 @@ struct SetupPanel: View {
                 }
                 Section("Bridge link") {
                     Text(store.linkStatus)
+                }
+                Section(
+                    header: Text("Audio"),
+                    footer: Text(
+                        "Local sounds need no bridge. The microphone is closed until the bridge opens a "
+                            + "session; nothing is recorded or kept on the phone."
+                    )
+                ) {
+                    Text(store.audioStatus)
+                    if store.role == .eyes {
+                        ForEach(SoundCatalog.builtIn.ids, id: \.self) { sound in
+                            Button("Play \(sound)") { store.playTestSound(sound) }
+                        }
+                    }
                 }
                 Section(
                     footer: Text(

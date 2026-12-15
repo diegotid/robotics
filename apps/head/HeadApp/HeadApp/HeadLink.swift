@@ -12,8 +12,10 @@ final class HeadLink {
     private let status = DeviceStatus()
     private let onBridgeConnected: @Sendable () -> Void
     private let onStatus: @Sendable (String) -> Void
+    private let onAudioStatus: @Sendable (String) -> Void
     private var server: HeadServer?
     private var perception: PerceptionController?
+    private var audio: AudioController?
     private var overlayEnabled = false
 
     /// - Parameters:
@@ -21,16 +23,20 @@ final class HeadLink {
     ///     holds metadata only.
     ///   - onBridgeConnected: A bridge completed `hello.ack`. It runs on the transport queue.
     ///   - onStatus: One-line state for the setup panel. It runs on any queue.
+    ///   - onAudioStatus: One-line audio state (idle or running) for the setup panel. It runs on
+    ///     any queue.
     init(
         model: FaceModel,
         debugFaces: DebugFacesModel,
         onBridgeConnected: @escaping @Sendable () -> Void,
-        onStatus: @escaping @Sendable (String) -> Void
+        onStatus: @escaping @Sendable (String) -> Void,
+        onAudioStatus: @escaping @Sendable (String) -> Void = { _ in }
     ) {
         self.model = model
         self.debugFaces = debugFaces
         self.onBridgeConnected = onBridgeConnected
         self.onStatus = onStatus
+        self.onAudioStatus = onAudioStatus
     }
 
     /// Listens as `role`. Calling it again replaces the server (for a role change at the bench).
@@ -53,13 +59,24 @@ final class HeadLink {
         perception.setOverlayEnabled(overlayEnabled)
         self.perception = perception
 
+        // Audio exists for both roles, but only the eyes phone ever touches AVFoundation. Nothing
+        // runs until the bridge asks: the microphone is closed and the engine is not built.
+        let audio = AudioController(role: role, transport: transport, publishStatus: onAudioStatus)
+        self.audio = audio
+
         let host = HeadSessionHost(
             role: role,
             model: model,
             status: status,
-            mediaStatus: { perception.mediaStatus() },
-            responders: [perception],
+            mediaStatus: {
+                // `mic_open` is read where the heartbeat is built (the transport queue).
+                var media = perception.mediaStatus()
+                media.micOpen = audio.micOpen
+                return media
+            },
+            responders: [perception, audio],
             perception: perception,
+            audio: audio,
             onBridgeConnected: onBridgeConnected
         )
         let server = HeadServer(
@@ -82,9 +99,11 @@ final class HeadLink {
     }
 
     func stop() {
-        // The camera first: it must not outlive the link.
+        // The camera and the audio first: they must not outlive the link.
         perception?.shutdown()
         perception = nil
+        audio?.shutdown()
+        audio = nil
         server?.stop()
         server = nil
         status.stop()
@@ -95,5 +114,11 @@ final class HeadLink {
     func setOverlay(enabled: Bool) {
         overlayEnabled = enabled
         perception?.setOverlayEnabled(enabled)
+    }
+
+    /// Plays one of the preloaded sounds, without the bridge. It works with the link down; on the
+    /// mouth phone it does nothing.
+    func playTestSound(id: String = "chime") {
+        audio?.playLocalSound(id: id)
     }
 }

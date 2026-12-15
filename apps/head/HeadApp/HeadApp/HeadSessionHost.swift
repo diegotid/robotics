@@ -8,14 +8,17 @@ import HeadTransport
 /// Today it draws: `expression.set`, `gaze.set`, `blink` and `mouth.track` go to `FaceModel`,
 /// with `at` and `start_at` converted from the common clock to the face's clock. The camera and
 /// face detection (piece 5) are in `PerceptionController`: `video.config` goes to it and `hello`
-/// advertises what it reports. Microphone and speaker are not implemented yet (piece 6), so
-/// `hello` does not advertise them and their commands are refused with the codes of the protocol.
+/// advertises what it reports. The microphone, the voice and the local sounds (piece 6) are in
+/// `AudioController`: the audio commands and the TTS binary frames go to it, and `hello`
+/// advertises `mic` and `speaker` on the eyes phone only. Without an `AudioController` the audio
+/// commands are refused with the codes of the protocol.
 ///
 /// Heartbeat, safe state and log (piece 4). The heartbeat reads battery and thermal state from
 /// `DeviceStatus` and the camera and microphone from `mediaStatus` (the real capture rate of
-/// the camera; the microphone is idle until piece 6). In the safe state the host first calls
-/// every `SafeStateResponder` (the camera stops there; the microphone will too), then stops the
-/// mouth track and shows the cause's expression. Every notable event goes to `AppLog`;
+/// the camera and whether a microphone session is open). In the safe state the host first calls
+/// every `SafeStateResponder` (the camera stops there; the microphone and the utterance too),
+/// then stops the mouth track and shows the cause's expression. Local sounds are not touched.
+/// Every notable event goes to `AppLog`;
 /// `log.request` is answered from its ring, and lines at `warn` or above are also sent live as
 /// `log`, at most `liveLogLimit` per heartbeat. That shortcut avoids a second timer: the
 /// heartbeat already runs on the transport queue, the only place where the driver may be used.
@@ -39,6 +42,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     private let mediaStatus: @Sendable () -> MediaStatus
     private let responders: [SafeStateResponder]
     private let perception: PerceptionController?
+    private let audio: AudioController?
 
     // Transport queue only.
     private weak var driver: SessionDriver?
@@ -50,6 +54,10 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     ///   - perception: The camera and face detection. It answers `video.config` and adds its
     ///     capabilities to `hello`. Pass it also in `responders` (it stops the camera in the safe
     ///     state) and through `mediaStatus` (the capture rate of the heartbeat).
+    ///   - audio: The microphone, the voice and the local sounds. It answers the audio commands and
+    ///     adds `mic` and `speaker` to `hello` on the eyes phone. Pass it also in `responders` (it
+    ///     closes the microphone and cancels the utterance in the safe state) and through
+    ///     `mediaStatus` (the `mic_open` of the heartbeat).
     init(
         role: Role,
         model: FaceModel,
@@ -60,6 +68,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         mediaStatus: @escaping @Sendable () -> MediaStatus = { .idle },
         responders: [SafeStateResponder] = [],
         perception: PerceptionController? = nil,
+        audio: AudioController? = nil,
         onBridgeConnected: @escaping @Sendable () -> Void = {}
     ) {
         self.role = role
@@ -72,6 +81,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         self.mediaStatus = mediaStatus
         self.responders = responders
         self.perception = perception
+        self.audio = audio
     }
 
     // MARK: - Session
@@ -79,6 +89,7 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     func sessionOpened(driver: SessionDriver) {
         self.driver = driver
         perception?.sessionOpened(driver: driver)
+        audio?.sessionOpened(driver: driver)
         // A new connection does not replay old lines live; `log.request` can ask for them.
         ring.skipLive()
         AppLog.info("session", "bridge connected, role \(role.rawValue)")
@@ -86,10 +97,11 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
 
     func makeHello() -> Hello {
         // Only what works today. The camera is declared only if the phone has one, and
-        // `faces.isp` only once this phone confirmed it. The microphone and speaker of the eyes
-        // phone are added with piece 6.
+        // `faces.isp` only once this phone confirmed it. `mic` and `speaker` only on the eyes
+        // phone: the lower phone has its microphone and speaker disabled by design.
         var capabilities: [Capability] = role == .eyes ? [.displayEyes] : [.displayMouth]
         capabilities += perception?.capabilities ?? []
+        capabilities += audio?.capabilities ?? []
         return Hello(
             role: role,
             appVersion: appVersion,
@@ -119,31 +131,36 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         // A new `hello.ack` is a new session: the old offset belongs to the previous bridge.
         offsetUs = nil
         perception?.setClockOffset(nil)
-        AppLog.info("session", "hello.ack: heartbeat \(parameters.heartbeatMs) ms, link timeout \(parameters.linkTimeoutMs) ms")
+        audio?.setClock(offsetUs: nil, errorMs: nil)
+        audio?.configure(parameters)
+        AppLog.info("session", "hello.ack: heartbeat \(parameters.heartbeatMs) ms, link timeout \(parameters.linkTimeoutMs) ms, mic limit \(parameters.micMaxMs) ms")
         onBridgeConnected()
     }
 
     func sessionApplied(clock: ClockSet) {
         offsetUs = clock.offsetUs
         perception?.setClockOffset(clock.offsetUs)
+        audio?.setClock(offsetUs: clock.offsetUs, errorMs: clock.errorMs)
         AppLog.debug("clock", "clock.set rtt \(clock.rttMs) ms, error \(clock.errorMs) ms")
     }
 
-    /// The camera stops (through its responder), then the face: stop the mouth following a voice
-    /// and show `sleepy` (link failure) or `neutral` (command). The microphone and the utterance
-    /// are not running yet. A pending `expression.set` for later is replaced, because it would
-    /// start at or after now.
+    /// The camera, the microphone and the utterance stop (through their responders), then the
+    /// face: stop the mouth following a voice and show `sleepy` (link failure) or `neutral`
+    /// (command). Local sounds keep working. A pending `expression.set` for later is replaced,
+    /// because it would start at or after now.
     func sessionEnteredSafeState(_ cause: SafeStateCause) {
         if case .linkLost = cause {
             offsetUs = nil
             perception?.setClockOffset(nil)
+            // The audio controller keeps its own copy of the offset until the next `hello.ack`:
+            // the final `tts.playout` of a cancelled utterance still converts its times with it.
         }
         switch cause {
         case .bridgeCommand(let reason): AppLog.info("safe", "safe_state command: \(reason)")
         case .linkTimeout: AppLog.warn("safe", "link timeout, showing sleepy")
         case .linkLost: AppLog.warn("safe", "connection closed, showing sleepy")
         }
-        // Camera first, then (piece 6) microphone and utterance; then the face.
+        // Camera, microphone and utterance first (the responders); then the face.
         for responder in responders { responder.closeForSafeState(cause) }
         let expression = cause.expression
         onMain { model in
@@ -161,7 +178,9 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
     }
 
     func sessionReceived(binary frame: BinaryFrame) {
-        // No utterance can be open (`tts.begin` is refused), so every frame is outside its window.
+        // The audio controller checks the window of the frame. Without one (no audio on this
+        // host) no utterance can be open, so every frame is outside its window and is dropped.
+        audio?.handle(binary: frame)
     }
 
     // MARK: - Commands
@@ -187,20 +206,21 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
                 model.apply(body, startAt: start ?? model.clock())
             }
 
-        // Not implemented yet: refuse as the protocol says, so the bridge does not wait.
-        case .micOpen:
-            AppLog.info("refused", "mic.open: no microphone yet")
-            reply(.ack(Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
-        case .micClose, .ttsCancel:
-            reply(.ack(Ack(ok: false, code: ErrorCode.noSuchSession)), to: envelope)
-        case .ttsBegin:
-            AppLog.info("refused", "tts.begin: no speaker yet")
-            reply(.error(ErrorBody(code: ErrorCode.capabilityMissing, message: "no speaker on this app yet")), to: envelope)
-        case .ttsEnd:
-            break
-        case .soundPlay:
-            AppLog.info("refused", "sound.play: no sounds are preloaded")
-            reply(.error(ErrorBody(code: ErrorCode.unknownSound, message: "no sounds are preloaded")), to: envelope)
+        // The mouth phone has no sound. When the bridge cancels the voice there, the lips stop
+        // following it (the protocol has no other message for that) and the command is answered.
+        case .ttsCancel where role == .mouth:
+            onMain { $0.clearMouthTrack() }
+            reply(.ack(Ack(ok: true)), to: envelope)
+
+        // Audio: the microphone, the voice and the local sounds. The controller answers with the
+        // codes of the protocol (the mouth phone's controller refuses everything with 3005).
+        case .micOpen, .micClose, .ttsBegin, .ttsEnd, .ttsCancel, .soundPlay:
+            if let audio {
+                audio.handle(command: envelope)
+            } else {
+                refuseAudio(envelope)
+            }
+
         case .videoConfig(let body):
             if let perception {
                 // The camera for faces (`faces: true`), and the refusal of snapshot and webrtc,
@@ -243,6 +263,25 @@ nonisolated final class HeadSessionHost: SessionHost, @unchecked Sendable {
         case .reject:
             AppLog.warn("timing", "rejected \(envelope.message.type.rawValue): time more than 10 s ahead")
             reply(.error(ErrorBody(code: ErrorCode.invalidField, message: "time is more than 10 s ahead")), to: envelope)
+        }
+    }
+
+    /// What a host without an `AudioController` answers to an audio command.
+    private func refuseAudio(_ envelope: Envelope) {
+        switch envelope.message {
+        case .micOpen:
+            AppLog.info("refused", "mic.open: no audio on this host")
+            reply(.ack(Ack(ok: false, code: ErrorCode.capabilityMissing)), to: envelope)
+        case .micClose, .ttsCancel:
+            reply(.ack(Ack(ok: false, code: ErrorCode.noSuchSession)), to: envelope)
+        case .ttsBegin:
+            AppLog.info("refused", "tts.begin: no audio on this host")
+            reply(.error(ErrorBody(code: ErrorCode.capabilityMissing, message: "no speaker on this host")), to: envelope)
+        case .soundPlay:
+            AppLog.info("refused", "sound.play: no audio on this host")
+            reply(.error(ErrorBody(code: ErrorCode.capabilityMissing, message: "no speaker on this host")), to: envelope)
+        default:
+            break
         }
     }
 

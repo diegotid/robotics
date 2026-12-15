@@ -153,6 +153,8 @@ Fixed camera settings [R]: format, fps (`activeVideoMin/MaxFrameDuration`), land
 4. **Volume.** There are reports of lower volume with voice processing active [F, forum]. Measure the level in a room with the mode enabled, not with the bare speaker.
 5. **Barge-in.** With AEC, the microphone can hear the person while the robot speaks. Control over the ducking of other audio only exists from iOS 17 [F], so it is not available on iOS 15.
 
+**As built (piece 6, 16 December 2026; not yet run on a phone).** One `AVAudioEngine` carries the microphone, the voice and the local sounds, as above, with two differences from this section. (a) The engine does **not** start when the app launches: with voice processing the input hardware runs whenever the engine runs, even with no frame sent, so an always-on engine would keep the microphone hardware on and break "microphone closed at start-up". The engine starts on the first `mic.open`, `tts.begin` or `sound.play` and stops after 5 s idle; the cost is that the canceller starts cold and that the first sound after an idle period pays the engine start-up (to measure in piece 7; `AudioController(engineIdleStopMs: nil)` keeps it warm for the echo test). (b) Until the microphone permission is granted the engine runs without input, so a sound never shows the permission prompt. The ducking limit of point 5 is documented in [`HeadAudio`](../../apps/head/HeadAudio/README.md#limits-of-ios-15).
+
 **Plan B already planned** in [`bom.md`](../platform/bom.md): ReSpeaker XVF3800 (C1) with an external speaker (C2), which accepts the output audio as reference. The criterion to switch to it is in [phase 1](#9-app-robot-interface-and-phased-plan).
 
 ### Synchronization
