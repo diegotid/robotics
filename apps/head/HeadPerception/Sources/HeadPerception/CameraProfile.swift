@@ -31,4 +31,10 @@ public struct AngleConvention: Sendable, Equatable {
     }
 
     public static let passThrough = AngleConvention()
+
+    /// The ISP face detector of the iPhone 7 front camera, measured on 15 December 2026: `yaw`
+    /// is only a magnitude (positive to both sides, so it is kept as is); `roll` is positive toward the person's left shoulder, the opposite of the
+    /// protocol, so it is inverted. Protocol: yaw positive to the person's left, roll positive
+    /// toward the person's right shoulder (REP 103 applied to the head).
+    public static let frontISP = AngleConvention(yawSign: 1, rollSign: -1)
 }

@@ -133,6 +133,14 @@ final class FaceSanitizerTests: XCTestCase {
         XCTAssertEqual(roll(100, AngleConvention(rollOffsetDeg: 90)), -170)
     }
 
+    func testTheFrontISPConventionKeepsYawAndInvertsRoll() {
+        // Measured on the iPhone 7: yaw is a magnitude only (kept), roll is positive toward the
+        // person's left shoulder (the protocol says right).
+        let faces = sanitize([raw(1, 0.1, 0.1, 0.2, 0.2, yaw: 45, roll: -30)], .frontISP).faces
+        XCTAssertEqual(faces[0].yawDeg, 45)
+        XCTAssertEqual(faces[0].rollDeg, 30)
+    }
+
     func testConfidenceIsClampedOrAbsent() {
         func confidence(_ value: Double?) -> Double? {
             sanitize([raw(1, 0.1, 0.1, 0.2, 0.2, confidence: value)]).faces[0].confidence

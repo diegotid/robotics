@@ -116,6 +116,8 @@ Rules:
 | `faces` | app → bridge | `t_capture` (common-clock ms), `frame` (`w`, `h` in pixels), `faces` (array, ≤ 10, each: `track_id` (integer ≥ 0), `box` (`x`, `y`, `w`, `h`, 0–1), `yaw_deg` (−90 to 90 or `null`), `roll_deg` (−180 to 180 or `null`), `confidence` (0–1 or `null`)) |
 | `video.config` | bridge → app | `mode` (`off` \| `snapshot` \| `webrtc`), `snapshot_fps` (0.5–2, default 1), `jpeg_quality` (0.3–0.9, default 0.6), `whip_url` (string, only with `webrtc`), `faces` (boolean, optional, default `false`; added 14 December 2026) |
 
+Angles of a face: `yaw_deg` is positive when the person turns the head to their own left; `roll_deg` is positive when the person tilts the head toward their own right shoulder (REP 103 applied to the head: x forward, y left, z up). **Detector `faces.isp` (iPhone 7).** `roll_deg` has a sign, in coarse steps (30° seen). `yaw_deg` is only a **magnitude**: 0, 45 and 90 seen, always positive, whichever way the head turns. So with `faces.isp` a consumer can tell that the person is facing the camera (`yaw_deg` 0) or is turned away from it (45 or more), but **not to which side**; the sign rule above does not apply to `yaw_deg` from this detector. A detector that gives a signed yaw (`faces.vision`) follows the rule above. Treat both angles as hints (added 15 December 2026, clarification, no version change).
+
 `faces` is sent at most at the capture rate (≤ 15 Hz) and only when the list changes or every 500 ms while faces are present. An empty list is sent once when the last face disappears. `video.config` is answered with `ack`.
 
 **Camera for faces only (added 14 December 2026).** The field `faces` of `video.config` turns the camera on for face detection without sending any image:

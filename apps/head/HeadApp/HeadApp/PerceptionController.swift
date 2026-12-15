@@ -35,7 +35,7 @@ nonisolated final class PerceptionController: SafeStateResponder, @unchecked Sen
 
     // Transport queue only.
     private var machine: PerceptionStateMachine
-    private var pipeline = PerceptionPipeline()
+    private var pipeline = PerceptionPipeline(configuration: .init(convention: .frontISP))
     private weak var driver: SessionDriver?
     private var offsetUs: Int64?
     private var faceCount = 0
@@ -179,7 +179,7 @@ nonisolated final class PerceptionController: SafeStateResponder, @unchecked Sen
     }
 
     private func beginCapture() {
-        pipeline = PerceptionPipeline()
+        pipeline = PerceptionPipeline(configuration: .init(convention: .frontISP))
         faceCount = 0
         warnedAboutClock = false
         guard let capture else {
