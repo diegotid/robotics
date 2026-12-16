@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img" aria-label="Terminal on the Mac, inside the ROS 2 container, showing the listener receiving Hello World messages from the Pi">
+  <rect width="760" height="330" rx="10" fill="#1e1f24"/>
+  <rect width="760" height="34" rx="10" fill="#2b2d34"/>
+  <rect y="24" width="760" height="10" fill="#2b2d34"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f57"/>
+  <circle cx="42" cy="17" r="6" fill="#febc2e"/>
+  <circle cx="62" cy="17" r="6" fill="#28c840"/>
+  <text x="380" y="22" fill="#9aa0aa" font-family="Menlo, Consolas, monospace" font-size="12" text-anchor="middle">container: ros:jazzy-ros-base (Mac)</text>
+  <g font-family="Menlo, Consolas, monospace" font-size="13">
+    <text x="18" y="64" fill="#7ee787">root@container:/#</text>
+    <text x="158" y="64" fill="#e6e6e6">export RMW_IMPLEMENTATION=rmw_zenoh_cpp</text>
+    <text x="18" y="88" fill="#7ee787">root@container:/#</text>
+    <text x="158" y="88" fill="#e6e6e6">export ZENOH_SESSION_CONFIG_URI=/root/session.json5</text>
+    <text x="18" y="112" fill="#7ee787">root@container:/#</text>
+    <text x="158" y="112" fill="#e6e6e6">ros2 run demo_nodes_cpp listener</text>
+    <text x="18" y="144" fill="#e6e6e6">[INFO] [1797379810.412]: [listener]: I heard: [Hello World: 41]</text>
+    <text x="18" y="166" fill="#e6e6e6">[INFO] [1797379811.411]: [listener]: I heard: [Hello World: 42]</text>
+    <text x="18" y="188" fill="#e6e6e6">[INFO] [1797379812.413]: [listener]: I heard: [Hello World: 43]</text>
+    <text x="18" y="210" fill="#e6e6e6">[INFO] [1797379813.412]: [listener]: I heard: [Hello World: 44]</text>
+    <text x="18" y="232" fill="#e6e6e6">[INFO] [1797379814.411]: [listener]: I heard: [Hello World: 45]</text>
+    <text x="18" y="254" fill="#e6e6e6">[INFO] [1797379815.413]: [listener]: I heard: [Hello World: 46]</text>
+    <text x="18" y="290" fill="#8b949e"># talker, router and chrony run on the Raspberry Pi; messages arrive over Wi-Fi</text>
+  </g>
+</svg>

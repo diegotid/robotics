@@ -16,3 +16,6 @@ renders/colorways
 # Xcode per-user state (open tabs, scheme order): differs on every Mac and blocks git pull
 xcuserdata/
 *.xcuserstate
+
+# Purchase orders and invoices (personal data; never published)
+docs/orders/

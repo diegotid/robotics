@@ -1,6 +1,6 @@
 # Compute thermal and power check (Dec 15th 2026)
 
-[Index](README.md) · Previous: [Two-phone face](2026-12-14-two-phone-face.md) · Next: none yet
+[Index](README.md) · Previous: [Two-phone face](2026-12-14-two-phone-face.md) · Next: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md)
 
 **Phase:** compute, variant T (2 GB Raspberry Pi 4, the alternative in [`bom.md`](../platform/bom.md)) · **Hardware:** Raspberry Pi 4 Model B, 2 GB, in an aluminium case with two fans, USB-C power meter, 32 GB microSD · **Status:** done for power and temperature under CPU load; peripherals not yet measured
 

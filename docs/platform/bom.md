@@ -114,7 +114,7 @@ Shipping, customs, the arm and a new host are outside this list. Do not buy a ho
 - iPhone head (see [`iphone-head-sensors.md`](../design/iphone-head-sensors.md)): real echo cancellation and volume of the iPhone 7 in a room (they decide whether C1 and C2 are bought), battery health of both phones, and measured weight and consumption of the phones.
 - Datasheet of the head step-down (C7) and of the servo supply (C13); both are estimates without a datasheet.
 - Pan servo (C4b): model, real travel (must reach ±90°), backlash and price; right-angle Lightning cable (C10): exact plug dimensions and price (no verified price yet).
-- That the host can talk ROS 2 over the network: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over WiFi. Try rmw_zenoh, a DDS discovery server or a bridged-network VM before buying block B.
+- That the host can talk ROS 2 over the network: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over WiFi. Try rmw_zenoh, a DDS discovery server or a bridged-network VM before buying block B. **Tested on Dec 16th 2026:** rmw_zenoh with the router on the Pi and the Mac session in client mode delivers messages over Wi-Fi, from a Colima container; latency and loss are still to measure ([log](../log/2026-12-16-ros2-wifi-link.md)).
 
 ## References
 
