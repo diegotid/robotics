@@ -26,6 +26,10 @@ The project is also a learning bench: mechanics, electronics, firmware, ROS 2, N
 
 > **Status.** Everything is at design stage. No hardware has been bought or validated, and cost and mass figures are estimates. Each document states its own level of confidence.
 
+## Follow the build
+
+Curious how this gets made, not just what it is? The **[build log](docs/log/README.md)** records each milestone in order: what was tried, what was measured, what broke and what came next. The latest entry is [Compute thermal and power check](docs/log/2026-12-15-pi-case-power.md).
+
 ## The face
 
 The head uses two recycled iPhones stacked in landscape: the upper one draws the eyes and carries the camera, microphone and speaker; the lower one, rotated 180°, draws the mouth. The head tilts ±20° and pans ±90° on two servos, with a pan servo inside the body, power cables running through the neck and a frame printed by a service. Expressions are software: seven states (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) rendered by the same script.
@@ -77,6 +81,7 @@ All content lives in [`docs/`](docs/README.md), organized by type.
 | [`docs/software/`](docs/software/) | [Head protocol](docs/software/head-protocol.md), [head kiosk runbook](docs/software/head-kiosk-runbook.md) and [onboard learned policy](docs/software/onboard-policy.md) (trained in Isaac, run in ONNX) |
 | [`docs/decisions/`](docs/decisions/) | Why each path was chosen: [custom base vs Microduck](docs/decisions/diy-vs-microduck.md) and [PlayBook as a face](docs/decisions/playbook-screen.md) |
 | [`docs/earlier-options/`](docs/earlier-options/) | Alternatives assessed before the custom base: [Microduck](docs/earlier-options/microduck.md) and [Rolling](docs/earlier-options/rolling.md) |
+| [`docs/log/`](docs/log/README.md) | Build log: dated entries with measurements, photos and failures |
 | [`renders/`](renders/) | Blender model and render, expression images and shell studies |
 
 ## Principles

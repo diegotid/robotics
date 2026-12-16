@@ -33,6 +33,12 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`head-kiosk-runbook.md`](software/head-kiosk-runbook.md) | Kiosk runbook for the head iPhones: supervision, Single App Mode, maintenance windows, recovery and yearly renewal |
 | [`onboard-policy.md`](software/onboard-policy.md) | Onboard learned policy (system 0): obstacle avoidance and image-based dock approach, trained in Isaac and run in ONNX |
 
+## Build log
+
+| Document | Content |
+| --- | --- |
+| [`log/`](log/README.md) | Dated record of measurements, builds and failures, one entry per milestone |
+
 ## Decisions
 
 | Document | Content |
