@@ -16,7 +16,7 @@ Map of the compute locations of the robot (onboard microcontroller and SBC, the 
 | **iPhone 6s** (`mouth`, lower, rotated 180°) | Head | WebSocket server, mouth rendering (expression shape and opening from `mouth.track`); microphone, speaker and camera off | None | Shows the safe-state mouth (neutral line) |
 | **Host** (MacBook Pro now, mini-PC later) | Home Wi-Fi | `head_bridge` and master clock, agent and game session, SQLite memory, STT, LLM, TTS, Nav2, SLAM Toolbox, EKF, AprilTag, docking server, media server (phase 4, off), simulation (phase 1) | STT (whisper.cpp), LLM (llama.cpp or Ollama, 3–4B quantised as a hypothesis), TTS (Piper or another Spanish voice) | Not applicable: it is the far side of the link |
 | **iMac** | Home Wi-Fi, dev only | Builds, signs and debugs the head app (Xcode 26.3); supervision and Single App Mode (Apple Configurator) | None | Not present at runtime |
-| **Home router** | Home | Dedicated 5 GHz SSID, Bonjour/mDNS without client isolation | None | — |
+| **Home router** | Home | Dedicated 5 GHz SSID on a fixed non-DFS channel (149 or 44, see [`wifi-network.md`](wifi-network.md)), Bonjour/mDNS without client isolation | None | — |
 | **Internet** | Outside | Apple Developer portal (signing), web search (off by default), model and package downloads (setup), cloud GPU for training (phase 7) | Training only (Isaac Sim/Lab), never at runtime | Nothing at runtime depends on it |
 
 **Rule of the split.** Each loop runs as close as possible to its sensor and actuator, and the slower the loop, the further from the robot it can live:

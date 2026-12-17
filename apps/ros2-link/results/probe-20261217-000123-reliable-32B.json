@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "reliability": "reliable",
+    "payload_bytes": 32,
+    "warmup_s": 5.0,
+    "duration_s": 300.0,
+    "label": "A, AWDL activo, canal 112"
+  },
+  "summary": {
+    "rate_hz": 20.0,
+    "sent": 5993,
+    "received": 5976,
+    "lost": 17,
+    "loss_pct": 0.2836642749874854,
+    "uplink_lost_est": 0,
+    "downlink_lost_est": 17,
+    "max_burst": 9,
+    "rtt_ms": {
+      "min": 8.114558,
+      "p50": 17.342391499999998,
+      "p95": 96.65626874999998,
+      "p99": 112.93607725,
+      "max": 1388.681844,
+      "mean": 30.926485531291835,
+      "stdev": 54.404417547578994
+    },
+    "one_way_est_ms": {
+      "p50": 8.671195749999999,
+      "p95": 48.32813437499999
+    },
+    "late": {
+      "threshold_ms": 100.0,
+      "count": 251
+    },
+    "stale": {
+      "threshold_ms": 250.0,
+      "count": 19
+    },
+    "send_interval_ms": {
+      "target": 50.0,
+      "p50": 50.002553000000006,
+      "p99": 61.907106360000014,
+      "max": 244.927572
+    }
+  },
+  "verdict": {
+    "rtt_p95_ms": [
+      96.65626874999998,
+      100.0,
+      true
+    ],
+    "rtt_p99_ms": [
+      112.93607725,
+      250.0,
+      true
+    ],
+    "loss_pct": [
+      0.2836642749874854,
+      1.0,
+      true
+    ],
+    "max_burst": [
+      9,
+      5,
+      false
+    ],
+    "pass": false
+  }
+}

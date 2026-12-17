@@ -30,7 +30,7 @@ Defined in [`rolling.md`](../earlier-options/rolling.md) (first milestone) and [
 - URDF model of the differential base with the dimensions and masses from `custom-base.md`, and a minimal world: **corridor → play corner**, with one obstacle and one threshold.
 - Teleoperation and, afterwards, Nav2 with simulated lidar and SLAM Toolbox.
 - Simulate a simple microcontroller that applies the watchdog: if commands stop arriving, the simulated robot stops.
-- Also simulate the host–robot link of variant T (delays of 50–200 ms, jitter and drops of 1–5 s) and check that the local stop acts.
+- Also simulate the host–robot link of variant T (delays of 50–200 ms, jitter and drops of 1–5 s) and check that the local stop acts. Besides the synthetic profiles, replay the home Wi-Fi as measured between the Mac and the Pi (traces and a delay node in [`apps/ros2-link`](../../apps/ros2-link/README.md#replaying-the-real-link-in-the-simulation-phase-1)) and note the delay at which navigation degrades; it sets the link criterion for the compute variant choice in phase 3 ([`wifi-network.md`](wifi-network.md)).
 - **Acceptance:** the simulated robot reaches the corner, stops in front of an obstacle and stops if the command link drops, even with the simulated delay. Record the CPU load of Nav2 and SLAM, to decide between variants T, M and E of [`custom-base.md`](custom-base.md). No hardware, no internet at runtime.
 - **Result to measure:** whether the Mac works as a simulation environment and as a ROS 2 host (discovery over WiFi from Docker), or whether native Linux is needed.
 

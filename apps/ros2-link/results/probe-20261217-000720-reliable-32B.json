@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "reliability": "reliable",
+    "payload_bytes": 32,
+    "warmup_s": 5.0,
+    "duration_s": 300.0,
+    "label": "A, AWDL apagado, canal 112"
+  },
+  "summary": {
+    "rate_hz": 20.0,
+    "sent": 5994,
+    "received": 5994,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "uplink_lost_est": 0,
+    "downlink_lost_est": 0,
+    "max_burst": 0,
+    "rtt_ms": {
+      "min": 8.584793,
+      "p50": 15.655932,
+      "p95": 32.231234799999996,
+      "p99": 122.55950405999913,
+      "max": 685.734959,
+      "mean": 20.755194297130465,
+      "stdev": 35.93028526042236
+    },
+    "one_way_est_ms": {
+      "p50": 7.827966,
+      "p95": 16.115617399999998
+    },
+    "late": {
+      "threshold_ms": 100.0,
+      "count": 65
+    },
+    "stale": {
+      "threshold_ms": 250.0,
+      "count": 36
+    },
+    "send_interval_ms": {
+      "target": 50.0,
+      "p50": 50.003344,
+      "p99": 59.60452884,
+      "max": 144.889837
+    }
+  },
+  "verdict": {
+    "rtt_p95_ms": [
+      32.231234799999996,
+      100.0,
+      true
+    ],
+    "rtt_p99_ms": [
+      122.55950405999913,
+      250.0,
+      true
+    ],
+    "loss_pct": [
+      0.0,
+      1.0,
+      true
+    ],
+    "max_burst": [
+      0,
+      5,
+      true
+    ],
+    "pass": true
+  }
+}

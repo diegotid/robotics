@@ -1,0 +1,17 @@
+#!/bin/bash
+# Start the rmw_zenoh router (the same process as `ros2 run rmw_zenoh_cpp rmw_zenohd`)
+# without the ros2 CLI in the middle. Used by robot-zenohd.service.
+# Optional settings (router config file, endpoint overrides, log level) go in /etc/default/robot-zenohd.
+set -e
+
+# setup.bash reads variables that may be unset, so no `set -u` here.
+# shellcheck disable=SC1091
+source /opt/ros/jazzy/setup.bash
+
+export RUST_LOG="${RUST_LOG:-zenoh=info}"
+
+bin=/opt/ros/jazzy/lib/rmw_zenoh_cpp/rmw_zenohd
+if [[ -x "$bin" ]]; then
+  exec "$bin"
+fi
+exec ros2 run rmw_zenoh_cpp rmw_zenohd

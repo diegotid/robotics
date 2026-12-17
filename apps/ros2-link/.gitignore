@@ -1,0 +1,4 @@
+__pycache__/
+.pytest_cache/
+# Raw per-ping data stays local; summaries (.json) can be tracked and quoted in the build log
+results/*.csv

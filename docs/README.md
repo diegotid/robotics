@@ -10,6 +10,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`phases.md`](platform/phases.md) | Roadmap with acceptance criteria and purchase gates |
 | [`bom.md`](platform/bom.md) | Bill of materials by block (no prices), three compute variants and pending checks |
 | [`compute-topology.md`](platform/compute-topology.md) | Where each function runs (ESP32, SBC, iPhones, host, iMac, internet), flows between nodes, protocols and failure behaviour, with a [diagram](platform/compute-topology.svg) |
+| [`wifi-network.md`](platform/wifi-network.md) | Wi-Fi latency spikes between the Mac and the Pi: cause (AWDL), measurements, workaround and checklist for the dedicated robot network |
 
 ## Design
 

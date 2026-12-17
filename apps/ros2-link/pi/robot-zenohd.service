@@ -1,0 +1,30 @@
+[Unit]
+Description=Zenoh router for ROS 2 (rmw_zenoh)
+Documentation=https://github.com/ros2/rmw_zenoh
+# The router listens on every address (tcp/[::]:7447), so it does not wait for Wi-Fi to be up:
+# network-online.target would only add boot delay on a Wi-Fi-only Pi. Clients connect when it is.
+After=network.target
+# No start limit: if the router dies, keep bringing it back.
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/robot-zenohd
+# Optional overrides (ZENOH_ROUTER_CONFIG_URI, ZENOH_CONFIG_OVERRIDE, RUST_LOG). The file may not exist.
+EnvironmentFile=-/etc/default/robot-zenohd
+Restart=always
+RestartSec=2
+
+# Throwaway user, no home. ROS log files go to RAM (/run), not to the microSD card.
+DynamicUser=yes
+RuntimeDirectory=robot-zenohd
+Environment=ROS_LOG_DIR=/run/robot-zenohd
+# Hardening and a ceiling that protects the 2 GB of the Pi 4 if the router misbehaves.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+MemoryMax=256M
+
+[Install]
+WantedBy=multi-user.target

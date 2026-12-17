@@ -1,0 +1,6 @@
+results/
+tests/
+pi/
+.git
+**/__pycache__
+**/.pytest_cache
