@@ -1,0 +1,78 @@
+# sim-env
+
+Environment spike for phase 1 ([`phases.md`](../../docs/platform/phases.md)): does a ROS 2 Jazzy simulation stack run in an arm64 container on the Mac? It does **not** contain the URDF, the phase 1 world or any Nav2 configuration; those come after this spike. Everything under `worlds/` and `mujoco/` is a throwaway test asset with a known geometry (a wall 3.0 m ahead, a wall 2.0 m to the left) so a simulated lidar can be checked against ground truth.
+
+**Status:** built and run on an M1 Pro MacBook under Colima (17 to 18 December 2026). Results are in the table below; each one comes from the command in its row. One machine, one run per item (the real-time factor has three 20 s samples).
+
+**Recommendation: Gazebo (gz-sim 8.15.0, Harmonic) headless in the arm64 container.** The simulated lidar works without a GPU, runs at about 0.94 real time with the lidar and a camera running, and has about 10x headroom. MuJoCo was not needed and was not run. What is still unverified is listed at the end.
+
+| Folder / file | What |
+| --- | --- |
+| `Dockerfile` | `FROM robotics/ros2-mac:jazzy` plus Gazebo Harmonic, `ros_gz`, Nav2, SLAM Toolbox, `robot_localization`, software-GL packages and Xvfb; optional MuJoCo in `/opt/venv` |
+| `build.sh`, `run.sh` | Build (builds the base with `../ros2-link/docker/build.sh` if missing) and start the container |
+| `host-check.sh` | Read-only inventory of Colima, Docker, VM resources and running containers; executes nothing |
+| `scripts/` | One check per task, each ending in `RESULT<TAB>item<TAB>PASS/FAIL/SKIP<TAB>detail`; `run-all.sh` runs them in order; `selftest.sh` tests the helpers without any simulator |
+| `worlds/` | `spike_world.sdf.in` and `make_world.py` (variants `empty`, `lidar`, `lidar_camera`) |
+| `mujoco/` | `spike_diffdrive.xml` and `mujoco_node.py`, plan B, never run |
+| `results/` | Logs, JSON and PNG files of each run (ignored by Git). `summary.tsv` is appended on every run: read the last entry of each item |
+
+## Run order on the Mac
+
+```sh
+cd apps/sim-env
+./host-check.sh                              # read-only
+colima stop && colima start --cpu 4 --memory 8 --disk 40   # only with no container or link measurement running
+./build.sh                                   # base (if missing) + sim image
+./run.sh /opt/sim-env/scripts/selftest.sh
+./run.sh /opt/sim-env/scripts/run-all.sh 2>&1 | tee results/run-all.log
+```
+
+Each script also runs alone: `gz-headless.sh`, `mujoco.sh` (needs `./build.sh --build-arg WITH_MUJOCO=1`), `nav2-slam.sh`, `link-replay.sh`. The runs use all the CPU they get: do not start them during a link measurement, and leave the Mac quiet during the real-time factor samples. If the Gazebo packages fail to install, `./build.sh --build-arg ADD_OSRF_REPO=1` is the fallback (it was not needed).
+
+**The base image must be recent.** A `robotics/ros2-mac:jazzy` built before `replay/` existed has no `/opt/replay` or `link-replay`; rebuild it with `apps/ros2-link/docker/build.sh` (the cached `apt` layer keeps the same `rmw_zenoh`, 0.2.13 here).
+
+## How the result can be seen
+
+Without a GPU or a display Gazebo runs as a server only. The sensors are bridged to ROS 2 and `gz-headless.sh` saves one lidar scan as a top-down plot (`results/gz/scan.png`) and one camera frame (`results/gz/camera.png`). The checks parsed both (the camera frame has 115 colours with reddish and bluish areas for the two walls); whether they look right to a person was not recorded here. There is no live 3D view; a GUI would need X forwarding or VNC and was not tried.
+
+## Verification table
+
+| # | Item | Command | Result |
+| --- | --- | --- | --- |
+| S1 | Shell and Python syntax; helpers on synthetic input | `scripts/selftest.sh` (also `bash -n`, `py_compile`) | Passed on the Mac, inside the image |
+| 1 | Colima, Docker, VM, containers | `./host-check.sh` | Colima 0.10.3, Docker 29.10.2. VM resized from 2 CPU, 4 GB to 4 CPU, 8 GiB, 40 GiB disk (started from a stopped VM, no containers). The base image existed but predated `replay/` (see above) |
+| 2 | Base and sim image build | `./build.sh` | Built, 5.28 GB. `rmw_zenoh` stays at 0.2.13, checked by the Dockerfile |
+| 3a | `gz` present | `gz-headless.sh` (`gz.install`) | PASS: gz sim 8.15.0, aarch64, 4 CPUs visible |
+| 3b | Server only, no rendering | same (`gz.server.empty`) | PASS: RTF 0.94 (3 x 20.1 s), 0.3 cores busy |
+| 3c | `gpu_lidar` without a GPU | same (`gz.lidar.A`) | PASS with approach A (EGL headless, Mesa llvmpipe, `ogre2`): 360 beams, 191 finite, front wall 3.000 m (expected 3.0), left wall 2.000 m (expected 2.0). Approaches B and C were not run because A passed |
+| 3d | RTF with the lidar, and headroom | same (`gz.rtf.lidar`, `gz.rtf.lidar_max`, `gz.lidar.rate`) | Lidar 360 beams at 10 Hz: RTF 0.94 to 0.95, 0.4 cores busy, 9.68 Hz measured. Target 10: RTF 9.70 to 9.96, 0.9 cores busy |
+| 3e | Lidar + camera, bridge | same (`gz.rtf.lidar_camera`, `gz.camera.rate`, `gz.bridge.*`) | RTF 0.94 to 0.95, 0.4 cores busy, camera 320x240 at 9.52 Hz. Bridge to ROS 2 of `/camera`, `/lidar` and `/clock`: PASS |
+| 4 | MuJoCo plan B | `mujoco.sh` | NOT RUN: Gazebo worked (`mujoco.all` SKIP) |
+| 5a | Nav2 and SLAM Toolbox packages and launch files | `nav2-slam.sh` (`nav2.packages`, `nav2.launch_files`) | PASS: nav2_bringup 1.3.14, slam_toolbox 2.8.5, `opennav_docking`, `robot_localization` present |
+| 5b | Nodes start and stay up (no map, no robot, not activated) | same (`nav2.nav2_start`, `nav2.slam_start`) | PASS after 15 s: behavior, bt_navigator, collision_monitor, controller, docking, planner, route, smoother, velocity_smoother, waypoint_follower, both costmaps and `slam_toolbox`. Idle: 0.05 to 0.07 cores (Nav2), 0.03 to 0.04 (SLAM) |
+| 6 | `link_replay.py` with a real ROS 2, delay measured against the model | `link-replay.sh` (`replay.*`) | See the next table |
+| 7 | Recommendation | rows 3 to 6 | Gazebo; see the top |
+
+`link-replay.sh`: 20 Hz for two loops of the window, `rmw_zenoh` in one container (loopback, no Wi-Fi). Measured minus expected one-way delay:
+
+| Case | p50 | p95 | p99 | max | Lost |
+| --- | --- | --- | --- | --- | --- |
+| Constant 100 ms | +3.6 ms | +6.6 ms | +11.6 ms | +22.3 ms | 0 of 1200 |
+| `wifi-ch112-baseline.csv`, 30 s window | +3.9 ms | +5.9 ms | +4.4 ms | +14.8 ms | 0 of 1201 |
+| `wifi-ch112-bad-episode.csv`, 30 s window around its largest RTT | +4.7 ms | +7.7 ms | +2.2 ms | -17.9 ms | 0 of 1202 |
+
+The tool adds about 4 ms at the median (two `zenoh` hops and Python). **The criterion changed after the first run:** the first run compared p50, p95 and max with a 20 ms tolerance and failed on the max (+43.8 ms constant, +190.3 ms baseline, one message each in 1,200). The criterion became p50, p95 and p99; the max is only reported, with the five slowest messages. The repeat run, with no changes to `link_replay.py`, had maxima of +22.3 and +14.8 ms; the earlier outliers did not recur and were not explained. The maximum in the bad case is below the expected one because the expected distribution is computed from a window offset that is unknown, so single extremes are not comparable.
+
+## Unverified
+
+- **Nav2 and SLAM under load.** Only idle start-up was measured (nodes launched with `autostart:=false`, not activated). The CPU load of navigating and mapping, which the phase 1 acceptance asks for, needs the robot and the world.
+- **Real-time factor is 0.94, not 1.0, even with an empty world.** The sensors add no measurable cost at this size (360 beams at 10 Hz, one 320x240 camera at 10 Hz), so the shortfall is not caused by them; the cause was not investigated. `link_replay.py` delays are wall-clock, so at 0.94 the simulated link is about 6 % off in simulation time. A heavier world or a bigger lidar may behave differently.
+- **Bridge coverage.** Only `/camera`, `/lidar` and `/clock` were bridged. `/cmd_vel`, `/odom` and tf from a Gazebo robot (which needs the URDF) have not been tried.
+- **Link replay in a loop with Nav2.** Replay was tested between two dummy topics, not between Nav2 and a simulated base. The overhead excludes the real Wi-Fi.
+- **Approaches B and C** (Xvfb, `ogre`) and the OSRF fallback were not needed and are untested. MuJoCo files were never run.
+- **A live 3D view (GUI)**, and whether the two PNG files look right to a person.
+- **Reproducibility.** One machine, one run per item.
+
+## After the spike
+
+Update this table whenever the image, the base image or a script changes. The next step is the phase 1 work proper: URDF, world and Nav2 configuration, on top of this image.

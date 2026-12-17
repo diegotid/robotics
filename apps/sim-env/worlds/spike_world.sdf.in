@@ -1,0 +1,113 @@
+<?xml version="1.0" ?>
+<!--
+  THROWAWAY test world for the environment spike. It is NOT the phase 1 world (corridor, corner,
+  obstacle, threshold): that comes later. Purpose: a known geometry to check the simulated lidar.
+
+  Ground truth seen from the sensor at the origin: wall at x = +3.0 m (range 3.0 m straight ahead)
+  and wall at y = +2.0 m (range 2.0 m at +90 degrees). Everything else is out of range.
+
+  make_world.py fills the placeholders and removes the blocks a variant does not use.
+-->
+<sdf version="1.8">
+  <world name="spike">
+    <physics name="1ms" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>@RTF@</real_time_factor>
+    </physics>
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics"/>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands"/>
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster"/>
+    <!--SENSORS_BEGIN-->
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>@RENDER_ENGINE@</render_engine>
+    </plugin>
+    <!--SENSORS_END-->
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 10 0 0 0</pose>
+      <diffuse>0.9 0.9 0.9 1</diffuse>
+      <direction>-0.5 0.1 -0.9</direction>
+    </light>
+
+    <model name="ground">
+      <static>true</static>
+      <link name="link">
+        <collision name="c"><geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry></collision>
+        <visual name="v">
+          <geometry><plane><normal>0 0 1</normal><size>20 20</size></plane></geometry>
+          <material><ambient>0.6 0.6 0.6 1</ambient><diffuse>0.6 0.6 0.6 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_front">
+      <static>true</static>
+      <pose>3.05 0 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>0.1 6 1</size></box></geometry></collision>
+        <visual name="v">
+          <geometry><box><size>0.1 6 1</size></box></geometry>
+          <material><ambient>0.8 0.2 0.2 1</ambient><diffuse>0.8 0.2 0.2 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wall_left">
+      <static>true</static>
+      <pose>0 2.05 0.5 0 0 0</pose>
+      <link name="link">
+        <collision name="c"><geometry><box><size>6 0.1 1</size></box></geometry></collision>
+        <visual name="v">
+          <geometry><box><size>6 0.1 1</size></box></geometry>
+          <material><ambient>0.2 0.4 0.8 1</ambient><diffuse>0.2 0.4 0.8 1</diffuse></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- Sensor mount: a small dynamic box, so physics has something to do. Ground contact is real. -->
+    <model name="sensor_mount">
+      <pose>0 0 0.1 0 0 0</pose>
+      <link name="link">
+        <inertial><mass>1.0</mass><inertia><ixx>0.01</ixx><iyy>0.01</iyy><izz>0.01</izz></inertia></inertial>
+        <collision name="c"><geometry><box><size>0.2 0.2 0.2</size></box></geometry></collision>
+        <visual name="v"><geometry><box><size>0.2 0.2 0.2</size></box></geometry></visual>
+        <!--LIDAR_BEGIN-->
+        <sensor name="lidar" type="gpu_lidar">
+          <pose>0 0 0.2 0 0 0</pose>
+          <topic>lidar</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <visualize>false</visualize>
+          <gz_frame_id>lidar_link</gz_frame_id>
+          <lidar>
+            <scan>
+              <horizontal>
+                <samples>@LIDAR_SAMPLES@</samples>
+                <resolution>1</resolution>
+                <min_angle>-3.14159</min_angle>
+                <max_angle>3.14159</max_angle>
+              </horizontal>
+              <vertical><samples>1</samples><min_angle>0</min_angle><max_angle>0</max_angle></vertical>
+            </scan>
+            <range><min>0.12</min><max>12.0</max><resolution>0.01</resolution></range>
+          </lidar>
+        </sensor>
+        <!--LIDAR_END-->
+        <!--CAMERA_BEGIN-->
+        <sensor name="camera" type="camera">
+          <pose>0 0 0.2 0 0 0.35</pose>
+          <topic>camera</topic>
+          <update_rate>10</update_rate>
+          <always_on>true</always_on>
+          <camera>
+            <horizontal_fov>1.8</horizontal_fov>
+            <image><width>320</width><height>240</height><format>R8G8B8</format></image>
+            <clip><near>0.1</near><far>20</far></clip>
+          </camera>
+        </sensor>
+        <!--CAMERA_END-->
+      </link>
+    </model>
+  </world>
+</sdf>
