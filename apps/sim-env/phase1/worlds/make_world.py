@@ -7,7 +7,7 @@ world = ET.SubElement(root, 'world', name='corridor')
 ET.SubElement(world, 'physics', name='realtime', type='ignored').append(ET.fromstring(
     '<max_step_size>0.001</max_step_size>'))
 ET.SubElement(world.find('physics'), 'real_time_factor').text = '1'
-for system in ('Physics', 'UserCommands', 'SceneBroadcaster', 'Sensors'):
+for system in ('Physics', 'UserCommands', 'SceneBroadcaster', 'Sensors', 'Contact'):
     filename = {'SceneBroadcaster': 'scene-broadcaster', 'UserCommands': 'user-commands'}.get(system, system.lower())
     plugin = ET.SubElement(world, 'plugin', filename=f'gz-sim-{filename}-system', name=f'gz::sim::systems::{system}')
     if system == 'Sensors':

@@ -11,3 +11,10 @@ assert len(sdf.findall('.//joint')) == 2
 assert sdf.find(".//sensor[@type='gpu_lidar']") is not None
 assert sdf.find(".//plugin[@name='gz::sim::systems::DiffDrive']") is not None
 print(f'PASS URDF/SDF: {mass:.1f} kg; two wheel joints; positive diagonal inertias; lidar and differential drive retained')
+
+plugin = sdf.find(".//plugin[@name='gz::sim::systems::DiffDrive']")
+positions = [float(urdf.find(f"joint[@name='{side}_wheel_joint']/origin").get('xyz').split()[1]) for side in ('left', 'right')]
+radii = [float(urdf.find(f"link[@name='{side}_wheel']/collision/geometry/cylinder").get('radius')) for side in ('left', 'right')]
+widths = [float(urdf.find(f"link[@name='{side}_wheel']/collision/geometry/cylinder").get('length')) for side in ('left', 'right')]
+assert all(abs(r-float(plugin.findtext('wheel_radius'))) < 1e-10 for r in radii)
+print(f"Drive geometry: centre separation={abs(positions[0]-positions[1]):.3f} m; inner edges={abs(positions[0]-positions[1])-sum(widths)/2:.3f} m; plugin effective separation={plugin.findtext('wheel_separation')} m; radii={radii} m")

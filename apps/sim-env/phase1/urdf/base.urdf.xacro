@@ -14,17 +14,26 @@
   <xacro:macro name="wheel" params="side y">
     <xacro:cylinder name="${side}_wheel" mass="0.15" radius="0.05" length="0.02"/>
     <joint name="${side}_wheel_joint" type="continuous"><parent link="base_link"/><child link="${side}_wheel"/><origin xyz="0 ${y} -0.07" rpy="-1.57079632679 0 0"/><axis xyz="0 0 1"/><dynamics damping="0.01" friction="0"/></joint>
-    <gazebo reference="${side}_wheel"><mu1>1.0</mu1><mu2>1.0</mu2></gazebo>
+    <gazebo reference="${side}_wheel">
+      <mu1>1.0</mu1><mu2>1.0</mu2>
+      <sensor name="${side}_contact" type="contact">
+        <topic>/diagnostics/${side}_contacts</topic><update_rate>20</update_rate><always_on>true</always_on>
+        <contact><collision>${side}_wheel_collision</collision></contact>
+      </sensor>
+    </gazebo>
   </xacro:macro>
   <xacro:wheel side="left" y="0.135"/>
   <xacro:wheel side="right" y="-0.135"/>
+  <!-- 5 mm nominal support clearance avoids a rigid four-point chassis
+       bridging the ramp entrance and unloading both drive wheels. These remain
+       simplified low-friction passive supports, not suspended/swivelling casters. -->
   <xacro:macro name="caster" params="name x">
     <link name="${name}">
       <inertial><mass value="0.05"/><inertia ixx="0.000008" ixy="0" ixz="0" iyy="0.000008" iyz="0" izz="0.000008"/></inertial>
       <visual><geometry><sphere radius="0.02"/></geometry></visual>
       <collision><geometry><sphere radius="0.02"/></geometry></collision>
     </link>
-    <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} 0 -0.10"/></joint>
+    <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} 0 -0.095"/></joint>
     <gazebo reference="${name}"><mu1>0.001</mu1><mu2>0.001</mu2></gazebo>
   </xacro:macro>
   <xacro:caster name="front_caster" x="0.09"/>
@@ -43,7 +52,10 @@
     <!-- Ground truth for the teleoperation check; not a navigation input. -->
     <plugin filename="gz-sim-pose-publisher-system" name="gz::sim::systems::PosePublisher"><publish_link_pose>false</publish_link_pose><publish_model_pose>true</publish_model_pose><use_pose_vector_msg>true</use_pose_vector_msg><update_frequency>20</update_frequency></plugin>
     <plugin filename="gz-sim-diff-drive-system" name="gz::sim::systems::DiffDrive">
-      <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint><wheel_separation>0.27</wheel_separation><wheel_radius>0.05</wheel_radius>
+      <!-- Geometric axle centres are 0.270 m apart. Flat-turn measurements give
+           an effective rolling track near the 0.250 m inner tire spacing.
+           This is a contact-dependent calibration, not a geometry correction. -->
+      <left_joint>left_wheel_joint</left_joint><right_joint>right_wheel_joint</right_joint><wheel_separation>0.25</wheel_separation><wheel_radius>0.05</wheel_radius>
       <topic>/cmd_vel</topic><odom_topic>/odom</odom_topic><tf_topic>/tf</tf_topic><frame_id>odom</frame_id><child_frame_id>base_footprint</child_frame_id><odom_publish_frequency>50</odom_publish_frequency>
       <max_linear_velocity>0.3</max_linear_velocity><min_linear_velocity>-0.3</min_linear_velocity><max_angular_velocity>0.8</max_angular_velocity><min_angular_velocity>-0.8</min_angular_velocity><max_linear_acceleration>0.5</max_linear_acceleration><min_linear_acceleration>-0.5</min_linear_acceleration>
     </plugin>

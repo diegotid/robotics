@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$here/results"
+label="${2:-${PHASE1_RUN:-latest}}"
+[[ "$label" =~ ^[a-zA-Z0-9_-]+$ ]] || exit 2
+mkdir -p "$here/results/$label"
 exec docker run --rm --init --network none --shm-size=1g \
-  -v "$here:/phase1:ro" -v "$here/results:/results" \
-  robotics/sim-env:jazzy bash /phase1/scripts/session.sh "${@:-test}"
+  -v "$here:/phase1:ro" -v "$here/results/$label:/results" \
+  robotics/sim-env:jazzy bash /phase1/scripts/session.sh "${1:-test}"
