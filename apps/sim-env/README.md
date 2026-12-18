@@ -71,13 +71,21 @@ Done in a separate session and then re-run on the Mac: URDF of the differential 
 | --- | --- |
 | Model | 4.6 kg, two drive joints, lidar and differential drive retained (`run.sh model`) |
 | Forward / reverse, 0.2 m/s for 2 s | +0.3597 m / -0.3597 m physical during the command (about 0.40 m including braking) |
-| Turn, 0.5 rad/s for 2 s | 1.076 rad physical; wheel odometry 0.994 rad |
+| Turn, 0.5 rad/s for 2 s, first run | 1.076 rad physical; wheel odometry 0.994 rad (7.3 % low, from an effective track of about 0.250 m instead of the 0.270 m between wheel centres) |
+| Yaw after calibrating the track (0.270 to 0.250 m), 36 turns at 0.25 and 0.50 rad/s, both directions, 3 fresh starts | Odometry error 0.011 to 0.096 %; 12 timestamp-aligned turns during the command stayed under 0.262 % (`phase1/results/yaw-final-*`, `yaw-timestamp-check`) |
+| Corridor to corner, timed commands, judged on ground truth | 3 of 3 pass after raising the passive supports 5 mm (they unloaded the drive wheels at the ramp entrance); final pose 15.7 to 16.2 mm from the goal, RTF 0.999 to 1.000 (`phase1/results/route-clearance-*`) |
+| Flat-ground test after the changes | `teleop-final`: 10 of 10 checks, RTF 0.99959 |
+| Command-loss stop (simulated watchdog node between `/cmd_vel_nav` and `/cmd_vel`, timeout 0.5 s) | Zero output 510 to 512 ms after the last valid command; physical stop about 763 to 780 ms and 95 to 97 mm after the loss at 0.15 m/s. Short gaps, an ended command source, invalid commands and resume on valid commands all behaved as designed (`phase1/results/watchdog-1`). Not measured at 0.3 m/s |
+| SLAM Toolbox mapping by teleoperation | Map saved (`results/mapping-1`); SLAM mean 0.077 cores, peak 0.10 cores, RTF 0.996 |
+| Nav2 to the corner goal on that map (AMCL localisation), judged on ground truth | 3 of 3 completed runs `SUCCEEDED`, 111 to 127 mm from the goal, heading error 0.05 to 0.08 rad (`nav-2` to `nav-4`). A first invocation (`nav-1`) failed: the goal was sent before the navigation lifecycle was active and was rejected |
+| Nav2 CPU and real-time factor while navigating | Nav2 mean 0.79 to 0.85 cores (peak 0.93); RTF 0.986 to 0.998, lowest 10 s window 0.982 |
+| Stop in front of the obstacle (Nav2 collision monitor, `StopFront`) | Stopped with 0.230 m of conservative body clearance while forward requests continued; the watchdog did not expire |
 | Explicit zero command, 2 s | 0.0 m drift, 0 m/s |
 | Scan | 360 beams, frame `lidar_link`, left wall 0.600 m, front wall 2.910 m, 10.0 Hz |
 | Real-time factor, 20 s at rest | 0.99999 |
-| Final yaw, physical vs odometry | 1.078 rad vs 1.000 rad: odometry misses about 0.078 rad (4.5°) after a turn; position agrees to millimetres |
+| Final yaw before calibration, physical vs odometry | 1.078 rad vs 1.000 rad (rows above show the corrected values) |
 
-Not established: corridor to corner (the first three attempts failed, see `phase1/README.md`), stop on command loss, proximity stop, delayed link, Nav2 and SLAM. The real-time factor was 0.94 in the spike world and 1.00 here with the same image; the cause of the difference was not investigated.
+The corrections are specific to this model: the 0.250 m track is empirical for these rigid cylinders and this contact solver (not a hardware dimension), the 5 mm support clearance is a synthetic mounting assumption, and the runs are deterministic, so they say nothing about the repeatability of a real robot. About 16 mm of position disagreement between odometry and ground truth remains on the route and was not apportioned between pitch and slip. Not established: delayed or lossy link between Nav2 and the base, injected noise and slip, mapping and navigation running together (Nav2 was measured with AMCL on a saved map, SLAM only while mapping, so the two CPU figures must not be simply added), a longer or different route, and any hardware behaviour. Nav2 startup is not yet reliable on the first goal (`nav-1`). The real-time factor was 0.94 in the spike world and 1.00 here with the same image; the cause of the difference was not investigated.
 
 ## Unverified
 
