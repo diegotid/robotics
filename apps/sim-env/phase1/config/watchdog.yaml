@@ -1,0 +1,7 @@
+command_watchdog:
+  ros__parameters:
+    use_sim_time: true
+    timeout_s: 0.5
+    publish_hz: 20.0
+    max_linear_m_s: 0.3
+    max_angular_rad_s: 0.8

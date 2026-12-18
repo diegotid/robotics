@@ -1,0 +1,123 @@
+"""NavigateToPose evaluation and a persistent-command obstacle-stop test."""
+import json
+import math
+import sys
+import time
+
+import experiment_support as e
+import rclpy
+from rclpy.action import ActionClient
+from nav2_msgs.action import NavigateToPose
+from nav2_msgs.msg import CollisionMonitorState
+from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
+from action_msgs.msg import GoalStatus
+from lifecycle_msgs.srv import GetState
+from test_support import snapshot, truth
+
+mode = sys.argv[1]
+report = {'pass': True, 'mode': mode}
+localization = []
+collision = []
+subs = [e.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', lambda m: localization.append(m), 10),
+    e.node.create_subscription(CollisionMonitorState, '/collision_monitor_state',
+        lambda m: collision.append({'wall_s': time.monotonic(), 'action_type': m.action_type,
+                                    'polygon_name': m.polygon_name}), 10)]
+raw = e.node.create_publisher(Twist, '/cmd_vel_raw', 1)
+action = ActionClient(e.node, NavigateToPose, '/navigate_to_pose')
+handle = None
+
+
+def wait_until(predicate, seconds, description):
+    end = time.monotonic()+seconds
+    while not predicate():
+        if time.monotonic() > end:
+            raise AssertionError('Timeout: '+description)
+        e.pump(.05)
+
+
+try:
+    e.begin()
+    wait_until(lambda: action.server_is_ready() and bool(localization) and ('map', 'odom') in e.base.transforms,
+               45, 'Nav2 action server, AMCL pose and map->odom')
+    # An action server is discoverable before its lifecycle node is active.
+    for name in ('bt_navigator', 'collision_monitor'):
+        state = e.node.create_client(GetState, '/'+name+'/get_state')
+        wait_until(state.service_is_ready, 20, name+' state service')
+        deadline = time.monotonic()+30
+        while True:
+            request_state = state.call_async(GetState.Request())
+            wait_until(request_state.done, 5, name+' state reply')
+            if request_state.result().current_state.id == 3:
+                break
+            assert time.monotonic() < deadline, name+' did not activate'
+            e.pump(.2)
+    publishers = e.node.get_publishers_info_by_topic('/cmd_vel')
+    report['base_command_publishers'] = [p.node_name for p in publishers]
+    assert report['base_command_publishers'] == ['command_watchdog'], report['base_command_publishers']
+    goal = NavigateToPose.Goal()
+    goal.pose.header.frame_id = 'map'
+    goal.pose.header.stamp = e.latest['clock'].clock
+    goal.pose.pose.position.x, goal.pose.pose.position.y = 2.12, 1.0
+    goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(math.pi/4), math.cos(math.pi/4)
+    report['navigation_wall_start_s'] = time.monotonic()
+    request = action.send_goal_async(goal)
+    wait_until(request.done, 10, 'goal acceptance')
+    handle = request.result()
+    assert handle.accepted, 'NavigateToPose goal rejected'
+    result = handle.get_result_async()
+    wait_until(result.done, 120, 'NavigateToPose result')
+    report['action_status'] = result.result().status
+    report['navigation_wall_end_s'] = time.monotonic()
+    e.pump(2)
+    end = snapshot()
+    report['arrival'] = end
+    p = end['truth']
+    report['goal_distance_m'] = math.dist(p[:2], (2.12, 1.0))
+    report['goal_heading_error_rad'] = math.remainder(p[2]-math.pi/2, 2*math.pi)
+    print('ARRIVAL '+json.dumps({k:report[k] for k in ('action_status', 'arrival', 'goal_distance_m', 'goal_heading_error_rad')}), flush=True)
+    assert report['action_status'] == GoalStatus.STATUS_SUCCEEDED, 'NavigateToPose did not succeed'
+    assert report['goal_distance_m'] < .20 and abs(report['goal_heading_error_rad']) < .15, 'Physical arrival failed'
+    if mode == 'obstacle':
+        # Same static obstacle at (2.1, 2.0), south face y=1.825. Continually
+        # request forward velocity upstream of the smoother and collision monitor.
+        # This distinguishes a proximity stop from goal completion or watchdog loss.
+        report['obstacle_wall_start_s'] = time.monotonic()
+        before = truth()
+        index = len(e.trace)
+        stop_index = len(collision)
+        finish_wall = time.monotonic()+10
+        next_pub = time.monotonic()
+        while time.monotonic() < finish_wall:
+            if time.monotonic() >= next_pub:
+                msg = Twist()
+                msg.linear.x = .10
+                raw.publish(msg)
+                next_pub += .05
+            e.pump(.005)
+        p = truth()
+        recent = [r for r in e.trace[index:] if r['wall_s'] > time.monotonic()-1.0]
+        drift = max(math.dist(p[:2], r['truth'][:2]) for r in recent)
+        monitor_events = collision[stop_index:]
+        report['obstacle'] = {'before': before, 'stopped_truth': p,
+            'center_to_south_face_m': 1.825-p[1],
+            'conservative_body_clearance_m': 1.825-p[1]-.17,
+            'final_one_second_drift_m': drift, 'collision_states': monitor_events,
+            'watchdog_expired_at_stop': e.statuses[-1]['expired']}
+        print('OBSTACLE '+json.dumps(report['obstacle']), flush=True)
+        assert math.dist(before[:2], p[:2]) > .1, 'No approach motion'
+        assert monitor_events and any(v['action_type'] == 1 for v in monitor_events), 'No collision-monitor STOP state'
+        assert .05 < report['obstacle']['conservative_body_clearance_m'] < .4, 'Unsafe or unexplained obstacle stop distance'
+        assert drift < .002 and not e.statuses[-1]['expired'], 'Did not hold still under continued valid commands'
+        report['obstacle_wall_end_s'] = time.monotonic()
+        raw.publish(Twist())
+        e.pump(1)
+except Exception as exc:
+    report['pass'] = False
+    report['error'] = str(exc)
+    print('FAIL '+str(exc), flush=True)
+    if handle is not None:
+        handle.cancel_goal_async()
+finally:
+    raw.publish(Twist())
+    e.finish(report, mode)
+raise SystemExit(0 if report['pass'] else 1)

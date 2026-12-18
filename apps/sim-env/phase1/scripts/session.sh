@@ -23,7 +23,22 @@ fi
 ZENOH_CONFIG_OVERRIDE='listen/endpoints=["tcp/127.0.0.1:7447"]' ros2 run rmw_zenoh_cpp rmw_zenohd > /results/router.log 2>&1 & pids+=("$!")
 ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=/phase1/config/bridge.yaml > /results/bridge.log 2>&1 & pids+=("$!")
 ros2 run robot_state_publisher robot_state_publisher /results/base.urdf --ros-args -p use_sim_time:=true > /results/state-publisher.log 2>&1 & pids+=("$!")
+if [[ "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle ]]; then
+  python3 /phase1/scripts/command_watchdog.py --ros-args --params-file /phase1/config/watchdog.yaml > /results/watchdog-node.log 2>&1 & pids+=("$!")
+fi
+if [[ "$1" == mapping || "$1" == navigate || "$1" == obstacle ]]; then
+  python3 /phase1/scripts/resource_monitor.py > /results/resource-monitor.log 2>&1 & pids+=("$!")
+fi
+if [[ "$1" == mapping ]]; then
+  ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:=/phase1/config/slam.yaml > /results/slam.log 2>&1 & pids+=("$!")
+fi
+if [[ "$1" == navigate || "$1" == obstacle ]]; then
+  ros2 launch /phase1/scripts/navigation.launch.py > /results/navigation.log 2>&1 & pids+=("$!")
+fi
 case "$1" in
+  navigate|obstacle) python3 /phase1/scripts/navigation_test.py "$1" ;;
+  mapping) python3 /phase1/scripts/mapping_test.py ;;
+  watchdog) python3 /phase1/scripts/watchdog_test.py ;;
   test) python3 /phase1/scripts/teleop_test.py ;;
   yaw|route) python3 /phase1/scripts/motion_test.py "$1" ;;
   *) echo "Unknown mode: $1" >&2; exit 2 ;;

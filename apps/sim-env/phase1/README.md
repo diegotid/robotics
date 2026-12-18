@@ -3,7 +3,9 @@
 Differential-base URDF, a synthetic corridor leading to a play corner, and a
 directional `ros_gz_bridge` with a scripted teleoperation check. Runs offline in
 the existing `robotics/sim-env:jazzy` image. No image changes or package downloads
-were needed. No Nav2, SLAM, link replay or watchdog is started here.
+were needed. The original `test`, `yaw` and `route` modes do not start Nav2,
+SLAM or a watchdog. The 19 December follow-up below adds separate watchdog,
+mapping and navigation modes. Link replay remains outside the completed work.
 
 ## Model assumptions
 
@@ -139,6 +141,20 @@ stopping, delayed links, Nav2 and SLAM are outside this first part and unverifie
 The drive plugin is not a watchdog. No GUI or manual visual inspection was run.
 Gazebo warns that `gz_frame_id` is an extension; the measured ROS scan frame was
 `lidar_link`. The state publisher also warns about its legacy URDF file argument.
+
+## Viewing a recorded run
+
+`scripts/viz_route.py` turns the `trace.json` and `corridor.sdf` of a run into one HTML file with a
+top-down replay (physical path solid, odometry path dashed, time slider, speed control). It draws the
+recorded poses; it is not a Gazebo rendering, and pitch and lidar are shown only as numbers or not at all.
+
+```sh
+python3 apps/sim-env/phase1/scripts/viz_route.py apps/sim-env/phase1/results/route-clearance-1
+open apps/sim-env/phase1/results/route-clearance-1/route.html
+```
+
+Checked on `route-clearance-1`: the file generates, the script parses (`node --check`) and the page
+renders and animates in a preview; it was not opened in Safari.
 
 ## Odometry and route diagnosis, 18 December 2026
 
@@ -339,3 +355,247 @@ the reused image ID was checked and matches the original value above.
   remains unverified; no accelerated physics was used here.
 - GUI/manual observation and cross-machine reproducibility. These are automated,
   synthetic measurements on one machine, with deterministic repetitions.
+
+## Watchdog, mapping and navigation, 19 December 2026
+
+This follow-up leaves the calibrated URDF, world, bridge configuration and
+established timed route unchanged. `colima status` was checked first and Colima
+was running; it was not restarted. The existing offline image was reused without
+package downloads or installed-file edits. The earlier unverified lists above
+are historical; this section records what this follow-up actually establishes.
+
+### Step 1: simulated microcontroller watchdog
+
+`command_watchdog.py` owns `/cmd_vel`. It accepts planar, finite `Twist` commands
+on `/cmd_vel_nav` within the existing base limits (0.3 m/s, 0.8 rad/s). Nonfinite,
+nonplanar or over-limit messages immediately clear the stored command and send
+zero; they cannot refresh or re-arm the watchdog. A fresh valid message can re-arm
+it, as explicitly requested for this simulation. This is not a latched e-stop.
+
+`config/watchdog.yaml` sets `timeout_s: 0.5` and `publish_hz: 20.0`; both are
+startup parameters. Expiry uses `time.monotonic()` and a ROS steady-clock timer,
+even with `use_sim_time: true`. It starts at zero, checks every 50 ms, and keeps
+publishing zeros after expiry until valid commands return. Input/output QoS is
+reliable, volatile, depth 1. `/watchdog/status` records receipt/expiry wall times.
+The topology is compatible with a future replay node upstream of `/cmd_vel_nav`;
+no replay node was launched and no link delay or noise was added.
+
+`watchdog-1` passed 20/20 checks on ground truth. Commands were sent at 20 Hz
+**wall time**, using 0.15 m/s forward/reverse before the threshold. The robot moved under commands in all three cases. In both long-gap cases it
+held still after expiry, rejected NaN, nonplanar and 0.31 m/s commands, and resumed
+only with a fresh valid command.
+
+| Test | Command gap | Watchdog zero after last valid receipt | Physical stop after last source publication | Ground-truth distance after last source publication |
+| --- | --- | --- | --- | --- |
+| Short gap | 0.250 s intentional silence; 0.30014 s between receipts | No expiry | Continued moving through the gap | Not a stopping test |
+| Long gap | 1.600 s silence | 0.51232 s | 0.76268 s | 0.09706 m |
+| Source ends | 2.000 s silence | 0.51004 s | 0.77968 s | 0.09461 m |
+
+Physical stopping is defined as <0.005 m/s over a 0.20 s ground-truth interval,
+with subsequent displacement <0.002 m for the remainder of the gap. It was
+followed by another 1 s hold, invalid-command traffic and a valid-command resume
+check. Pose samples arrive at 20 Hz, so physical timing is resolved to about
+50 ms and distances to about 7.5 mm at this speed; these are not exact
+instantaneous braking measurements. The expected distance is
+`v * timeout + v² / (2 * deceleration) = 0.15 * 0.5 + 0.15² / (2 * 0.5)`
+= 0.0975 m at unit RTF, plus timer/transport/sampling effects; the measured
+RTF introduces another roughly 1% difference. Observed expiry overshoot
+(10–12 ms) is below the 50 ms timer period. Watchdog-test RTF was 0.98942;
+its complete 10 s window was 0.99259.
+
+### Step 2a: SLAM mapping and saved map
+
+The installed `nav2_bringup/params/nav2_params.yaml` and SLAM Toolbox async
+mapper defaults were read first. `scripts/make_navigation_config.py` derives
+`config/nav2.yaml` and `config/slam.yaml`; each file records the SHA256 of its
+installed source. Installed files are never edited. These local YAML files are
+used at runtime; regeneration is optional when deliberately updating defaults.
+
+Mapping runs SLAM Toolbox's `online_async_launch.py`, with `use_sim_time:=true`,
+`odom`, `base_footprint`, `map` and `/scan`; the existing TF chain supplies
+`base_link` and `lidar_link`. A scripted operator replay follows the established
+10.6 s straight, π s left turn and 5 s straight route, with the original stop
+segments and simulation-time durations, publishing commands every 50 ms of wall
+time through the watchdog. Ground truth only judges the result; it is not fed
+to SLAM or command generation.
+
+`mapping-1` passed: final physical pose (2.13497, 1.00554) m, yaw 1.57424 rad,
+15.96 mm from the corner goal. `nav2_map_server map_saver_cli` saved
+`results/mapping-1/map.yaml` and `map.pgm`: 81 × 63 cells, 0.05 m resolution,
+3,109 known cells. The YAML references `map.pgm` relatively and later containers
+mount this directory read-only at `/map`. SLAM mean CPU was **0.07693 cores**,
+peak one-second CPU 0.09991 cores, over 20.018 s of mapping motion. Nav2 was not
+running during mapping (the map-saver CLI runs only afterwards).
+
+Mapping's full measured RTF was **0.99639**; its 10 s windows were 0.99646 and
+0.99899. No measured RTF crossed the 0.95 stop threshold.
+
+### Step 2b: NavigateToPose on the saved map
+
+`scripts/navigation.launch.py` starts noncomposed AMCL/map server, planner,
+controller, smoother, behavior server, BT navigator, velocity smoother, collision
+monitor and lifecycle manager. All use simulation time and the existing topics
+and frames, adding only `map -> odom` through AMCL. AMCL is initialized at the
+known synthetic spawn pose (0, 0, 0), not from ground truth. SLAM is not running
+during saved-map navigation; its CPU is measured separately during mapping.
+
+The local configuration starts from installed defaults. Changes include the
+0.17 m conservative base radius, 0.10 m/rad goal tolerances, existing 0.2 m/s
+and 0.5 rad/s operating limits, and a deterministic Regulated Pure Pursuit
+controller in place of default MPPI sampling. No simulated sensor/odometry noise
+is injected. Recovery/planning use the installed BT behavior. Docking, route
+graphs and waypoint following are not launched.
+
+The command chain is:
+
+```text
+Nav2 controller/behaviors -> /cmd_vel_raw
+  -> velocity smoother -> /cmd_vel_smoothed
+  -> collision monitor -> /cmd_vel_nav
+  -> wall-time watchdog -> /cmd_vel -> existing Gazebo bridge/base
+```
+
+The test verifies that `command_watchdog` is the only publisher of `/cmd_vel`.
+Every trial starts a fresh simulator at the existing spawn pose and uses the
+same saved map and parameter files. It sends `NavigateToPose` for map pose
+(2.12, 1.00, π/2), waits for a successful action result, lets braking settle for
+2 s, and independently requires ground-truth goal distance <0.20 m and heading
+error <0.15 rad. No ground-truth feedback steers Nav2.
+
+| Trial | Action result | Ground-truth final (x, y) m | Physical yaw rad | Physical goal error m | Heading error rad | Nav2 mean cores | Peak 1 s cores | Full measured RTF | Minimum 10 s RTF |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `nav-2` | SUCCEEDED | (2.06547, 0.88977) | 1.65552 | 0.12298 | 0.08473 | 0.85137 | 0.92869 | 0.98616 | 0.98217 |
+| `nav-3` | SUCCEEDED | (2.05659, 0.89048) | 1.61659 | 0.12655 | 0.04580 | 0.79275 | 0.84868 | 0.99764 | 0.99679 |
+| `nav-4` | SUCCEEDED | (2.06107, 0.90555) | 1.64535 | 0.11132 | 0.07455 | 0.78981 | 0.83801 | 0.99800 | 0.99749 |
+
+**3/3 completed navigation trials passed on ground truth**, with the same
+configuration. Their physical arrival spread is 0.111–0.127 m from the goal;
+this is less precise than the timed route, and is reported rather than hidden
+by tightening the goal tolerance or retuning the base. Goal tolerances and
+localization/map error are both relevant; their contributions were not separated.
+
+One earlier launch attempt (`nav-1`) discovered the action server before its
+lifecycle activation finished, so the goal was rejected without route motion.
+The test was corrected to wait for active BT navigator and collision monitor
+states and to stamp goals with `/clock`. `nav-1` is an additional failed setup
+attempt, not one of the three completed trials; its brief measured RTF was
+0.98857 and is not a long-window performance estimate. No base parameter was
+changed. The mapping and watchdog approaches passed on their first attempts.
+
+### Step 2c: stop before the existing obstacle
+
+`obstacle-1` first navigated to the same corner goal on the saved map (an
+additional setup navigation, outside the three-trial success count). It then
+sent 0.10 m/s forward commands at 20 Hz wall time on `/cmd_vel_raw` for 10 s,
+upstream of Nav2's velocity smoother and collision monitor. This is an explicit
+proximity-stop test under persistent requests, not a goal placed inside the
+known obstacle or a watchdog timeout. The obstacle was not moved or replaced.
+
+The `StopFront` polygon extends 0.40 m forward and ±0.19 m sideways from
+`base_footprint`, requiring three scan points. Its 0.5 s scan-source timeout
+also requests a stop on stale scans, but that failure mode was not injected.
+The collision monitor continues sending zeros for up to 60 s after a stop;
+the watchdog continues enforcing its own wall-time timeout independently.
+
+| Obstacle-stop measurement | Result |
+| --- | --- |
+| Physical pose before approach | (2.05867, 0.88802) m, yaw 1.61573 rad |
+| Physical stopped pose | (2.03452, 1.42511) m, yaw 1.61573 rad |
+| Centre to obstacle south face (y=1.825 m) | **0.39989 m** |
+| Conservative body clearance using 0.17 m radius | **0.22989 m** |
+| Final one-second physical drift under continued requests | **0 m measured** |
+| Collision monitor state | `STOP`, polygon `StopFront` |
+| Watchdog expired at the stop | **False**; valid zero commands were arriving |
+| Full measured RTF / minimum 10 s RTF | **0.99763 / 0.99707** |
+| Nav2 CPU during approach/hold | Mean **0.78426 cores**, peak 1 s **0.80891 cores**, 9.015 s sampled |
+
+The clearance is to the existing obstacle's planar face, derived from its known
+synthetic box geometry and ground-truth robot pose. The 0.17 m footprint is a
+conservative bound, not a measured physical bumper location. Stopping while
+valid forward requests continue, with an explicit collision-monitor STOP and an
+unexpired watchdog, distinguishes this result from command-loss stopping.
+
+### CPU, real-time measurement and artifacts
+
+`resource_monitor.py` samples Linux `/proc/<pid>/stat` user+system CPU every
+second, identifies processes by executable path and PID/start time, and reports
+**cores = CPU seconds / wall seconds**: one core is 100%, not 100% of the VM.
+Nav2 includes AMCL, map server, controller, planner, behavior server, BT navigator,
+smoother, velocity smoother, collision monitor and lifecycle manager. SLAM is
+`async_slam_toolbox_node`. Gazebo, bridge, router, watchdog, launch interpreters,
+state publisher and test/monitor Python processes are excluded from these two
+component totals; they still contribute to the measured RTF.
+
+`summarize_experiment.py` averages complete one-second samples inside the active
+`NavigateToPose` interval, or between the first and last nonzero mapping outputs.
+It reports the sampled duration and executable set so idle load and startup are
+not silently used as navigation load. The three Nav2 trial windows contain about
+17.03 s each. SLAM was active only during mapping, and AMCL was used for later
+localization; **simultaneous SLAM + autonomous navigation CPU was not measured**.
+The optional map-saver CLI runs after mapping motion and is excluded from that
+SLAM-motion interval.
+
+RTF uses bridged `/clock` elapsed time divided by `time.monotonic()` elapsed
+wall time. Measurements begin after topic readiness and 2 s settling, and include
+remaining lifecycle readiness, commands, settling and map saving as applicable.
+The test checks each complete **10 s wall-time window** and its whole-run average.
+A value <0.95 writes `RTF_STOP`, sends zero, fails the run and is a stop condition
+before proceeding. No completed run or complete 10 s window fell below 0.95;
+the lowest complete window was 0.98217 in `nav-2`. Sub-10-second dips and startup
+before the measurement window are not established by this measurement.
+
+Commands actually run from the repository root (the numbered test labels
+preserve all attempts, including the rejected initial goal):
+
+```sh
+colima status
+# Installed default YAML and launch files were also read in --network none containers.
+bash apps/sim-env/phase1/run.sh watchdog watchdog-1
+docker run --rm --network none \
+  -v "$PWD/apps/sim-env/phase1:/phase1" robotics/sim-env:jazzy \
+  python3 /phase1/scripts/make_navigation_config.py
+bash apps/sim-env/phase1/run.sh mapping mapping-1
+bash apps/sim-env/phase1/run.sh navigate nav-1 mapping-1  # rejected before activation
+bash apps/sim-env/phase1/run.sh navigate nav-2 mapping-1
+bash apps/sim-env/phase1/run.sh navigate nav-3 mapping-1
+bash apps/sim-env/phase1/run.sh navigate nav-4 mapping-1
+bash apps/sim-env/phase1/run.sh obstacle obstacle-1 mapping-1
+python3 apps/sim-env/phase1/scripts/summarize_experiment.py apps/sim-env/phase1/results/mapping-1
+python3 apps/sim-env/phase1/scripts/summarize_experiment.py apps/sim-env/phase1/results/nav-2
+python3 apps/sim-env/phase1/scripts/summarize_experiment.py apps/sim-env/phase1/results/nav-3
+python3 apps/sim-env/phase1/scripts/summarize_experiment.py apps/sim-env/phase1/results/nav-4
+python3 apps/sim-env/phase1/scripts/summarize_experiment.py apps/sim-env/phase1/results/obstacle-1
+bash -n apps/sim-env/phase1/run.sh apps/sim-env/phase1/scripts/session.sh
+git diff --check
+git status --short
+```
+
+Python AST parsing of every phase1 script was also run successfully. All tests
+use `--network none`. Reports, command/expiry records, ground-truth traces,
+per-process CPU samples, logs and the saved map remain under ignored
+`results/<label>/`; nothing under results was staged. The image ID remains
+`sha256:52e95701be7a1dd31e6917d550b330ea120ba6caa1b775d355f70ce8bf674616`.
+All experiment containers exited. No commits or pushes were made; pre-existing
+changes outside this task and `audio_check.py` were left alone.
+
+### Remaining unverified after step 2
+
+- Link replay, synthetic delays, jitter, drops and injected sensor/odometry noise.
+  None was started or added. The delayed-link part of full Phase 1 acceptance
+  therefore remains open; this follow-up stops after the requested step 2.
+- Hardware watchdog/e-stop/bumper/edge behavior, watchdog-process failure, clock
+  pause/reset injection and deadline guarantees under CPU starvation. This is a
+  ROS process simulating a local microcontroller, not a hardware safety proof.
+- Headerless `Twist` age before receipt: the watchdog checks valid receipt age,
+  not queued-command creation age. Delayed/stale-message behavior needs the
+  separate link tests; parameter changes while a node is running were not tested.
+- Dynamic obstacle insertion, scan-source loss, map/localization failure and
+  blocked-goal recovery. The obstacle test uses a static box and persistent
+  upstream teleoperation after navigation, not an unreachable autonomous goal.
+- Combined SLAM mapping while autonomously navigating, cross-machine CPU
+  comparisons, longer runs and sustained performance under additional loads.
+  These Mac/Colima CPU figures cannot be substituted for Pi/Jetson measurements.
+- Map metric accuracy, localization-error decomposition and GUI/manual inspection.
+  Three successful physical arrivals do not establish precision beyond the
+  stated 0.20 m / 0.15 rad criterion or general route reliability. The existing
+  physical-pitch versus planar-TF/contact-model limitations remain unchanged.
