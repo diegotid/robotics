@@ -99,6 +99,7 @@ Run `pi/wifi-snapshot.sh` on the Pi before and after each run and keep the outpu
 | --- | --- |
 | [`replay/traces/wifi-ch112-baseline.csv`](replay/traces/wifi-ch112-baseline.csv) | 5 minutes of the normal behaviour of the 1-hour run (AWDL held down, router on channel 112): p95 28 ms, max 112 ms |
 | [`replay/traces/wifi-ch112-bad-episode.csv`](replay/traces/wifi-ch112-bad-episode.csv) | 400 s that contain the degraded period of the same run: stalls up to 549 ms |
+| [`replay/traces/wifi-ch112-2s-stall.csv`](replay/traces/wifi-ch112-2s-stall.csv) | 180 s around the worst stall of a second 1-hour run: about 2 s without an echo, 13 round trips lost, the Pi saw a 943 ms hole in the arrivals |
 
 ```sh
 # Inside the container (probe and link-replay are on the PATH), one instance per direction.
