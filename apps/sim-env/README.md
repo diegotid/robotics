@@ -63,11 +63,27 @@ Without a GPU or a display Gazebo runs as a server only. The sensors are bridged
 
 The tool adds about 4 ms at the median (two `zenoh` hops and Python). **The criterion changed after the first run:** the first run compared p50, p95 and max with a 20 ms tolerance and failed on the max (+43.8 ms constant, +190.3 ms baseline, one message each in 1,200). The criterion became p50, p95 and p99; the max is only reported, with the five slowest messages. The repeat run, with no changes to `link_replay.py`, had maxima of +22.3 and +14.8 ms; the earlier outliers did not recur and were not explained. The maximum in the bad case is below the expected one because the expected distribution is computed from a window offset that is unknown, so single extremes are not comparable.
 
+## Phase 1, first part
+
+Done in a separate session and then re-run on the Mac: URDF of the differential base, a corridor world and a directional `ros_gz_bridge` with a scripted teleoperation check, in [`phase1/`](phase1/README.md). Run on 18 December 2026 with `bash phase1/run.sh model`, `world` and `test` (`model` and `world` printed PASS and `world` exited 0; for `test`, `results/teleop.json` was read and reports 10 of 10 checks passed with `"pass": true`). These are synthetic values, not hardware parameters.
+
+| Item | Result |
+| --- | --- |
+| Model | 4.6 kg, two drive joints, lidar and differential drive retained (`run.sh model`) |
+| Forward / reverse, 0.2 m/s for 2 s | +0.3597 m / -0.3597 m physical during the command (about 0.40 m including braking) |
+| Turn, 0.5 rad/s for 2 s | 1.076 rad physical; wheel odometry 0.994 rad |
+| Explicit zero command, 2 s | 0.0 m drift, 0 m/s |
+| Scan | 360 beams, frame `lidar_link`, left wall 0.600 m, front wall 2.910 m, 10.0 Hz |
+| Real-time factor, 20 s at rest | 0.99999 |
+| Final yaw, physical vs odometry | 1.078 rad vs 1.000 rad: odometry misses about 0.078 rad (4.5°) after a turn; position agrees to millimetres |
+
+Not established: corridor to corner (the first three attempts failed, see `phase1/README.md`), stop on command loss, proximity stop, delayed link, Nav2 and SLAM. The real-time factor was 0.94 in the spike world and 1.00 here with the same image; the cause of the difference was not investigated.
+
 ## Unverified
 
 - **Nav2 and SLAM under load.** Only idle start-up was measured (nodes launched with `autostart:=false`, not activated). The CPU load of navigating and mapping, which the phase 1 acceptance asks for, needs the robot and the world.
 - **Real-time factor is 0.94, not 1.0, even with an empty world.** The sensors add no measurable cost at this size (360 beams at 10 Hz, one 320x240 camera at 10 Hz), so the shortfall is not caused by them; the cause was not investigated. `link_replay.py` delays are wall-clock, so at 0.94 the simulated link is about 6 % off in simulation time. A heavier world or a bigger lidar may behave differently.
-- **Bridge coverage.** Only `/camera`, `/lidar` and `/clock` were bridged. `/cmd_vel`, `/odom` and tf from a Gazebo robot (which needs the URDF) have not been tried.
+- **Bridge coverage.** In the spike only `/camera`, `/lidar` and `/clock` were bridged; `/cmd_vel`, `/odom`, tf and joint states were done later in `phase1/` (see the section above).
 - **Link replay in a loop with Nav2.** Replay was tested between two dummy topics, not between Nav2 and a simulated base. The overhead excludes the real Wi-Fi.
 - **Approaches B and C** (Xvfb, `ogre`) and the OSRF fallback were not needed and are untested. MuJoCo files were never run.
 - **A live 3D view (GUI)**, and whether the two PNG files look right to a person.
