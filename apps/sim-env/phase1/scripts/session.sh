@@ -11,6 +11,7 @@ check_urdf /results/base.urdf | tee /results/urdf-check.log
 gz sdf -p /results/base.urdf > /results/base.sdf
 python3 /phase1/scripts/validate_model.py
 [[ "$1" == model ]] && exit 0
+python3 /phase1/scripts/prepare_experiment.py
 python3 /phase1/worlds/make_world.py
 gz sdf -k /results/corridor.sdf | tee /results/world-check.log
 gz sim -s -r --headless-rendering /results/corridor.sdf > /results/gazebo.log 2>&1 & pids+=("$!")
@@ -21,8 +22,21 @@ if [[ "$1" == world ]]; then
   exit 0
 fi
 ZENOH_CONFIG_OVERRIDE='listen/endpoints=["tcp/127.0.0.1:7447"]' ros2 run rmw_zenoh_cpp rmw_zenohd > /results/router.log 2>&1 & pids+=("$!")
-ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=/phase1/config/bridge.yaml > /results/bridge.log 2>&1 & pids+=("$!")
-ros2 run robot_state_publisher robot_state_publisher /results/base.urdf --ros-args -p use_sim_time:=true > /results/state-publisher.log 2>&1 & pids+=("$!")
+ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=/results/bridge.yaml > /results/bridge.log 2>&1 & pids+=("$!")
+linked=$(python3 -c 'import json; print(int(json.load(open("/results/experiment.json"))["link"]))')
+rsp_remaps=()
+if [[ "$linked" == 1 ]]; then
+  rsp_remaps=(-r /tf:=/robot/raw/tf -r /tf_static:=/robot/raw/tf_static)
+fi
+ros2 run robot_state_publisher robot_state_publisher /results/base.urdf --ros-args -p use_sim_time:=true "${rsp_remaps[@]}" > /results/state-publisher.log 2>&1 & pids+=("$!")
+if [[ "$linked" == 1 ]]; then
+  python3 /phase1/scripts/link_io.py host > /results/host-io.log 2>&1 & pids+=("$!")
+  python3 /phase1/scripts/link_io.py robot > /results/robot-io.log 2>&1 & pids+=("$!")
+  python3 /phase1/scripts/link_supervisor.py > /results/link-supervisor.log 2>&1 & pids+=("$!")
+fi
+if [[ "${PHASE1_PROFILE:-clean}" != clean ]]; then
+  python3 /phase1/scripts/sensor_adapter.py > /results/sensor-adapter.log 2>&1 & pids+=("$!")
+fi
 if [[ "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle ]]; then
   python3 /phase1/scripts/command_watchdog.py --ros-args --params-file /phase1/config/watchdog.yaml > /results/watchdog-node.log 2>&1 & pids+=("$!")
 fi

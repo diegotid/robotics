@@ -1,0 +1,9 @@
+{
+  "lidar_stddev_m": 0.01,
+  "odom_linear_scale": 1.01,
+  "odom_yaw_scale": 1.02,
+  "slip_longitudinal": 0.01,
+  "slip_lateral": 0.02,
+  "wheel_normal_force_n": 20.0,
+  "assumptions": "Synthetic sensitivity assumptions, not vendor specifications: 10 mm indoor range standard deviation for the LD19/D500 class; 1 percent rolling-radius and 2 percent effective-track uncertainty for 100 mm rubber wheels/encoder gearmotors; small normalized compliance on hard indoor flooring. Nominal wheel load rounded to 20 N from a 4.6 kg twin-wheel base."
+}

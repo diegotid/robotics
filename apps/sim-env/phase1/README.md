@@ -599,3 +599,359 @@ changes outside this task and `audio_check.py` were left alone.
   Three successful physical arrivals do not establish precision beyond the
   stated 0.20 m / 0.15 rad criterion or general route reliability. The existing
   physical-pitch versus planar-TF/contact-model limitations remain unchanged.
+
+## Startup, optional imperfections and link matrix, 19 December 2026
+
+This follow-up preserves the nominal URDF, world, calibrated track/radius,
+watchdog parameters, saved `mapping-1` map and Nav2/AMCL tuning. Colima was checked
+first and was running; it was not restarted. Runtime variants live only in each
+ignored results directory. `run.sh` defaults to profile `clean`; optional
+profiles are in `config/experiments.json`, with their values in
+`config/imperfections.json`. All runtime containers still use `--network none`.
+The earlier unverified lists describe their respective earlier sessions.
+
+### Step 1: startup readiness
+
+The test now queries **every managed lifecycle node**, requiring active state in
+two complete polls, rather than treating an advertised action server as ready.
+It records those state replies before submitting the first goal. Later split-link
+bringup also checks `/lifecycle_manager_navigation/is_active` so active node
+states alone cannot hide a failed bond handshake. Goals use `/clock` timestamps.
+
+A running shell encountered a cleanup parse error while its source launcher was
+being edited during test development. The navigation result itself had completed;
+that artifact is retained. The runner now copies the launcher to its own results
+directory before executing it, so subsequent edits cannot alter a running shell.
+An additional confirmation completed with exit 0. No rejected first goal occurred
+in the five completed startup trials tabulated below. An additional early attempt
+was aborted by the previous strict RTF guard, with a 0.94158 ten-second window;
+it is retained separately and is not counted as a startup rejection.
+
+### Step 2: imperfections and controls
+
+Imperfections are **off by default**. The enabled profile uses these explicit
+sensitivity assumptions, not claimed LD19/D500 or motor datasheet specifications:
+
+| Parameter | Enabled value | Basis and limitation |
+| --- | --- | --- |
+| Lidar independent Gaussian range noise | Standard deviation 0.010 m, zero mean; finite ranges clipped to sensor bounds | Assumed modest indoor error for the LD19/D500-class candidate; material/range-dependent errors and outliers are not modeled |
+| Wheel-odometry linear scale | 1.01 | Assumed 1% effective rolling-radius uncertainty for 100 mm rubber wheels/encoder gearmotors |
+| Wheel-odometry yaw scale | 1.02 | Assumed 2% effective-track/encoder-scale uncertainty; not a change to the nominal calibration |
+| Extra longitudinal/lateral slip compliance | 0.01 / 0.02 | Assumed small normalized compliance on hard indoor floors; installed Gazebo WheelSlip example supplies the parameter names, not these values |
+| Nominal wheel load used by WheelSlip | 20 N per wheel | Rounded assumption from a 4.6 kg twin-wheel base; actual support load transfer is not measured |
+
+`prepare_experiment.py` inserts the optional installed
+`gz-sim-wheel-slip-system` only in generated `results/<run>/base.sdf`. Nominal
+geometry, friction, drive limits and source Xacro remain unchanged. The plugin
+loaded without an unsupported-physics warning in these runs; a configured
+compliance is not a measured physical slip percentage.
+
+`sensor_adapter.py` adds seeded lidar noise and integrates scaled planar
+odometry increments. It publishes the same modified odometry as both `/odom`
+and `odom -> base_footprint`, avoiding a clean-TF bypass of the scale error.
+Ground truth is never modified. The three seeds are 1, 2 and 3. Individual noise
+and slip contributions were not isolated; this is a combined sensitivity test.
+The existing clean map and controller settings are used in both groups.
+
+### Step 3: logical host/robot boundary
+
+The unchanged `/opt/replay/link_replay.py` is used **once per direction at a
+time**, with no changes to its source or to the trace CSVs. Its single-topic
+interface is handled by serialization wrappers:
+
+```text
+Host: Nav2 / AMCL (+ SLAM if launched)
+  velocity smoother -> /host/cmd_vel -> command envelope
+    -> replay_commands -> robot command envelope decoder
+Robot: local collision monitor -> /cmd_vel_nav -> watchdog -> base
+
+Robot: bridge + state publisher -> optional imperfections
+  -> /robot/scan, /robot/odom, /robot/tf, /robot/tf_static
+    -> sensor bundle -> replay_sensors -> host decoder
+Host: /scan, /odom, /tf, /tf_static -> AMCL / Nav2
+```
+
+The local proximity monitor uses **undelayed robot-side scans and TF**, as required
+by `custom-base.md`; the watchdog is downstream of that local gate. Neither is
+moved to the host. Nav2 planning, AMCL and the velocity smoother use delayed
+host-side sensors. The local gate retains its original 0.40 m stop polygon and
+all original thresholds. Its node name stays unnamespaced to preserve the Nav2
+lifecycle bond identity; robot-side placement is enforced by its input topics.
+The first transport probe exposed a bond mismatch when only this node was
+namespaced. Its physical navigation result is retained as a setup probe and is
+not substituted for the three final matrix trials.
+
+Commands and sensor bundles are `std_msgs/String` envelopes carrying ROS CDR
+serialization in base64, with a monotonic send timestamp. Command envelopes also
+carry sequence numbers. No timestamp is restamped on receipt. Sensor bundles
+are emitted at up to 50 Hz, with only new scan/odom/TF data since the previous
+bundle. This adds up to 20 ms of batching beyond the requested replay delay;
+receipt logs measure envelope age. The 10 Hz lidar rate is unchanged.
+
+Only robot-origin TF crosses the sensor direction: odom-to-base and wheel/fixed
+transforms. Host AMCL produces `map -> odom` locally. Static TF is cached on the
+robot, repeated in a bundle about once per second, and republished by the host
+with transient-local durability, compensating for the replay tool's volatile
+QoS. Original frame names and dynamic stamps are preserved. A single bundled
+FIFO correlates the sensor delays and can hold a scan behind TF/odom traffic;
+independent per-topic congestion, serialization bandwidth and real network
+transport are not reproduced. Clock synchronization error is not modeled:
+`/clock` is a shared, undelayed simulation timebase.
+
+The test asserts that only the host decoder publishes host `/scan` and `/odom`,
+that host `/tf` publishers are only AMCL and the decoder, that only the local
+collision monitor publishes the watchdog input, and that only the watchdog
+publishes `/cmd_vel`. Test ground truth, CPU/expiry instrumentation, lifecycle
+commissioning services and action control are out-of-band. This is logical topic
+separation in one offline container, not two physical computers or isolated DDS
+domains. No Nav2 node subscribes to robot raw scan/odom/TF topics.
+
+All link profiles retain the step-2 imperfections, so delay effects are compared
+with the imperfections-on no-link controls, not silently with an ideal robot.
+The clean obstacle reference is 0.2298856 m conservative clearance; the matched
+imperfect reference is 0.2473321 m. Both comparisons are reported.
+
+Constant profiles use 50, 100 and 200 ms **each way**. Measured profiles read the
+repository CSVs from a read-only `/traces` mount (the older image lacks the 2 s
+stall CSV). Half RTT is used in each direction, preserving the existing model's
+symmetry assumption and FIFO behavior. The baseline, bad-episode and stall
+maximum RTTs are respectively 112.444, 548.843 and 2043.117 ms; the stall file
+also contains 13 empty/lost samples. This does not reconstruct the measured
+asymmetric Pi-side arrival holes exactly.
+
+Each short route deliberately samples a **30 s unchanged trace window** around
+its strongest event, with `--no-loop`; afterwards the replay holds the final
+sample. The trace starts at `peak_s - 10` for navigation and `peak_s - 3` for the
+obstacle approach. Replay processes restart at the phase boundary, with no
+concurrent duplicate instance, then the test waits 1 s before issuing commands.
+Thus the peak occurs during motion, rather than after a short run has already
+finished. Complete 180–400 s traces are not claimed as executed end to end.
+Synthetic 1, 2 and 5 s outages use 50 ms base delay, FIFO `hold` mode, first event
+at 10 s for navigation / 3 s for obstacle approach, with a 1000 s period (one
+outage within these test durations). Buffered headerless commands may re-arm the
+existing receipt-based watchdog when released; creation-age rejection is not
+silently added to the existing watchdog.
+
+`degradation_criteria.json` was fixed before collecting the final link matrix.
+A physical arrival failure is distinct from degradation. Degradation includes
+a moving watchdog expiry, median time >1.25 times the matched no-link control,
+median goal-error increase >0.05 m, or obstacle clearance loss >0.02 m. Any
+smaller approach-clearance reduction is still reported. Tested points bound a
+threshold; they do not prove a continuous sharp limit between them.
+
+RTF is reported for every run and complete 10 s window. The matrix explicitly
+uses `PHASE1_RTF_POLICY=report`: a sub-0.95 sample prints a warning and writes
+`RTF_STOP`, while the requested behavioral test continues. Such a run is marked
+**timing-invalid** and excluded from a validated link-delay criterion. At RTF r,
+a d-second wall delay spans approximately r*d simulated seconds, while the
+500 ms wall watchdog also expires after r*500 ms of simulated motion. Slow runs
+can therefore make the same nominal network delay appear less severe spatially,
+while host scheduling can add other stalls. Neither is treated as clean evidence
+that the real-time link is safe. The default policy outside this matrix remains
+the earlier strict stop behavior.
+
+<!-- measured-matrix-start -->
+### Measured step 1: five completed clean startups
+
+| Run | Ground-truth arrival | Position error m | Heading error rad | Goal time s | Nav2 cores | RTF / min 10 s |
+|---|---|---:|---:|---:|---:|---:|
+| startup-1 | True | 0.130 | 0.072 | 17.48 | 0.792 | 0.997 / 0.998 |
+| startup-repeat-1 | True | 0.120 | 0.068 | 17.73 | 0.785 | 0.998 / 0.998 |
+| startup-repeat-2 | True | 0.126 | 0.062 | 17.63 | 0.821 | 0.996 / 0.994 |
+| startup-repeat-3 | True | 0.109 | 0.066 | 17.54 | 0.816 | 0.995 / 0.992 |
+| startup-confirm | True | 0.113 | 0.074 | 17.65 | 0.831 | 0.996 / 0.995 |
+
+All five first goals completed with action status 4 after the two active polls. The later manager-confirmation check also passed in the final link trials; every final matrix report records it. Five successful startups are a repeatability check, not a statistical guarantee.
+
+### Measured step 2: imperfections enabled
+
+| Run | Physical arrival | Goal error m | Goal time s | Nav2 cores | RTF / min 10 s | Timing valid |
+|---|---|---:|---:|---:|---:|---|
+| imperfect-1 | True | 0.120 | 17.19 | 0.840 | 0.995 / 0.995 | True |
+| imperfect-2 | True | 0.117 | 17.50 | 0.871 | 0.988 / 0.982 | True |
+| imperfect-3 | True | 0.124 | 19.91 | 0.913 | 0.893 / 0.807 | False |
+
+Physical success was 3/3 with imperfections versus 5/5 clean. Across all three imperfect runs, median error was 0.120 m versus 0.120 m clean, median wall goal time 17.50 versus 17.63 s, and mean Nav2 CPU 0.874 versus 0.809 cores. The third imperfect run is timing-invalid. Restricting to the two timing-valid imperfect runs gives median time 17.34 s and mean Nav2 CPU 0.855 cores. These small samples do not establish a performance improvement.
+
+| Obstacle control | Pass | Conservative clearance m | Final 1 s drift m | Nav2 approach cores | RTF / min 10 s |
+|---|---|---:|---:|---:|---:|
+| Earlier clean no-link | True | 0.229886 | 0 | 0.78426 | 0.99763 / 0.99707 |
+| Imperfect no-link | True | 0.247332 | 0.000000 | 0.787 | 0.997 / 0.996 |
+
+### Measured step 3: ordered link cases
+
+Triples are repetitions 1 / 2 / 3. Goal error and arrival are judged on ground truth after the same 2 s settle, with the original 0.20 m / 0.15 rad limits. Goal time is wall time from action submission to result; an `abort` duration is not a time-to-goal, which is unachieved for that run. CPU is mean cores over complete one-second samples inside that action, including AMCL and the local Nav2 collision-monitor executable. Replay/wrapper/Gazebo CPU is excluded from that group but affects RTF. **SLAM Toolbox was not launched in saved-map AMCL trials: its observed process CPU was 0.000 cores in every case, not an active-SLAM benchmark.**
+
+| Case | Physical goals | Goal errors m | Goal/result times s | Nav2 cores | Overall RTF | Timing valid |
+|---|---:|---|---|---|---|---|
+| link50 | 3/3 | 0.117 / 0.123 / 0.116 | 18.10 / 17.69 / 18.50 | 0.828 / 0.822 / 0.831 | 0.976 / 0.986 / 0.980 | yes / yes / yes |
+| link100 | 3/3 | 0.128 / 0.109 / 0.110 | 18.71 / 19.25 / 18.70 | 0.822 / 0.822 / 0.825 | 0.974 / 0.983 / 0.982 | yes / yes / yes |
+| link200 | 3/3 | 0.099 / 0.102 / 0.105 | 19.91 / 19.25 / 19.73 | 0.876 / 0.827 / 0.851 | 0.940 / 0.982 / 0.974 | **no** / yes / yes |
+| baseline | 3/3 | 0.123 / 0.115 / 0.122 | 17.39 / 17.51 / 17.91 | 0.812 / 0.841 / 0.852 | 0.988 / 0.988 / 0.990 | yes / yes / yes |
+| bad | 3/3 | 0.129 / 0.131 / 0.125 | 19.39 / 20.04 / 18.51 | 0.901 / 0.946 / 0.838 | 0.866 / 0.839 / 0.949 | **no** / **no** / **no** |
+| stall | 3/3 | 0.123 / 0.134 / 0.118 | 18.67 / 18.18 / 18.46 | 0.824 / 0.803 / 0.785 | 0.953 / 0.985 / 0.991 | **no** / yes / yes |
+| outage1 | 3/3 | 0.125 / 0.134 / 0.123 | 18.73 / 19.11 / 18.55 | 0.840 / 0.863 / 0.823 | 0.947 / 0.961 / 0.983 | **no** / **no** / yes |
+| outage2 | 1/3 | 0.932 / 0.110 / 0.939 | 11.27 abort / 20.05 / 11.32 abort | 0.819 / 0.826 / 0.831 | 0.979 / 0.987 / 0.967 | yes / yes / yes |
+| outage5 | 0/3 | 0.970 / 0.946 / 0.941 | 11.33 abort / 11.31 abort / 11.26 abort | 0.837 / 0.814 / 0.826 | 0.967 / 0.985 / 0.984 | yes / yes / yes |
+
+Expiry counts below start at goal submission. Idle expiry after normal completion is included in WD; moving WD isolates expiry following a nonzero command. Stops count observed stationary bouts of at least 0.2 s after motion, including normal arrival. Very short stops can fall below this conservative sampled-duration criterion: stall repetition 2 had approximately 0.15 s of sampled stationary ground truth during a 0.60 s zero-command interval. Receipt age includes replay and scheduling, measured before decoding; outage5 includes its post-abort observation through queue release, while other cases use the action interval; sensor generation-to-bundle batching adds up to 20 ms beyond envelope age.
+
+| Case | WD expirations | Moving WD | Stops ≥0.2 s | Max command envelope age s | Max sensor envelope age s | Min 10 s RTF |
+|---|---|---|---|---|---|---|
+| link50 | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 1 / 1 | 0.057 / 0.056 / 0.057 | 0.060 / 0.060 / 0.056 | 0.968 / 0.981 / 0.972 |
+| link100 | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 2 / 1 | 0.108 / 0.106 / 0.109 | 0.110 / 0.110 / 0.106 | 0.972 / 0.975 / 0.980 |
+| link200 | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 1 / 1 | 0.255 / 0.207 / 0.206 | 0.240 / 0.211 / 0.209 | 0.876 / 0.973 / 0.952 |
+| baseline | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 1 / 1 | 0.060 / 0.059 / 0.060 | 0.060 / 0.059 / 0.061 | 0.986 / 0.985 / 0.987 |
+| bad | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 1 / 1 | 0.276 / 0.277 / 0.281 | 0.279 / 0.276 / 0.281 | 0.887 / 0.691 / 0.918 |
+| stall | 2 / 2 / 2 | 1 / 1 / 1 | 1 / 1 / 1 | 1.023 / 1.024 / 1.025 | 1.026 / 1.024 / 1.026 | 0.940 / 0.980 / 0.985 |
+| outage1 | 2 / 2 / 2 | 1 / 1 / 1 | 1 / 1 / 1 | 1.001 / 0.978 / 0.995 | 0.992 / 0.996 / 0.994 | 0.892 / 0.936 / 0.977 |
+| outage2 | 2 / 2 / 2 | 1 / 1 / 1 | 2 / 2 / 2 | 1.998 / 1.969 / 1.989 | 1.990 / 1.990 / 1.997 | 0.972 / 0.987 / 0.963 |
+| outage5 | 2 / 2 / 2 | 1 / 1 / 1 | 2 / 2 / 2 | 4.986 / 4.956 / 5.004 | 4.986 / 4.992 / 4.990 | 0.956 / 0.981 / 0.983 |
+
+Each obstacle trial first navigates to the corner, then continuously commands 0.10 m/s upstream of replay. The approach window is 10 s plus the synthetic outage duration (11 / 12 / 15 s), allowing resumed motion to reach the unchanged obstacle. For outage2 and outage5 only, preparation uses a documented 50 ms link without an outage; the requested outage begins in the obstacle phase. This isolates proximity stopping from a failed preparatory navigation. The obstacle event is restarted for that approach, not accidentally consumed during the preparatory goal. WD/stops cover the entire trial including preparation. Clearance is the minimum over the full ground-truth trace against the obstacle AABB minus the conservative 0.17 m robot radius; final stop clearance is also retained in JSON.
+
+| Case | Obstacle stop | Minimum clearance m | Closer than clean / imperfect | WD / moving WD / stops | Nav2 approach cores | RTF / min 10 s | Timing valid |
+|---|---|---:|---|---|---:|---|---|
+| link50 | True | 0.241 | False / True | 2 / 0 / 2 | 0.813 | 0.981 / 0.972 | True |
+| link100 | True | 0.241 | False / True | 2 / 0 / 2 | 0.851 | 0.968 / 0.966 | True |
+| link200 | True | 0.237 | False / True | 1 / 0 / 2 | 0.892 | 0.957 / 0.946 | False |
+| baseline | True | 0.238 | False / True | 2 / 0 / 2 | 0.875 | 0.972 / 0.970 | True |
+| bad | True | 0.248 | False / False | 2 / 0 / 2 | 0.796 | 0.990 / 0.988 | True |
+| stall | True | 0.239 | False / True | 4 / 2 / 3 | 0.954 | 0.944 / 0.929 | False |
+| outage1 | True | 0.241 | False / True | 4 / 2 / 3 | 0.865 | 0.974 / 0.960 | True |
+| outage2 | True | 0.243 | False / True | 3 / 1 / 3 | 0.821 | 0.983 / 0.969 | True |
+| outage5 | True | 0.244 | False / True | 3 / 1 / 3 | 0.845 | 0.972 / 0.967 | True |
+
+Raw per-run reports, original trace/command samples, CPU samples, replay logs, receipt ages and launch snapshots are under ignored `results/<label>/`. Derived detailed tables are [results/matrix-summary.md](results/matrix-summary.md) and [results/matrix-summary.json](results/matrix-summary.json); `scripts/summarize_matrix.py` regenerates them. No results were staged.
+
+<!-- measured-matrix-end -->
+
+### Observed link criterion and failure diagnosis
+
+The **lowest tested synthetic outage causing degradation was 1 s**, through a
+moving watchdog expiry, with physical goal success still 3/3. Only repetition 3
+of that navigation case and its obstacle test were timing-valid, so the
+real-time repeatability evidence for 1 s remains limited. The separate stall
+trace also caused moving expiry in both timing-valid navigation repetitions;
+its approximately 1.02 s peak one-way delay is mixed with recorded drops and
+FIFO hold effects, and is not an isolated constant-delay threshold.
+
+The **lowest tested outage causing navigation failure was 2 s**: 1/3 goals
+succeeded, with all three runs timing-valid. The two failures returned action
+status 6 / error 102. Their controller logs report transform data too old when
+converting the end pose from map to odom, followed by action abort. The physical
+robot stopped about 0.93–0.94 m from the goal. The 5 s outage failed 3/3 with
+valid timing, at about 0.94–0.97 m error. After those three failures no controller,
+TF-tolerance, watchdog or model retuning was attempted; the experiment moved to
+the separate obstacle test. These are link-induced navigation failures, not
+startup rejections or evidence of a changed wheel calibration.
+
+All 5 s navigation runs were observed until approximately 17 s after goal
+submission, including held-queue release after the early abort. Maximum envelope
+age reached approximately 5 s in both directions. Additional displacement during
+the post-abort observation was 1.0 / 1.2 / 4.5 mm. This does **not** make buffered
+commands fresh: the unchanged watchdog checks time since receipt, so released
+old commands can re-arm it. Production creation-age/sequence rejection remains
+unverified and was not silently added to this test.
+
+No constant delay tested (50 / 100 / 200 ms each way) caused physical goal
+failure or a moving watchdog expiry. All goal-error, median-time and clearance
+changes stayed within the predeclared material-degradation thresholds. The
+50 ms, 100 ms and baseline-trace cases had valid timing in all four trials.
+The 200 ms case had only two timing-valid navigation trials, and its obstacle
+trial was timing-invalid: the full 200 ms envelope is **not validated** by this
+session. All three bad-episode navigation trials were timing-invalid; their
+3/3 physical arrivals cannot establish real-time suitability of that trace.
+
+For phase 3, distinguish the two criteria: **continuous delay was tolerated at
+the tested points; a 1 s outage degraded operation and 2 s caused intermittent
+failure**. The lowest tested failing impairment is an outage length, not a
+constant one-way-delay limit. There is no tested outage point below 1 s and no
+constant point above 200 ms, so a sharp boundary between tested points is not
+claimed. A receipt gap must remain below the existing 500 ms watchdog timeout
+to avoid an intentional watchdog stop; an engineering margin and a production
+fresh-command policy have not been established here.
+
+All nine link obstacle trials produced an explicit local collision-monitor STOP,
+zero measured final-one-second drift and an unexpired watchdog at the final
+proximity stop. Minimum clearances were 0.237–0.248 m. None approached closer than
+the original clean no-link reference (0.229886 m). Eight approached closer than
+the matched imperfect reference (0.247332 m), by at most about 10 mm; the
+bad-episode obstacle trial stopped slightly farther away. The local scan/TF
+safety path is therefore an essential condition of these results.
+
+Nine of the 36 final link trials were timing-invalid (seven navigation and two
+obstacle). Minimum complete 10 s RTF reached 0.691 in bad repetition 2; the
+lowest overall link-run RTF was 0.839. Every violation was printed and retained,
+not silently accepted. The wall-delay/spatial distortion described above prevents
+using these trials to validate a real-time link criterion. No claim is made
+about the cause of the host scheduling/compute shortfalls, or about sub-10-second
+RTF minima. The noise-only third trial was also timing-invalid (overall 0.893,
+minimum window 0.807). These invalid trials were not repeatedly rerun to select
+better numbers.
+
+### Commands executed and verification
+
+`colima status` was run first, and again after the matrix; it remained running.
+The sequential runners invoked `bash apps/sim-env/phase1/run.sh MODE LABEL
+mapping-1 PROFILE SEED` for these retained label groups (default clean arguments
+were omitted on some direct invocations):
+
+| Mode | Labels actually run | Profile / seeds |
+|---|---|---|
+| navigate | startup-1, startup-2 | clean |
+| navigate | startup-repeat-1 through startup-repeat-4, startup-confirm | clean |
+| navigate | imperfect-1 through imperfect-3 | imperfect / 1, 2, 3 |
+| obstacle | imperfect-obstacle-1 | imperfect / 1 |
+| navigate | link50-1 | link50 / 1; preliminary bond-identity probe |
+| navigate | matrix-CASE-1 through matrix-CASE-3, for all nine CASE values | matching profile / 1, 2, 3 |
+| obstacle | matrix-CASE-obstacle-1, for all nine CASE values | matching profile / 1 |
+
+The ordered matrix was executed through:
+
+```bash
+python3 apps/sim-env/phase1/scripts/run_link_matrix.py link50
+python3 apps/sim-env/phase1/scripts/run_link_matrix.py link100 link200 baseline bad stall outage1 outage2 outage5
+python3 apps/sim-env/phase1/scripts/summarize_matrix.py --readme
+bash -n apps/sim-env/phase1/run.sh apps/sim-env/phase1/scripts/session.sh
+git diff --check
+git status --short
+docker ps --format '{{.Names}} {{.Status}}'
+docker image inspect robotics/sim-env:jazzy --format '{{.Id}}'
+```
+
+Python files were parsed with `ast.parse`; shell syntax and whitespace checks
+passed. Each simulation invocation also ran the existing generated-URDF/world
+validation in `session.sh`. The installed WheelSlip example and plugin presence
+were inspected in the existing image. Two guessed header lookups failed; the
+installed example provided the supported configuration tags, without a rebuild.
+The launcher-source cleanup problem and collision-monitor bond problem were
+resolved as described above; no problem received more than three attempted
+approaches. Expected navigation failures in the outage matrix were recorded
+without attempts to hide them by changing navigation parameters.
+
+The existing image stayed at
+`sha256:52e95701be7a1dd31e6917d550b330ea120ba6caa1b775d355f70ce8bf674616`.
+No simulation containers remained after the matrix. Git diff confirmed no
+changes to the nominal URDF/world, original Nav2/SLAM configuration, watchdog,
+replay source/traces or ros2-link Dockerfile. No packages were downloaded, no
+hardware was used, and no commit or push was made. Unrelated existing files were
+left alone; nothing under results was staged.
+
+### Still unverified after step 3
+
+- Fully real-time repeatability of all three imperfect runs, the 200 ms case,
+  bad-episode navigation, and every stall/outage1 trial. These have explicit
+  invalid timing samples above.
+- Active SLAM mapping CPU or mapping quality under the new imperfections/link;
+  these saved-map tests use AMCL. The earlier mapping result was not rerun.
+- Physical calibration of the assumed noise/slip values, isolated contributions
+  of each imperfection, and measured wheel-slip percentages.
+- A finer outage failure boundary between 1 and 2 s, behavior below 1 s, constant
+  delays above 200 ms, longer routes, more repetitions and dynamic obstacles.
+- Complete end-to-end trace playback, asymmetric links, independent topic queues,
+  real bandwidth limits, cross-machine DDS isolation and clock synchronization.
+- Production stale-command rejection after held-queue release, deadline guarantees
+  under CPU starvation, and transfer of Mac/Colima CPU figures to Pi/Jetson.
+
+Work stops here after step 3; no phase-3 compute variant is selected by this test.

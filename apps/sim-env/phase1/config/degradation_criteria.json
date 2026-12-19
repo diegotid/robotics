@@ -1,0 +1,10 @@
+{
+  "physical_goal_distance_limit_m": 0.20,
+  "physical_heading_error_limit_rad": 0.15,
+  "time_ratio_degraded_above": 1.25,
+  "median_goal_error_increase_degraded_m": 0.05,
+  "obstacle_clearance_loss_degraded_m": 0.02,
+  "moving_watchdog_expiration_is_degradation": true,
+  "timing_valid_minimum_rtf": 0.95,
+  "note": "Behavioral criteria fixed before running the link matrix; compare against the imperfections-on no-link controls. A smaller clearance difference is still reported, but is not alone classified as material degradation. Sampled delays only establish a tested bound, not a continuous sharp threshold."
+}

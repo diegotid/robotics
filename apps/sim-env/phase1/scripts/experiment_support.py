@@ -1,5 +1,6 @@
 """Wall-time test helpers; calibrated simulation assets are not modified."""
 import json
+import os
 import math
 import time
 from pathlib import Path
@@ -12,8 +13,12 @@ import rclpy
 node, latest = base.node, base.latest
 node.set_parameters([rclpy.parameter.Parameter('use_sim_time', value=True)])
 node.destroy_publisher(base.pub)
-base.pub = node.create_publisher(Twist, '/cmd_vel_nav', 1)
+profile = json.loads(Path('/results/experiment.json').read_text()) if Path('/results/experiment.json').exists() else {'link':False}
+base.pub = node.create_publisher(Twist, '/cmd_vel_raw' if profile['link'] else '/cmd_vel_nav', 1)
 trace, output, statuses = [], [], []
+link_states = []
+phase_pub = node.create_publisher(String, '/experiment/link_phase', 10)
+phase_sub = node.create_subscription(String, '/experiment/link_ready', lambda m: link_states.append(json.loads(m.data)), 10)
 start_wall = None
 start_sim = None
 window_wall = None
@@ -56,7 +61,9 @@ def guard():
         window_wall, window_sim = now, base.sim_time()
         if rtf < .95:
             Path('/results/RTF_STOP').write_text(json.dumps(rtf_windows[-1]))
-            raise RuntimeError(f'RTF {rtf:.5f} below 0.95: stop before continuing')
+            if os.environ.get('PHASE1_RTF_POLICY', 'stop') == 'stop':
+                raise RuntimeError(f'RTF {rtf:.5f} below 0.95: stop before continuing')
+            print(f'WARNING RTF {rtf:.5f} below 0.95: wall-time delay is scaled by this factor in simulation time', flush=True)
 
 
 def publish(v=0., w=0., invalid=None):
@@ -88,10 +95,44 @@ def finish(report, filename):
         report['wall_start_s'], report['wall_end_s'] = start_wall, time.monotonic()
         report['rtf'] = (base.sim_time()-start_sim)/(report['wall_end_s']-start_wall)
         report['rtf_windows'] = rtf_windows
+        report['timing_valid'] = report['rtf'] >= .95 and all(v['rtf'] >= .95 for v in rtf_windows)
         if report['rtf'] < .95:
-            report['pass'] = False
+            if os.environ.get('PHASE1_RTF_POLICY', 'stop') == 'stop':
+                report['pass'] = False
             report['rtf_stop'] = True
             Path('/results/RTF_STOP').write_text(json.dumps({'rtf': report['rtf']}))
+    report['link_phases'] = link_states
+    expires = [b for a,b in zip(statuses, statuses[1:]) if not a['expired'] and b['expired']]
+    report['watchdog_expirations_total'] = len(expires)
+    active_start = report.get('navigation_wall_start_s', start_wall or 0)
+    report['watchdog_expirations'] = sum(v['wall_s'] >= active_start for v in expires)
+    report['watchdog_moving_expirations'] = 0
+    for event in expires:
+        previous_output = [v for v in output if v['wall_s'] < event['wall_s']-.02]
+        if event['wall_s'] >= active_start and previous_output and (abs(previous_output[-1]['v']) > .005 or abs(previous_output[-1]['w']) > .02):
+            report['watchdog_moving_expirations'] += 1
+    report['physical_stops'] = 0
+    moving = False
+    still_since = None
+    for a,b in zip(trace, trace[1:]):
+        dt = b['truth_stamp_s']-a['truth_stamp_s']
+        if dt <= 0:
+            continue
+        speed = math.dist(a['truth'][:2], b['truth'][:2])/dt
+        omega = abs(math.remainder(b['truth'][2]-a['truth'][2], 2*math.pi))/dt
+        if speed > .02 or omega > .05:
+            moving = True
+            still_since = None
+        elif speed < .005 and omega < .02:
+            still_since = b['wall_s'] if still_since is None else still_since
+            if moving and b['wall_s']-still_since >= .2:
+                report['physical_stops'] += 1
+                moving = False
+        else:
+            still_since = None
+    if trace:
+        report['minimum_obstacle_clearance_m'] = min(math.hypot(max(abs(r['truth'][0]-2.1)-.175, 0), max(abs(r['truth'][1]-2.0)-.175, 0))-.17 for r in trace)
+        report['closer_than_original_no_link'] = report['minimum_obstacle_clearance_m'] < .22988559220485186
     publish()
     # Let the valid explicit zero reach the watchdog, including on failure.
     for _ in range(10):
@@ -101,3 +142,15 @@ def finish(report, filename):
     Path('/results/commands.json').write_text(json.dumps({'output': output, 'watchdog': statuses})+'\n')
     node.destroy_node()
     rclpy.shutdown()
+
+
+def reset_link(phase):
+    if not profile['link']:
+        return
+    before=len(link_states)
+    phase_pub.publish(String(data=phase))
+    end=time.monotonic()+10
+    while not any(v['phase']==phase for v in link_states[before:]):
+        assert time.monotonic()<end, 'Link phase reset timeout'
+        pump(.05)
+    pump(1)

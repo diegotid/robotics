@@ -3,6 +3,7 @@ import json
 import math
 import sys
 import time
+from pathlib import Path
 
 import experiment_support as e
 import rclpy
@@ -12,10 +13,12 @@ from nav2_msgs.msg import CollisionMonitorState
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
 from action_msgs.msg import GoalStatus
 from lifecycle_msgs.srv import GetState
+from std_srvs.srv import Trigger
 from test_support import snapshot, truth
 
 mode = sys.argv[1]
-report = {'pass': True, 'mode': mode}
+profile = json.loads(Path('/results/experiment.json').read_text()) if Path('/results/experiment.json').exists() else {'name':'clean','link':False}
+report = {'pass': True, 'mode': mode, 'experiment': profile}
 localization = []
 collision = []
 subs = [e.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', lambda m: localization.append(m), 10),
@@ -39,21 +42,53 @@ try:
     e.begin()
     wait_until(lambda: action.server_is_ready() and bool(localization) and ('map', 'odom') in e.base.transforms,
                45, 'Nav2 action server, AMCL pose and map->odom')
-    # An action server is discoverable before its lifecycle node is active.
-    for name in ('bt_navigator', 'collision_monitor'):
-        state = e.node.create_client(GetState, '/'+name+'/get_state')
-        wait_until(state.service_is_ready, 20, name+' state service')
-        deadline = time.monotonic()+30
-        while True:
-            request_state = state.call_async(GetState.Request())
-            wait_until(request_state.done, 5, name+' state reply')
-            if request_state.result().current_state.id == 3:
-                break
-            assert time.monotonic() < deadline, name+' did not activate'
-            e.pump(.2)
+    # Discovery alone is not activation. Require every managed lifecycle node
+    # active in two complete polls before submitting a goal.
+    managed = ('map_server', 'amcl', 'controller_server', 'planner_server',
+               'smoother_server', 'behavior_server', 'bt_navigator',
+               'velocity_smoother', 'collision_monitor')
+    clients = {name: e.node.create_client(GetState, '/'+name+'/get_state') for name in managed}
+    wait_until(lambda: all(c.service_is_ready() for c in clients.values()), 45, 'all lifecycle services')
+    active_polls = []
+    deadline = time.monotonic()+45
+    while len(active_polls) < 2:
+        requests = {name: client.call_async(GetState.Request()) for name, client in clients.items()}
+        wait_until(lambda: all(f.done() for f in requests.values()), 5, 'lifecycle replies')
+        states = {name: f.result().current_state.id for name, f in requests.items()}
+        if all(state == 3 for state in states.values()):
+            active_polls.append({'wall_s': time.monotonic(), 'states': states})
+        else:
+            active_polls.clear()
+        assert time.monotonic() < deadline, 'Nav2 activation timeout: '+str(states)
+        e.pump(.1)
+    manager = e.node.create_client(Trigger, '/lifecycle_manager_navigation/is_active')
+    wait_until(manager.service_is_ready, 20, 'lifecycle manager active service')
+    deadline = time.monotonic()+45
+    while True:
+        ready = manager.call_async(Trigger.Request())
+        wait_until(ready.done, 5, 'lifecycle manager reply')
+        if ready.result().success:
+            break
+        assert time.monotonic()<deadline, 'Lifecycle manager never confirmed active bringup'
+        e.pump(.1)
+    report['manager_confirmed_active'] = True
+    report['startup_active_polls'] = active_polls
+    report['startup_ready_wall_s'] = time.monotonic()
     publishers = e.node.get_publishers_info_by_topic('/cmd_vel')
     report['base_command_publishers'] = [p.node_name for p in publishers]
     assert report['base_command_publishers'] == ['command_watchdog'], report['base_command_publishers']
+    if profile['link']:
+        report['host_scan_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/scan')]
+        report['host_odom_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/odom')]
+        report['host_tf_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/tf')]
+        report['watchdog_input_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/cmd_vel_nav')]
+        assert set(report['host_tf_publishers']) <= {'amcl','link_host_io'} and 'link_host_io' in report['host_tf_publishers'], report['host_tf_publishers']
+        assert report['watchdog_input_publishers'] == ['collision_monitor'], report['watchdog_input_publishers']
+        assert report['host_scan_publishers'] == ['link_host_io'], report['host_scan_publishers']
+        assert report['host_odom_publishers'] == ['link_host_io'], report['host_odom_publishers']
+    fixture = mode == 'obstacle' and profile.get('outage_s',0) >= 2
+    report['obstacle_preposition_link_ms'] = 50 if fixture else None
+    e.reset_link('fixture' if fixture else 'navigation')
     goal = NavigateToPose.Goal()
     goal.pose.header.frame_id = 'map'
     goal.pose.header.stamp = e.latest['clock'].clock
@@ -63,10 +98,13 @@ try:
     request = action.send_goal_async(goal)
     wait_until(request.done, 10, 'goal acceptance')
     handle = request.result()
+    report['goal_accepted'] = handle.accepted
     assert handle.accepted, 'NavigateToPose goal rejected'
     result = handle.get_result_async()
     wait_until(result.done, 120, 'NavigateToPose result')
     report['action_status'] = result.result().status
+    report['action_error_code'] = getattr(result.result().result, 'error_code', None)
+    report['action_error_message'] = getattr(result.result().result, 'error_msg', None)
     report['navigation_wall_end_s'] = time.monotonic()
     e.pump(2)
     end = snapshot()
@@ -81,11 +119,16 @@ try:
         # Same static obstacle at (2.1, 2.0), south face y=1.825. Continually
         # request forward velocity upstream of the smoother and collision monitor.
         # This distinguishes a proximity stop from goal completion or watchdog loss.
+        e.reset_link('obstacle')
         report['obstacle_wall_start_s'] = time.monotonic()
         before = truth()
         index = len(e.trace)
         stop_index = len(collision)
-        finish_wall = time.monotonic()+10
+        # Preserve ten seconds of opportunity to approach even when the link
+        # holds commands for five seconds; the obstacle and gate are unchanged.
+        approach_seconds = 10+profile.get('outage_s',0)
+        report['obstacle_command_window_s'] = approach_seconds
+        finish_wall = time.monotonic()+approach_seconds
         next_pub = time.monotonic()
         while time.monotonic() < finish_wall:
             if time.monotonic() >= next_pub:
@@ -117,7 +160,22 @@ except Exception as exc:
     print('FAIL '+str(exc), flush=True)
     if handle is not None:
         handle.cancel_goal_async()
+    if mode == 'navigate' and profile.get('outage_s',0) >= 5 and 'navigation_wall_start_s' in report:
+        # Observe the entire held outage even if Nav2 aborts before it ends.
+        # Explicit zero still travels through the same replay boundary.
+        raw.publish(Twist())
+        before_failure_observation = truth()
+        phase = next((p for p in reversed(e.link_states) if p['phase']=='navigation'), None)
+        until = phase['wall_s']+10+profile['outage_s']+3 if phase else time.monotonic()
+        e.pump(max(0, until-time.monotonic()))
+        report['failure_observation_end_wall_s'] = time.monotonic()
+        report['failure_observation_displacement_m'] = math.dist(before_failure_observation[:2],truth()[:2])
 finally:
+    if 'navigation_wall_start_s' in report and 'navigation_wall_end_s' not in report:
+        report['navigation_wall_end_s'] = time.monotonic()
+    if 'truth' in e.latest:
+        report['final_truth'] = truth()
+        report.setdefault('goal_distance_m', math.dist(truth()[:2], (2.12,1.0)))
     raw.publish(Twist())
     e.finish(report, mode)
 raise SystemExit(0 if report['pass'] else 1)

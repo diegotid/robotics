@@ -1,0 +1,13 @@
+{
+  "clean": {"imperfections": false, "link": false},
+  "imperfect": {"imperfections": true, "link": false},
+  "link50": {"imperfections": true, "link": true, "delay_ms": 50},
+  "link100": {"imperfections": true, "link": true, "delay_ms": 100},
+  "link200": {"imperfections": true, "link": true, "delay_ms": 200},
+  "baseline": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952},
+  "bad": {"imperfections": true, "link": true, "trace": "wifi-ch112-bad-episode.csv", "peak_s": 281.252},
+  "stall": {"imperfections": true, "link": true, "trace": "wifi-ch112-2s-stall.csv", "peak_s": 70.297},
+  "outage1": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1},
+  "outage2": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 2},
+  "outage5": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 5}
+}
