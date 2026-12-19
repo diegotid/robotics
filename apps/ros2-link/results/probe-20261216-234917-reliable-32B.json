@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "reliability": "reliable",
+    "payload_bytes": 32,
+    "warmup_s": 5.0,
+    "duration_s": 300.0,
+    "label": "A, Mac por Wi-Fi, AWDL apagado, canal 112"
+  },
+  "summary": {
+    "rate_hz": 20.0,
+    "sent": 5999,
+    "received": 0,
+    "lost": 5999,
+    "loss_pct": 100.0,
+    "uplink_lost_est": 0,
+    "downlink_lost_est": 5999,
+    "max_burst": 5999,
+    "rtt_ms": {
+      "min": NaN,
+      "p50": NaN,
+      "p95": NaN,
+      "p99": NaN,
+      "max": NaN,
+      "mean": NaN,
+      "stdev": NaN
+    },
+    "one_way_est_ms": {
+      "p50": NaN,
+      "p95": NaN
+    },
+    "late": {
+      "threshold_ms": 100.0,
+      "count": 0
+    },
+    "stale": {
+      "threshold_ms": 250.0,
+      "count": 0
+    },
+    "send_interval_ms": {
+      "target": 50.0,
+      "p50": 50.0057475,
+      "p99": 57.60140600999999,
+      "max": 106.076708
+    }
+  },
+  "verdict": {
+    "rtt_p95_ms": [
+      NaN,
+      100.0,
+      false
+    ],
+    "rtt_p99_ms": [
+      NaN,
+      250.0,
+      false
+    ],
+    "loss_pct": [
+      100.0,
+      1.0,
+      false
+    ],
+    "max_burst": [
+      5999,
+      5,
+      false
+    ],
+    "pass": false
+  }
+}

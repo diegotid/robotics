@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "reliability": "reliable",
+    "payload_bytes": 40,
+    "warmup_s": 5.0,
+    "duration_s": 3600.0,
+    "label": "E3-1, 60 min, AWDL apagado, canal 5g44/80"
+  },
+  "summary": {
+    "rate_hz": 20.0,
+    "sent": 71996,
+    "received": 71996,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "uplink_lost_est": 0,
+    "downlink_lost_est": 0,
+    "max_burst": 0,
+    "max_stall_ms": 750.193617,
+    "pi_arrival_gap_max_ms": 305.913809,
+    "rtt_ms": {
+      "min": 7.886435,
+      "p50": 15.849584499999999,
+      "p95": 32.14363325,
+      "p99": 48.92806840000001,
+      "max": 753.31254,
+      "mean": 17.84767301480638,
+      "stdev": 11.691927357482756
+    },
+    "one_way_est_ms": {
+      "p50": 7.924792249999999,
+      "p95": 16.071816625
+    },
+    "late": {
+      "threshold_ms": 100.0,
+      "count": 57
+    },
+    "stale": {
+      "threshold_ms": 250.0,
+      "count": 30
+    },
+    "send_interval_ms": {
+      "target": 50.0,
+      "p50": 50.014328,
+      "p99": 55.923994619999995,
+      "max": 145.788305
+    }
+  },
+  "verdict": {
+    "rtt_p95_ms": [
+      32.14363325,
+      100.0,
+      true
+    ],
+    "rtt_p99_ms": [
+      48.92806840000001,
+      250.0,
+      true
+    ],
+    "loss_pct": [
+      0.0,
+      1.0,
+      true
+    ],
+    "max_burst": [
+      0,
+      5,
+      true
+    ],
+    "max_stall_ms": [
+      750.193617,
+      250.0,
+      false
+    ],
+    "pass": false
+  }
+}

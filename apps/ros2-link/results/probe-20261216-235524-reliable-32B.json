@@ -1,0 +1,69 @@
+{
+  "meta": {
+    "reliability": "reliable",
+    "payload_bytes": 32,
+    "warmup_s": 3.0,
+    "duration_s": 20.0,
+    "label": "comprobaci\u00f3n"
+  },
+  "summary": {
+    "rate_hz": 20.0,
+    "sent": 400,
+    "received": 400,
+    "lost": 0,
+    "loss_pct": 0.0,
+    "uplink_lost_est": 0,
+    "downlink_lost_est": 0,
+    "max_burst": 0,
+    "rtt_ms": {
+      "min": 10.034772,
+      "p50": 17.1928185,
+      "p95": 88.290574,
+      "p99": 105.84301304,
+      "max": 110.958052,
+      "mean": 26.944444107499997,
+      "stdev": 22.9721955778263
+    },
+    "one_way_est_ms": {
+      "p50": 8.59640925,
+      "p95": 44.145287
+    },
+    "late": {
+      "threshold_ms": 100.0,
+      "count": 11
+    },
+    "stale": {
+      "threshold_ms": 250.0,
+      "count": 0
+    },
+    "send_interval_ms": {
+      "target": 50.0,
+      "p50": 49.94053,
+      "p99": 58.33988162,
+      "max": 76.684451
+    }
+  },
+  "verdict": {
+    "rtt_p95_ms": [
+      88.290574,
+      100.0,
+      true
+    ],
+    "rtt_p99_ms": [
+      105.84301304,
+      250.0,
+      true
+    ],
+    "loss_pct": [
+      0.0,
+      1.0,
+      true
+    ],
+    "max_burst": [
+      0,
+      5,
+      true
+    ],
+    "pass": true
+  }
+}

@@ -2,7 +2,7 @@
 
 Tools for the ROS 2 link between the Raspberry Pi (variant T onboard computer) and the Mac (host) over Wi-Fi with `rmw_zenoh`: measure latency and loss at 20 Hz, keep the Mac environment as an image, and run the zenoh router as a boot service on the Pi.
 
-**Status:** the probe, the Mac image (built and run under Colima on an M1 Pro, rmw_zenoh 0.2.13 on both sides) and the router service on the Pi 4 have run on the real hardware. Measurements and findings (AWDL on the Mac, a degraded period on channel 112, proposed criteria) are in [`wifi-network.md`](../../docs/platform/wifi-network.md); they come from one home network and one pair of machines. **Not verified yet:** the reboot test of the router service, and `replay/link_replay.py` with a real ROS 2 (it was tested only against a stand-in for `rclpy`, plus unit tests of the link model).
+**Status:** the probe, the Mac image (built and run under Colima on an M1 Pro, rmw_zenoh 0.2.13 on both sides) and the router service on the Pi 4 have run on the real hardware. Measurements and findings (AWDL on the Mac, a degraded period on channel 112, proposed criteria) are in [`wifi-network.md`](../../docs/platform/wifi-network.md); they come from one home network and one pair of machines. **Verified since:** after the Pi rebooted by itself, the router service was running without anything started by hand, and the Mac container connected through it (the overnight runs received all their echoes). **Not verified here:** `replay/link_replay.py` with a real ROS 2 (it was tested only against a stand-in for `rclpy`, plus unit tests of the link model; the simulation spike in `apps/sim-env` reports a run in the container).
 
 | Folder | Runs on | What |
 | --- | --- | --- |
@@ -85,6 +85,13 @@ Suggested matrix, 5 minutes each after a 5 s warm-up:
 
 Run `pi/wifi-snapshot.sh` on the Pi before and after each run and keep the output with the results (do not commit it: it holds the SSID). Repeat run A once with Wi-Fi power save off (`sudo iw dev <iface> set power_save off`, not persistent) to see whether it is the cause of any tail; decide on a persistent setting only if it is.
 
+**Unattended runs.** `docker/overnight.sh` chains several long runs (default two of one hour) with AWDL held down on the Mac, `caffeinate` on, and the Mac's Wi-Fi channel written to the label of each run, so a channel change by the router during the night shows. It asks for the sudo password once and, on exit or Ctrl+C, stops the loop and brings AWDL back up. The echo must already be running on the Pi; watch the first minute for `echoes` going up.
+
+```sh
+cd apps/ros2-link/docker
+ROBOT_HOST=<pi-hostname-or-ip> ./overnight.sh        # HOURS=1 or DURATION=1800 to change it
+```
+
 **Proposed pass criteria** (assumptions from `compute-topology.md`, not measured requirements): RTT p95 ≤ 100 ms, p99 ≤ 250 ms, loss ≤ 1 %, no more than 5 consecutive lost pings, and no more than 250 ms without any echo arriving (half the 500 ms ESP32 watchdog). Change them in `DEFAULT_CRITERIA` in `probe/probe_stats.py` and in the topology document together.
 
 **Reading the numbers.** Zenoh runs over TCP here, so with `reliable` a lost Wi-Fi frame shows up as a **latency spike**, not as a missing message; judge the link on p99, max and the **longest time without an echo**, not on loss alone. A stall of more than about a second also makes the QoS queue (depth 10) drop the oldest messages, so a "lost" count in a `reliable` run is usually queue overflow after one stall, not lost packets: look at when the lost pings are, not only at how many. The sender-interval line shows whether the Mac held 20 Hz: if its p99 is well above 50 ms, the generator, not the link, is the bottleneck and the run is not valid. The uplink and downlink loss split is an estimate from the Pi's gap counter.
@@ -100,6 +107,7 @@ Run `pi/wifi-snapshot.sh` on the Pi before and after each run and keep the outpu
 | [`replay/traces/wifi-ch112-baseline.csv`](replay/traces/wifi-ch112-baseline.csv) | 5 minutes of the normal behaviour of the 1-hour run (AWDL held down, router on channel 112): p95 28 ms, max 112 ms |
 | [`replay/traces/wifi-ch112-bad-episode.csv`](replay/traces/wifi-ch112-bad-episode.csv) | 400 s that contain the degraded period of the same run: stalls up to 549 ms |
 | [`replay/traces/wifi-ch112-2s-stall.csv`](replay/traces/wifi-ch112-2s-stall.csv) | 180 s around the worst stall of a second 1-hour run: about 2 s without an echo, 13 round trips lost, the Pi saw a 943 ms hole in the arrivals |
+| [`replay/traces/wifi-ch44-1s-stall.csv`](replay/traces/wifi-ch44-1s-stall.csv) | 180 s around the worst stall of a 1-hour run on channel 44: echoes delayed by up to 1.0 s, no loss, the Pi saw a 557 ms hole in the arrivals |
 
 ```sh
 # Inside the container (probe and link-replay are on the PATH), one instance per direction.

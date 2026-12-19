@@ -36,7 +36,7 @@ Optional later: scale the allowed speed down as the age of the latest accepted c
 
 ## Decision for the author: does the robot resume by itself?
 
-[`custom-base.md`](custom-base.md) and [`phases.md`](phases.md) say that loss of communication means stop with **no automatic resume**. The simulated watchdog, as built, resumes on fresh valid commands, and the measured Wi-Fi had stalls of about 0.5 s inside the bad episodes of the 1-hour run, and rare stalls up to 1.6 s in earlier 5-minute runs (one network, one pair of machines; see [`wifi-network.md`](wifi-network.md)). A strict rule would stop the robot, and wait for a new decision, every time.
+[`custom-base.md`](custom-base.md) and [`phases.md`](phases.md) say that loss of communication means stop with **no automatic resume**. The simulated watchdog, as built, resumes on fresh valid commands, and the measured Wi-Fi had between two and five stalls over 250 ms in every one of four 1-hour runs (two on channel 112, two on channel 44; one network, one pair of machines; see [`wifi-network.md`](wifi-network.md)). On channel 44 about two stalls per hour were long enough to trip a 500 ms watchdog (echoes delayed by 0.6 to 1.0 s, longest time without an echo 750 and 994 ms); on channel 112 the worst cases were 2.07 s and 1.7 s in the second hour, and 508 ms in the first. A strict rule would stop the robot, and wait for a new decision, every time.
 
 | Option | Behaviour | Cost |
 | --- | --- | --- |
