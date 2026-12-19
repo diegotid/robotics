@@ -163,7 +163,7 @@ Adding the arm (E) and a depth camera: about €380–470 more.
 - First test with wheels lifted; then at 0.3 m/s with supervision, in a clear area and without stairs.
 - Without edge sensors installed and tested, there is no autonomous movement near drops.
 - No pinch points in wheels and cover; edges without sharp corners; cables secured.
-- Loss of communication, of orientation or of valid commands means stop, with no automatic resume.
+- Loss of communication, of orientation or of valid commands means stop. Loss of orientation never resumes by itself. After a communication loss the base resumes only the same active goal, only if fresh valid commands return within a resume window (2 s, a hypothesis to confirm in phase 2) and Nav2 has not aborted; otherwise it stays stopped until a new goal is given ([`command-freshness.md`](command-freshness.md)).
 
 ## Risks and open decisions
 

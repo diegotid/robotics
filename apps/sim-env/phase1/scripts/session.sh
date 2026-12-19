@@ -30,6 +30,9 @@ if [[ "$linked" == 1 ]]; then
 fi
 ros2 run robot_state_publisher robot_state_publisher /results/base.urdf --ros-args -p use_sim_time:=true "${rsp_remaps[@]}" > /results/state-publisher.log 2>&1 & pids+=("$!")
 if [[ "$linked" == 1 ]]; then
+  if [[ "${PHASE1_GATE:-off}" != off ]]; then
+    python3 /phase1/scripts/velocity_gate.py --ros-args --params-file /phase1/config/velocity_gate.yaml -p resume_policy:="$PHASE1_GATE" > /results/velocity-gate.log 2>&1 & pids+=("$!")
+  fi
   python3 /phase1/scripts/link_io.py host > /results/host-io.log 2>&1 & pids+=("$!")
   python3 /phase1/scripts/link_io.py robot > /results/robot-io.log 2>&1 & pids+=("$!")
   python3 /phase1/scripts/link_supervisor.py > /results/link-supervisor.log 2>&1 & pids+=("$!")

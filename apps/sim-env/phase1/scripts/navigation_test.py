@@ -1,6 +1,7 @@
 """NavigateToPose evaluation and a persistent-command obstacle-stop test."""
 import json
 import math
+import os
 import sys
 import time
 from pathlib import Path
@@ -11,7 +12,7 @@ from rclpy.action import ActionClient
 from nav2_msgs.action import NavigateToPose
 from nav2_msgs.msg import CollisionMonitorState
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
-from action_msgs.msg import GoalStatus
+from action_msgs.msg import GoalStatus, GoalStatusArray
 from lifecycle_msgs.srv import GetState
 from std_srvs.srv import Trigger
 from test_support import snapshot, truth
@@ -25,6 +26,7 @@ subs = [e.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', lamb
     e.node.create_subscription(CollisionMonitorState, '/collision_monitor_state',
         lambda m: collision.append({'wall_s': time.monotonic(), 'action_type': m.action_type,
                                     'polygon_name': m.polygon_name}), 10)]
+fixture_goals = e.node.create_publisher(GoalStatusArray, '/experiment/goal_status', 10)
 raw = e.node.create_publisher(Twist, '/cmd_vel_raw', 1)
 action = ActionClient(e.node, NavigateToPose, '/navigate_to_pose')
 handle = None
@@ -101,12 +103,41 @@ try:
     report['goal_accepted'] = handle.accepted
     assert handle.accepted, 'NavigateToPose goal rejected'
     result = handle.get_result_async()
-    wait_until(result.done, 120, 'NavigateToPose result')
+    # A latched gate requires an external new goal. Observe it for a bounded
+    # interval, then cancel this blocked action instead of measuring a timeout
+    # as a time-to-goal. Enabled only for the step-4 comparison runner.
+    observe_latch_s = float(os.environ.get('PHASE1_GATE_OBSERVE_S', '0'))
+    deadline = time.monotonic()+120
+    latched_since = None
+    latch_truth = None
+    while not result.done():
+        assert time.monotonic() < deadline, 'Timeout: NavigateToPose result'
+        e.pump(.05)
+        status = e.gate_statuses[-1] if e.gate_statuses else {}
+        latched = status.get('needs_new_goal') and status.get('active')
+        if observe_latch_s and latched and time.monotonic()-report['navigation_wall_start_s'] > 2:
+            if latched_since is None:
+                latched_since, latch_truth = time.monotonic(), truth()
+            if time.monotonic()-latched_since >= observe_latch_s:
+                report['policy_latch_observation'] = {'seconds':time.monotonic()-latched_since,
+                    'truth_before':latch_truth,'truth_after':truth(),
+                    'displacement_m':math.dist(latch_truth[:2],truth()[:2])}
+                report['cancelled_after_policy_latch'] = True
+                cancellation = handle.cancel_goal_async()
+                wait_until(cancellation.done, 10, 'cancel blocked goal')
+                wait_until(result.done, 10, 'blocked action cancellation result')
+                break
+        else:
+            latched_since = None
     report['action_status'] = result.result().status
     report['action_error_code'] = getattr(result.result().result, 'error_code', None)
     report['action_error_message'] = getattr(result.result().result, 'error_msg', None)
     report['navigation_wall_end_s'] = time.monotonic()
     e.pump(2)
+    if profile.get('freshness_release'):
+        phase = next((p for p in reversed(e.link_states) if p['phase']=='navigation'), None)
+        if phase:
+            e.pump(max(0., phase['wall_s']+10+profile['outage_s']+3-time.monotonic()))
     end = snapshot()
     report['arrival'] = end
     p = end['truth']
@@ -119,6 +150,14 @@ try:
         # Same static obstacle at (2.1, 2.0), south face y=1.825. Continually
         # request forward velocity upstream of the smoother and collision monitor.
         # This distinguishes a proximity stop from goal completion or watchdog loss.
+        if profile.get('gate', 'off') != 'off':
+            # Explicit new synthetic approach goal, after the Nav2 positioning goal
+            # completed. It authorizes only this persistent-command stop fixture.
+            item = GoalStatus(status=2)
+            item.goal_info.goal_id.uuid = [255]*16
+            item.goal_info.stamp.sec = 2000000000
+            fixture_goals.publish(GoalStatusArray(status_list=[item]))
+            e.pump(.3)
         e.reset_link('obstacle')
         report['obstacle_wall_start_s'] = time.monotonic()
         before = truth()
@@ -160,7 +199,7 @@ except Exception as exc:
     print('FAIL '+str(exc), flush=True)
     if handle is not None:
         handle.cancel_goal_async()
-    if mode == 'navigate' and profile.get('outage_s',0) >= 5 and 'navigation_wall_start_s' in report:
+    if mode == 'navigate' and (profile.get('outage_s',0) >= 5 or profile.get('freshness_release')) and 'navigation_wall_start_s' in report:
         # Observe the entire held outage even if Nav2 aborts before it ends.
         # Explicit zero still travels through the same replay boundary.
         raw.publish(Twist())

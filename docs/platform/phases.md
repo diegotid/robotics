@@ -78,7 +78,7 @@ Native iOS app (Swift, iOS 15 target) on the reused iPhone 7 (master: eyes, face
 - Tests in order: wheels lifted → 0.3 m/s with supervision and a clear area → real route without stairs. Manual control from the Mac over USB.
 - **Acceptance:**
   - the physical cutoff stops the robot without software intervention;
-  - if the microcontroller receives no commands for the set time, it stops and does not resume on its own;
+  - if the microcontroller receives no commands for the set time, it stops; it never restarts an old command by itself, and it moves again only on valid new commands (when the resume rules of [`command-freshness.md`](command-freshness.md) allow it);
   - the bumper stops the movement;
   - odometry drives a 1 m square with measured and documented error;
   - braking distance measured at 0.3 m/s and at the intended maximum speed.

@@ -2,7 +2,7 @@
 
 Draft policy for what the robot does with `/cmd_vel` commands that arrive late or in a burst after the Wi-Fi link stalls (variant T, where Nav2 runs on the host). It answers a gap found in the phase 1 simulation and leaves one decision to the author.
 
-**Status:** proposal, not implemented on any robot. The simulation evidence is real; every threshold below marked **[H]** is a hypothesis to set with the phase 2 link measurements. Complements [`compute-topology.md`](compute-topology.md) (the `velocity_gate` on the SBC), [`wifi-network.md`](wifi-network.md) and the results in [`apps/sim-env`](../../apps/sim-env/README.md).
+**Status:** proposal, not implemented on any robot. **Decision taken on 19 December 2026: option B (bounded resume), see below.** The simulation evidence is real; every threshold below marked **[H]** is a hypothesis to set with the phase 2 link measurements. Complements [`compute-topology.md`](compute-topology.md) (the `velocity_gate` on the SBC), [`wifi-network.md`](wifi-network.md) and the results in [`apps/sim-env`](../../apps/sim-env/README.md).
 
 ## The problem
 
@@ -41,10 +41,10 @@ Optional later: scale the allowed speed down as the age of the latest accepted c
 | Option | Behaviour | Cost |
 | --- | --- | --- |
 | **A. Strict** | After any expiry the robot stays stopped until the host sends an explicit re-arm (a new `go_to` from the agent, or a button) | Safest and simplest to explain; the robot would stop for harmless 0.6 s stalls and abandon its goal |
-| **B. Bounded resume (recommended to try first)** | Fresh commands resume the **same active goal** only if the gap was at most `resume_window` (**2 s [H]**, from the 1.75 s simulated boundary) **and** Nav2 has not aborted; beyond that, or after a Nav2 abort, a new goal is required | Matches what the simulation showed Nav2 does anyway; changes the wording of "no automatic resume" to "no automatic resume of a new or aborted motion" |
+| **B. Bounded resume (chosen)** | Fresh commands resume the **same active goal** only if the gap was at most `resume_window` (**2 s [H]**, from the 1.75 s simulated boundary) **and** Nav2 has not aborted; beyond that, or after a Nav2 abort, a new goal is required | Matches what the simulation showed Nav2 does anyway; changes the wording of "no automatic resume" to "no automatic resume of a new or aborted motion" |
 | **C. Free resume** | Fresh commands always resume | Not recommended: it hides link problems and relies on Nav2 alone |
 
-Recommendation: **implement the gate with A available as a switch and test B**, then decide with the phase 2 data. If B is chosen, update the safety wording in `custom-base.md`, `phases.md` and `compute-topology.md` in the same change.
+**Decision (author, 19 December 2026): B**, with A kept as a configuration switch in the gate. The 2 s resume window stays a hypothesis: confirm or shorten it with the phase 2 link data, and do not turn B into a requirement until the simulation test below shows its measured cost. The safety wording in `custom-base.md`, `phases.md` and `compute-topology.md` was updated in the same change; loss of orientation still never resumes by itself.
 
 ## How to test it in the simulation first
 
@@ -63,3 +63,52 @@ Recommendation: **implement the gate with A available as a switch and test B**, 
 - Behaviour with asymmetric outages (the simulation holds both directions alike) and with stalls on the way up only, which the probe showed can happen.
 - Behaviour on the real ESP32, the real USB link and real clocks; the simulation uses one machine's clock.
 - Whether a stamped command type is compatible with the Nav2 version used in phase 3.
+
+
+## Simulation results, 19 December 2026 (steps 1–4)
+
+Implemented the robot-side simulated `velocity_gate`, default **B**, with **A**
+as a parameter. The existing host envelope carries sequence, creation time and
+goal ID through the unchanged replay as `std_msgs/String`. The local collision
+monitor and final receipt watchdog remain downstream and unchanged. Detailed
+commands, every attempt and limitations are in the [phase 1 report](../../apps/sim-env/phase1/README.md#command-freshness-results).
+
+The physical matrix retained **78 attempts: 59 timing-valid, 19 invalid**. Both
+overall RTF and every complete 10 s window had to be at least 0.95. All requested
+slots obtained their valid repetitions except B at the 0.3 s hold: its third
+repetition exhausted three timing attempts, leaving **2/3 valid**. Unit checks
+passed (11 final tests); final scripted ROS checks passed **70/70**, after two
+retained test-harness failures in separate earlier attempts.
+
+No envelope over 250 ms was admitted in any physical attempt; maximum admitted
+age was **131.824 ms**. In the timing-valid 5 s release trials, first-second
+ground-truth displacement was **1.194 / 4.107 / 0.852 mm** without the gate and
+**0 / 0 / 0 mm** with B. At 2 s it was **11.049 / 16.537 / 20.614 mm** without
+and **0 / 0 / 0 mm** with B. Shorter holds include braking and legitimate fresh
+resume motion: an isolated stale-only causal displacement test was not run.
+Exactly **±50 ms did not fault**, following the rule “above 50 ms”; **±100 ms**
+each reported a fault and admitted zero commands in timing-valid simulation runs.
+Clock calibration was a separate known-offset oracle, not real network clock
+estimation.
+
+For the original 50 ms-link outage sweep, off / B / A arrivals were
+**3/3 / 3/3 / 0/3** at each of 1, 1.5 and 1.75 s, and **1/3 / 0/3 / 0/3** at
+2 s. B's median successful goal-time increases against the recorded gate-off
+runs were **0.434 / 1.166 / 0.232 s**, with median goal-error changes of
+**+12.1 / +0.2 / +8.8 mm**. A required a new goal; nine blocked actions were
+observed for five seconds and then explicitly canceled, not counted as natural
+Nav2 aborts. Each outage run had one gate expiry. At the shorter points B still
+had two receipt-watchdog expirations including idle expiry, versus one with A;
+the gate's earlier zero changed moving-watchdog counts from the historical one
+to zero, without eliminating the physical stop. Both local obstacle tests
+passed, with clearance **0.242409 m (B)** / **0.243778 m (A)**, zero measured
+final-second drift and an unexpired watchdog at the proximity stop.
+
+These small, nonconcurrent samples do not establish deterministic arrival rates
+or isolate CPU cost. Every **[H]** threshold remains a hypothesis. Missing valid
+B/0.3 s coverage, shorter-hold causal attribution, sample-scale/hard motor
+deadlines, real clocks, delayed goal status, source restarts, production QoS,
+asymmetric links and hardware remain unverified. Final invalid-input and
+new-goal-during-motion/interrupted-recovery hardening passed unit/ROS regression but the full Gazebo
+matrix was not rerun after it; those physical edge cases remain unverified.
+The draft is not promoted to a hardware requirement. Work stopped after step 4.

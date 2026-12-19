@@ -63,7 +63,7 @@ Numbers match the diagram.
 
 **Looking at a person.** The iPhone 7 detects the face on the ISP and moves its own pupil (loop L2, no network). It also sends `faces` (④); `head_bridge` converts them into a gaze target with a timed `gaze.set`; the iPhone 7 computes both pupils from it (①). If the person leaves the frame, the head pans and tilts toward the target within its range (servos on the ESP32, limits validated by the controller), and the agent may propose a base turn beyond ±45°, which Nav2 or the gate validates (⑦); the app never asks for motion.
 
-**Going somewhere.** Agent `go_to(place)` → Nav2 on the host plans with `/scan`, odometry and the map (⑧) → `/cmd_vel` (⑦) → `velocity_gate` on the SBC limits it or drops it if stale → ESP32 (⑨) → wheels (⑪). Any link loss ends in a stop without automatic resume.
+**Going somewhere.** Agent `go_to(place)` → Nav2 on the host plans with `/scan`, odometry and the map (⑧) → `/cmd_vel` (⑦) → `velocity_gate` on the SBC limits it or drops it if stale → ESP32 (⑨) → wheels (⑪). Any link loss ends in a stop. Motion resumes only under the bounded-resume rule of [`command-freshness.md`](command-freshness.md) (same goal, short gap, fresh commands, Nav2 not aborted); otherwise a new goal is needed.
 
 ## Variants and phases
 

@@ -12,5 +12,10 @@
   "outage5": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 5},
   "outage125": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.25},
   "outage150": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.5},
-  "outage175": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.75}
+  "outage175": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.75},
+  "freshhold03": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 0.3, "freshness_release": true},
+  "freshhold06": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 0.6, "freshness_release": true},
+  "freshhold10": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 1, "freshness_release": true},
+  "freshhold20": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 2, "freshness_release": true},
+  "freshhold50": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 5, "freshness_release": true}
 }

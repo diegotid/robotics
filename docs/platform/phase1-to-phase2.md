@@ -1,0 +1,66 @@
+# From phase 1 to phase 2: what is closed, what is deferred, what to measure on the robot
+
+Where the simulation stands against the phase 1 acceptance criterion in [`phases.md`](phases.md), the two checks to run before calling it closed, what is deliberately left for the physical robot, and what to measure there so the simulated values can be replaced by real ones.
+
+**Status:** proposal. Facts come from the runs recorded in [`apps/sim-env`](../../apps/sim-env/README.md) (one machine, deterministic simulation, synthetic model). Values marked **[H]** are hypotheses.
+
+## Phase 1 against its acceptance criterion
+
+| Criterion in `phases.md` | Result | Limit |
+| --- | --- | --- |
+| The simulated robot reaches the corner | Nav2 reached the goal 3 of 3 times, 111 to 127 mm from it, judged on ground truth | Short synthetic route; smooth rigid floor; AMCL on a saved map |
+| It stops in front of an obstacle | Stopped with 0.23 to 0.25 m of conservative clearance in every obstacle trial, including the link-impaired ones | The stop is done by the local collision monitor; the lidar is simulated |
+| It stops if the command link drops, even with the simulated delay | Constant delays up to 200 ms tolerated; outages up to 1.75 s still reach the goal 3 of 3 with the gate (option B), a 2 s outage fails; any outage above 0.5 s stops the robot | Simulation at real time only in the timing-valid runs; one network profile |
+| Record the CPU load of Nav2 and SLAM | Nav2 about 0.8 cores while navigating; SLAM about 0.08 cores while mapping | **Measured separately; Nav2 and SLAM Toolbox active together are not measured** |
+| No hardware, no internet at runtime | Every run used `--network none` | — |
+| Result to measure: the Mac as simulation environment and ROS 2 host | Gazebo Harmonic runs headless in the arm64 container; the Mac container with `rmw_zenoh` acted as ROS 2 host of the Pi over Wi-Fi | AWDL must be held down during measurements ([`wifi-network.md`](wifi-network.md)) |
+
+## Close before calling phase 1 done
+
+1. **Re-run the Gazebo regression on the final gate code.** The last hardening of the gate (invalid inputs, a new goal during motion, interrupted recovery) passed unit and ROS checks but not the full simulation. Repeat the flat-ground test, the route, one outage case and the obstacle stop with the gate active.
+2. **Measure Nav2 and SLAM Toolbox running together** (CPU per process, real-time factor), because the choice between variants T, M and E in [`custom-base.md`](custom-base.md) depends on it.
+
+## Deliberately deferred to the robot
+
+| Item | Why it cannot be settled in simulation |
+| --- | --- |
+| Real clocks between host and SBC, and clock offset estimation | The simulation uses one machine's clock; the gate was tested with a known injected offset |
+| Asymmetric links and stalls on the way up only | The probe showed they happen; the replay holds both directions alike |
+| Hard deadlines of the ESP32 and the USB serial link | Not modelled |
+| Real casters, thresholds, rugs and slip | The model has rigid cylinders, fixed support spheres raised 5 mm and a calibrated track of 0.250 m that is specific to this contact solver |
+| Real noise of the lidar and of the odometry | The imperfections are assumed values |
+| Production QoS and whether `rmw_zenoh` drops queued commands by lifespan | Not checked |
+| The 24 % of simulation attempts invalid for real-time factor | Unexplained; it limits how fast the simulation can be validated, not what the robot does. Revisit with a 6-vCPU test only if it becomes a bottleneck |
+| Short-hold displacement attributable to stale commands (0.3 to 1 s) | Mixed with braking and legitimate resume in the recorded runs |
+
+## What to measure on the robot to replace the simulated values
+
+| Simulated value | Source in simulation | How to measure it on the robot |
+| --- | --- | --- |
+| Effective wheel separation 0.250 m | Calibrated against ground truth (36 turns, error under 0.1 %) | Turn in place 10 times with a marked start; compare the odometry with the marks |
+| Stopping distance 95 to 97 mm at 0.15 m/s after the watchdog | Phase 1 watchdog test | Repeat at 0.15 and 0.3 m/s with a tape measure; this is also a phase 2 criterion |
+| Watchdog timeout 0.5 s | Hypothesis | Cut the commands with a timer and measure the time to the physical stop |
+| Crossing a 15 mm threshold with 150 mm ramps | 3 of 3 with raised supports | Cross the tallest real threshold from the home survey, supervised; record the wheel and caster behaviour |
+| Odometry and lidar noise | Assumed values | Drive a 1 m square (phase 2 criterion) and scan a wall at a known distance |
+| Tolerable link gaps | 1.75 s with the gate; above 0.5 s stops the robot | Run the 20 Hz probe along the real route with the robot moving; compare with the simulated envelope |
+| Resume window 2 s | Hypothesis from the simulated boundary | Confirm or shorten it from the real gap distribution |
+| Gate age limit 250 ms and offset limit 50 ms | Hypotheses | Set from the measured one-way delay and the real clock offset |
+
+## Purchase gate for block A
+
+From [`phases.md`](phases.md): block A is bought only when phase 1 has produced results, the home route is measured, and [`bom.md`](bom.md) lists candidates with reviewed datasheets.
+
+| Requirement | State |
+| --- | --- |
+| Phase 1 results | Done, apart from the two closing checks above |
+| Home route measured | Procedure in [`home-route-survey.md`](home-route-survey.md); not measured |
+| Motor datasheets reviewed, torque computed for the tallest threshold | Pending; needs the survey result |
+| Current prices on the day of purchase | Pending |
+
+Not a gate for block A, but needed before choosing the compute variant in phase 3: the Wi-Fi repeat on a fixed non-DFS channel (149 or 44) with the 1-hour run, and the same probe along the real route.
+
+## Decisions already taken
+
+- Resume policy after a short outage: option B, bounded resume, with option A as a switch ([`command-freshness.md`](command-freshness.md)).
+- Stopping and proximity stop stay on the robot; the host never takes part in them.
+- Variant T stays the default until the link and CPU data say otherwise.

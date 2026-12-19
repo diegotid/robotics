@@ -16,6 +16,7 @@ node.destroy_publisher(base.pub)
 profile = json.loads(Path('/results/experiment.json').read_text()) if Path('/results/experiment.json').exists() else {'link':False}
 base.pub = node.create_publisher(Twist, '/cmd_vel_raw' if profile['link'] else '/cmd_vel_nav', 1)
 trace, output, statuses = [], [], []
+gate_statuses = []
 link_states = []
 phase_pub = node.create_publisher(String, '/experiment/link_phase', 10)
 phase_sub = node.create_subscription(String, '/experiment/link_ready', lambda m: link_states.append(json.loads(m.data)), 10)
@@ -43,6 +44,7 @@ def observe():
 
 base.observers.append(observe)
 subscriptions = [
+    node.create_subscription(String, "/velocity_gate/status", lambda m: gate_statuses.append(json.loads(m.data)), 100),
     node.create_subscription(Twist, '/cmd_vel', lambda m: output.append({'wall_s': time.monotonic(), 'v': m.linear.x, 'w': m.angular.z}), 100),
     node.create_subscription(String, '/watchdog/status', lambda m: statuses.append(json.loads(m.data)), 100)]
 
@@ -106,6 +108,8 @@ def finish(report, filename):
             report['rtf_stop'] = True
             Path('/results/RTF_STOP').write_text(json.dumps({'rtf': report['rtf']}))
     report['link_phases'] = link_states
+    report['gate_statuses'] = gate_statuses
+    report['gate_final'] = gate_statuses[-1] if gate_statuses else None
     expires = [b for a,b in zip(statuses, statuses[1:]) if not a['expired'] and b['expired']]
     report['watchdog_expirations_total'] = len(expires)
     active_start = report.get('navigation_wall_start_s', start_wall or 0)

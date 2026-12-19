@@ -9,6 +9,8 @@ import yaml
 name = os.environ.get('PHASE1_PROFILE', 'clean')
 profile = json.loads(Path('/phase1/config/experiments.json').read_text())[name]
 profile.update({'name': name, 'seed': int(os.environ.get('PHASE1_SEED', '1'))})
+profile['gate'] = os.environ.get('PHASE1_GATE', 'off')
+profile['clock_offset_s'] = float(os.environ.get('PHASE1_CLOCK_OFFSET_S', '0'))
 profile['imperfection_parameters'] = json.loads(Path('/phase1/config/imperfections.json').read_text())
 if profile['imperfections']:
     tree = ET.parse('/results/base.sdf')

@@ -1,0 +1,12 @@
+velocity_gate:
+  ros__parameters:
+    max_age_s: 0.250
+    offset_limit_s: 0.050
+    recovery_commands: 5
+    resume_window_s: 2.0
+    resume_policy: B
+    clock_sample_timeout_s: 1.0
+    check_hz: 100.0
+    status_hz: 20.0
+    max_linear_m_s: 0.3
+    max_angular_rad_s: 0.8
