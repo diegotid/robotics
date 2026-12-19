@@ -1,0 +1,65 @@
+# Command freshness: rejecting old velocity commands after a link outage
+
+Draft policy for what the robot does with `/cmd_vel` commands that arrive late or in a burst after the Wi-Fi link stalls (variant T, where Nav2 runs on the host). It answers a gap found in the phase 1 simulation and leaves one decision to the author.
+
+**Status:** proposal, not implemented on any robot. The simulation evidence is real; every threshold below marked **[H]** is a hypothesis to set with the phase 2 link measurements. Complements [`compute-topology.md`](compute-topology.md) (the `velocity_gate` on the SBC), [`wifi-network.md`](wifi-network.md) and the results in [`apps/sim-env`](../../apps/sim-env/README.md).
+
+## The problem
+
+Today's stop logic is receipt-based. The simulated watchdog (and the ESP32 watchdog it models, ~500 ms) counts the time since a command **arrived**, not since it was **created**. In the phase 1 link tests:
+
+- A synthetic outage holds the messages (as a TCP queue does) and releases them when it ends. The watchdog expired as designed during the outage in every case from 1 s to 5 s, and the robot stopped.
+- After the release, old queued commands arrived at once and **re-armed the watchdog**, because a command that is old on creation looks new on receipt. In the 5 s runs the extra displacement was only 1.0, 1.2 and 4.5 mm, because the robot had already stopped and Nav2 had aborted, but nothing in the design guarantees that.
+- Navigation itself survived outages up to 1.75 s with 3 of 3 arrivals; at 2 s it reached the goal 1 of 3 times, because Nav2's controller refused transform data that was about 1.0 s old (its tolerance in the simulation is 0.3 s). That is Nav2 protecting itself, not a robot-level guarantee.
+
+So the robot has a stop for **silence** but not for **staleness**. Both are needed.
+
+## Where it lives
+
+| Link | Stop mechanism | Why there |
+| --- | --- | --- |
+| Host to SBC, over Wi-Fi (flow ⑦ in `compute-topology.md`) | **Freshness gate in `velocity_gate`** (this document) | The only link that can queue and release old data |
+| SBC to ESP32, USB serial | Receipt watchdog (~500 ms), unchanged | A wire does not queue minutes of commands; the gate has already filtered them |
+| Variants M and E | Not needed for navigation | Nav2 runs on the SBC; no command crosses Wi-Fi |
+
+## Proposed rules
+
+1. **Stamp at creation.** The host adds a sequence number and a creation time to each command (a stamped message, or an envelope around `Twist`). The simulation harness already carries such an envelope and reports its age; the production form has to be chosen against the Nav2 and `rmw_zenoh` versions in use (Nav2 on Jazzy publishes plain `Twist`; check before assuming a stamped type).
+2. **Reject on age.** The gate drops a command when `now - created > max_age`. Start at **250 ms [H]**: half the 500 ms watchdog, the same figure the probe uses as a pass criterion, and well above the measured one-way typical delay (about 8 to 60 ms).
+3. **Reject on order.** A sequence number lower than the last accepted one is dropped. Duplicates are dropped.
+4. **Do not rely on the transport to drop old data.** Whether `rmw_zenoh` honours a message lifespan or a shallow history for this topic must be checked; if it does not, the gate is the only protection. Prefer `best_effort` with depth 1 for `/cmd_vel`, since a late velocity is worth less than no velocity.
+5. **Clocks.** Age needs the host and the SBC clocks within a small error. Keep `chrony` running on both (already needed for `rmw_zenoh`'s timestamp check), have the gate measure the offset against the host, and treat an offset above **50 ms [H]** as a fault: stop and report. Without this, rule 2 either rejects good commands or accepts old ones.
+6. **After an expiry.** The gate zeroes the output, counts the expiry and, to leave the stopped state, needs **N consecutive fresh, ordered commands (N = 5 at 20 Hz, 250 ms [H])**, so a single lucky packet does not release a stop. This is separate from the resume decision below.
+7. **Report.** Publish counters (accepted, stale, out of order, expiries, offset) so every phase 2 and phase 3 run records how often the gate acted.
+
+Optional later: scale the allowed speed down as the age of the latest accepted command grows (a taper from full speed at 0 ms to zero at `max_age`). Not recommended in the first version; it adds a parameter that is hard to test.
+
+## Decision for the author: does the robot resume by itself?
+
+[`custom-base.md`](custom-base.md) and [`phases.md`](phases.md) say that loss of communication means stop with **no automatic resume**. The simulated watchdog, as built, resumes on fresh valid commands, and the measured Wi-Fi had stalls of about 0.5 s inside the bad episodes of the 1-hour run, and rare stalls up to 1.6 s in earlier 5-minute runs (one network, one pair of machines; see [`wifi-network.md`](wifi-network.md)). A strict rule would stop the robot, and wait for a new decision, every time.
+
+| Option | Behaviour | Cost |
+| --- | --- | --- |
+| **A. Strict** | After any expiry the robot stays stopped until the host sends an explicit re-arm (a new `go_to` from the agent, or a button) | Safest and simplest to explain; the robot would stop for harmless 0.6 s stalls and abandon its goal |
+| **B. Bounded resume (recommended to try first)** | Fresh commands resume the **same active goal** only if the gap was at most `resume_window` (**2 s [H]**, from the 1.75 s simulated boundary) **and** Nav2 has not aborted; beyond that, or after a Nav2 abort, a new goal is required | Matches what the simulation showed Nav2 does anyway; changes the wording of "no automatic resume" to "no automatic resume of a new or aborted motion" |
+| **C. Free resume** | Fresh commands always resume | Not recommended: it hides link problems and relies on Nav2 alone |
+
+Recommendation: **implement the gate with A available as a switch and test B**, then decide with the phase 2 data. If B is chosen, update the safety wording in `custom-base.md`, `phases.md` and `compute-topology.md` in the same change.
+
+## How to test it in the simulation first
+
+1. Extend the existing link harness with a stale-release case: hold commands for 0.3, 0.6, 1, 2 and 5 s, then release them in a burst, with the gate on and off.
+2. Check, on ground truth, that **no motion follows a command older than `max_age`**, and record the displacement after release (today: 1.0 to 4.5 mm without the gate).
+3. Inject a clock offset of ±50 and ±100 ms between host and robot sides and check that the gate faults rather than silently accepting.
+4. Repeat the outage sweep (1, 1.5, 1.75, 2 s) with option A and option B and compare arrivals, expiries and time to goal with the current numbers.
+5. Keep the obstacle stop test: the local collision monitor must still stop the robot with the gate active.
+
+**Acceptance for the draft to become a requirement:** zero commands older than `max_age` reach the motors in every run; zero displacement attributable to released stale commands; the obstacle stop unchanged; and the chosen resume option documented with its measured cost.
+
+## Unverified
+
+- Every **[H]** value.
+- Whether `rmw_zenoh` drops queued messages by lifespan or history for this topic.
+- Behaviour with asymmetric outages (the simulation holds both directions alike) and with stalls on the way up only, which the probe showed can happen.
+- Behaviour on the real ESP32, the real USB link and real clocks; the simulation uses one machine's clock.
+- Whether a stamped command type is compatible with the Nav2 version used in phase 3.
