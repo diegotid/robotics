@@ -9,5 +9,8 @@
   "stall": {"imperfections": true, "link": true, "trace": "wifi-ch112-2s-stall.csv", "peak_s": 70.297},
   "outage1": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1},
   "outage2": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 2},
-  "outage5": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 5}
+  "outage5": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 5},
+  "outage125": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.25},
+  "outage150": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.5},
+  "outage175": {"imperfections": true, "link": true, "delay_ms": 50, "outage_s": 1.75}
 }

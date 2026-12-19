@@ -26,6 +26,9 @@ window_sim = None
 rtf_windows = []
 last_truth_stamp = None
 last_input_wall = None
+criteria = json.loads(Path('/phase1/config/degradation_criteria.json').read_text())
+minimum_rtf = criteria['timing_valid_minimum_rtf']
+minimum_window_rtf = criteria.get('timing_valid_minimum_window_rtf', minimum_rtf)
 
 
 def observe():
@@ -59,11 +62,11 @@ def guard():
         rtf = (base.sim_time()-window_sim)/(now-window_wall)
         rtf_windows.append({'wall_s': now, 'seconds_wall': now-window_wall, 'rtf': rtf})
         window_wall, window_sim = now, base.sim_time()
-        if rtf < .95:
+        if rtf < minimum_window_rtf:
             Path('/results/RTF_STOP').write_text(json.dumps(rtf_windows[-1]))
             if os.environ.get('PHASE1_RTF_POLICY', 'stop') == 'stop':
-                raise RuntimeError(f'RTF {rtf:.5f} below 0.95: stop before continuing')
-            print(f'WARNING RTF {rtf:.5f} below 0.95: wall-time delay is scaled by this factor in simulation time', flush=True)
+                raise RuntimeError(f'RTF {rtf:.5f} below {minimum_window_rtf}: stop before continuing')
+            print(f'WARNING RTF {rtf:.5f} below {minimum_window_rtf}: wall-time delay is scaled by this factor in simulation time', flush=True)
 
 
 def publish(v=0., w=0., invalid=None):
@@ -95,8 +98,9 @@ def finish(report, filename):
         report['wall_start_s'], report['wall_end_s'] = start_wall, time.monotonic()
         report['rtf'] = (base.sim_time()-start_sim)/(report['wall_end_s']-start_wall)
         report['rtf_windows'] = rtf_windows
-        report['timing_valid'] = report['rtf'] >= .95 and all(v['rtf'] >= .95 for v in rtf_windows)
-        if report['rtf'] < .95:
+        report['timing_thresholds'] = {'overall': minimum_rtf, 'complete_10s_window': minimum_window_rtf}
+        report['timing_valid'] = report['rtf'] >= minimum_rtf and all(v['rtf'] >= minimum_window_rtf for v in rtf_windows)
+        if report['rtf'] < minimum_rtf:
             if os.environ.get('PHASE1_RTF_POLICY', 'stop') == 'stop':
                 report['pass'] = False
             report['rtf_stop'] = True
