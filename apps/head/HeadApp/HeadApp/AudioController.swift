@@ -37,6 +37,9 @@ nonisolated final class AudioController: SafeStateResponder, @unchecked Sendable
     private var clockErrorMs: Double?
     private var enginePolicy: EnginePolicy
     private var engineRunning = false
+    /// The idle stop was asked for and the hardware has not reported it yet. Without it the next
+    /// tick (50 ms later) asks again and the log shows the line twice.
+    private var stopRequested = false
     private var speechGeneration = 0
     private var timer: DispatchSourceTimer?
     private var lastStatus = ""
@@ -249,6 +252,7 @@ nonisolated final class AudioController: SafeStateResponder, @unchecked Sendable
 
         case .engineReady(let outputLatencyUs, let summary):
             engineRunning = true
+            stopRequested = false
             machine.setOutputLatency(us: outputLatencyUs)
             AppLog.info("audio", summary)
             refreshStatus(summary: "Audio running")
@@ -259,6 +263,7 @@ nonisolated final class AudioController: SafeStateResponder, @unchecked Sendable
 
         case .engineStopped:
             engineRunning = false
+            stopRequested = false
             AppLog.info("audio", "engine stopped")
             refreshStatus(summary: "Audio idle")
             updateTimer()
@@ -382,7 +387,8 @@ nonisolated final class AudioController: SafeStateResponder, @unchecked Sendable
         let nowUs = clockUs()
         run(.tick)
         let busy = machine.isBusy || soundsBusy(at: nowUs)
-        if enginePolicy.shouldStop(running: engineRunning, busy: busy, nowMs: nowUs / 1000) {
+        if !stopRequested, enginePolicy.shouldStop(running: engineRunning, busy: busy, nowMs: nowUs / 1000) {
+            stopRequested = true
             AppLog.info("audio", "engine idle, stopping it")
             hardware?.reset()
         }
