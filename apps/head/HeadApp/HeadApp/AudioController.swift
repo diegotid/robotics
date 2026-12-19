@@ -254,6 +254,9 @@ nonisolated final class AudioController: SafeStateResponder, @unchecked Sendable
             refreshStatus(summary: "Audio running")
             updateTimer()
 
+        case .engineRecovered(let tapReinstalled):
+            AppLog.info("audio", "engine formats settled after the start, engine restarted, microphone tap reinstalled: \(tapReinstalled)")
+
         case .engineStopped:
             engineRunning = false
             AppLog.info("audio", "engine stopped")

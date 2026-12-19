@@ -52,6 +52,9 @@ nonisolated final class AudioHardware: @unchecked Sendable {
         /// for the log (rates, buffer, route types: no names).
         case engineReady(outputLatencyUs: Int64, summary: String)
         case engineStopped
+        /// The system re-negotiated the audio formats just after the engine started, and the engine
+        /// was restarted (`tapReinstalled`: the microphone tap was put back with the new format).
+        case engineRecovered(tapReinstalled: Bool)
         /// Measured start of the first voice sample against the planned one, both in the phone clock.
         case speechStarted(plannedUs: Int64, actualUs: Int64)
     }
@@ -71,6 +74,11 @@ nonisolated final class AudioHardware: @unchecked Sendable {
     private var currentSpeech: (node: AVAudioPlayerNode, format: AVAudioFormat)?
     private var generation = 0
     private var tapInstalled = false
+    /// When the engine was last built (host uptime, nanoseconds), for the settling window.
+    private var builtAtNs: UInt64 = 0
+    /// A configuration change this soon after a start is the system settling the formats of voice
+    /// processing (seen about 100 ms after the start on the iPhone 7), not an interruption.
+    private static let settlingNs: UInt64 = 2_000_000_000
     private var observers: [NSObjectProtocol] = []
     private var systemObservers: [NSObjectProtocol] = []
 
@@ -278,6 +286,7 @@ nonisolated final class AudioHardware: @unchecked Sendable {
         self.speechNodes = nodes
         self.soundNodes = voices
         self.currentSpeech = nil
+        self.builtAtNs = DispatchTime.now().uptimeNanoseconds
         observeConfigurationChanges(of: engine)
 
         emit(.engineReady(outputLatencyUs: Int64(session.outputLatency * 1_000_000), summary: Self.summary(of: session, profile: wanted)))
@@ -419,13 +428,34 @@ nonisolated final class AudioHardware: @unchecked Sendable {
     }
 
     private func observeConfigurationChanges(of engine: AVAudioEngine) {
-        let emit = self.emit
         let token = NotificationCenter.default.addObserver(
             forName: .AVAudioEngineConfigurationChange, object: engine, queue: nil
-        ) { _ in
-            emit(.system(.engineConfigurationChanged))
+        ) { [weak self] _ in
+            self?.queue.async { self?.handleConfigurationChange() }
         }
         observers.append(token)
+    }
+
+    /// The engine stops itself when the hardware format changes. Right after a start that is the
+    /// system settling voice processing: restart the engine and put the tap back with the new
+    /// format. Later on it is a real change (another route, another sample rate): report it as an
+    /// interruption and let the controller drop the engine.
+    private func handleConfigurationChange() {
+        guard let engine else { return }
+        let settling = DispatchTime.now().uptimeNanoseconds - builtAtNs < Self.settlingNs
+        guard settling else {
+            emit(.system(.engineConfigurationChanged))
+            return
+        }
+        do {
+            let hadTap = tapInstalled
+            removeTap()
+            if !engine.isRunning { try engine.start() }
+            if hadTap { try installTap() }
+            emit(.engineRecovered(tapReinstalled: hadTap))
+        } catch {
+            emit(.system(.engineConfigurationChanged))
+        }
     }
 
     // MARK: - Log line

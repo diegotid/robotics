@@ -1,0 +1,140 @@
+"""Bench check of the audio of the eyes phone (piece 6). Quiet by design.
+
+    python examples/audio_check.py --url ws://PHONE:PORT/head mic        # talk quietly for 5 s
+    python examples/audio_check.py --url ws://PHONE:PORT/head tone       # a soft tone through the voice path
+    python examples/audio_check.py --url ws://PHONE:PORT/head cancel     # start a tone and cancel it
+    python examples/audio_check.py --url ws://PHONE:PORT/head sound      # the local sounds, one by one
+    python examples/audio_check.py --url ws://PHONE:PORT/head refuse     # 2001 and 2002 answers
+
+Nothing is written to disk: the microphone check prints counts and levels only.
+"""
+
+from __future__ import annotations
+
+import argparse
+import asyncio
+import math
+import struct
+
+from head_bridge import BridgeConfig, HeadClient
+
+
+async def open_mic(client: HeadClient, session: int, max_ms: int):
+    """mic.open that waits up to 30 s: the first one shows the permission prompt on the phone."""
+    client._mic_sessions.add(session)  # frames may follow the ack at once
+    reply = await client.request("mic.open", {"session": session, "max_ms": max_ms}, timeout=30)
+    if reply.type != "ack" or not reply.body["ok"]:
+        client._mic_sessions.discard(session)
+    return reply
+
+
+def rms(payload: bytes) -> float:
+    samples = struct.unpack(f"<{len(payload) // 2}h", payload)
+    return math.sqrt(sum(s * s for s in samples) / len(samples)) / 32768
+
+
+async def mic(client: HeadClient, seconds: float) -> None:
+    reply = await open_mic(client, 1, int(seconds * 1000))
+    print("mic.open ->", reply.type, reply.body)
+    if reply.type != "ack" or not reply.body["ok"]:
+        return
+    frames, levels, gaps, steps = 0, [], 0, set()
+    last = None
+    try:
+        while True:
+            frame = await client.next_frame(timeout=seconds + 2)
+            if last is not None:
+                gaps += frame.seq != last.seq + 1
+                steps.add(frame.t_us - last.t_us)
+            last = frame
+            frames += 1
+            levels.append(rms(frame.payload))
+            if frames % 25 == 0:
+                print(f"  {frames:4d} frames, level {'#' * int(levels[-1] * 200):<40}")
+    except asyncio.TimeoutError:
+        pass
+    closed = await client.wait_for("mic.closed", timeout=2)
+    print("mic.closed ->", closed.body)
+    print(f"frames {frames} (expected about {int(seconds * 50)}), seq gaps {gaps}, t_us steps {sorted(steps)[:5]}")
+    if not levels:
+        print("no frames: run the `logs` check to see why")
+        return
+    print(f"level min {min(levels):.4f} max {max(levels):.4f} (talking should raise the max well above the min)")
+    print("heartbeat mic_open now:", client.last_heartbeat.body["mic_open"] if client.last_heartbeat else "?")
+
+
+def tone_frames(rate: int, seconds: float, volume: float) -> list[bytes]:
+    count = int(rate * 0.02)
+    out, n = [], 0
+    for _ in range(int(seconds / 0.02)):
+        samples = [int(volume * 32767 * math.sin(2 * math.pi * 440 * (n + i) / rate)) for i in range(count)]
+        out.append(struct.pack(f"<{count}h", *samples))
+        n += count
+    return out
+
+
+async def tone(client: HeadClient, rate: int, seconds: float, cancel: bool) -> None:
+    await client.tts_begin(7, rate)
+    for index, frame in enumerate(tone_frames(rate, seconds, 0.05)):
+        await client.tts_audio(frame)
+        await asyncio.sleep(0.02)  # real-time pace
+        if cancel and index == 25:
+            print("tts.cancel ->", (await client.tts_cancel(7)).body)
+            break
+    else:
+        await client.tts_end()
+    for _ in range(2):
+        try:
+            print("tts.playout ->", (await client.wait_for("tts.playout", timeout=3)).body)
+        except asyncio.TimeoutError:
+            break
+
+
+async def sound(client: HeadClient) -> None:
+    for name in ("tick", "blip", "confirm", "sorry", "chime"):
+        print("sound.play", name)
+        await client.sound_play(name, gain=0.3)
+        await asyncio.sleep(1.2)
+    await client.sound_play("nope")
+    print("unknown id ->", (await client.wait_for("error", timeout=2)).body)
+
+
+async def logs(client: HeadClient) -> None:
+    dump = await client.log_request(max_lines=60, min_level="debug")
+    for line in dump.body["lines"]:
+        if line["subsystem"] in ("audio", "session", "safe", "refused"):
+            print(f"t={line['t']} {line['level']:<5} {line['subsystem']:<8} {line['message']}")
+
+
+async def refuse(client: HeadClient) -> None:
+    print("first  ", (await open_mic(client, 1, 5000)).body)
+    print("second ", (await open_mic(client, 2, 5000)).body, "(expect code 2001)")
+    print("wrong  ", (await client.mic_close(99)).body, "(expect code 2002)")
+    print("close  ", (await client.mic_close(1)).body)
+
+
+async def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--url", required=True)
+    parser.add_argument("check", choices=["mic", "tone", "cancel", "sound", "refuse", "logs"])
+    parser.add_argument("--seconds", type=float, default=5)
+    parser.add_argument("--rate", type=int, default=16000, choices=[16000, 22050, 24000, 48000])
+    args = parser.parse_args()
+    client = HeadClient(args.url, BridgeConfig())
+    await client.connect()
+    try:
+        if args.check == "mic":
+            await mic(client, args.seconds)
+        elif args.check in ("tone", "cancel"):
+            await tone(client, args.rate, args.seconds, cancel=args.check == "cancel")
+        elif args.check == "logs":
+            await logs(client)
+        elif args.check == "sound":
+            await sound(client)
+        else:
+            await refuse(client)
+    finally:
+        await client.close()
+
+
+asyncio.run(main())
