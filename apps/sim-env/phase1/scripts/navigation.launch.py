@@ -1,5 +1,6 @@
 """Noncomposed Nav2 nodes make command ownership and per-process CPU explicit."""
 import json
+import os
 from pathlib import Path
 from launch import LaunchDescription
 from launch_ros.actions import Node
@@ -18,6 +19,9 @@ def generate_launch_description():
         ('nav2_bt_navigator', 'bt_navigator', []),
         ('nav2_velocity_smoother', 'velocity_smoother', [('cmd_vel', '/cmd_vel_raw'), ('cmd_vel_smoothed', '/cmd_vel_smoothed')]),
         ('nav2_collision_monitor', 'collision_monitor', [])]
+    if os.environ.get('PHASE1_ONLINE_SLAM', '0') == '1':
+        # Online SLAM owns /map and map->odom; no AMCL or static map server.
+        specs = [s for s in specs if s[1] not in ('map_server', 'amcl')]
     for package, executable, remaps in specs:
         if linked and executable == 'velocity_smoother':
             remaps = [('cmd_vel', '/cmd_vel_raw'), ('cmd_vel_smoothed', '/host/cmd_vel')]

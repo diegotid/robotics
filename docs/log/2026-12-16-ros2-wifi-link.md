@@ -1,8 +1,8 @@
 # ROS 2 link between the Pi and the Mac over Wi-Fi (Dec 16th 2026)
 
-[Index](README.md) · Previous: [Compute thermal and power check](2026-12-15-pi-case-power.md) · Next: none yet
+[Index](README.md) · Previous: [Compute thermal and power check](2026-12-15-pi-case-power.md) · Next: [The base navigates in simulation on the Mac](2026-12-20-base-simulation.md)
 
-**Phase:** compute, variant T · **Hardware:** Raspberry Pi 4 Model B, 2 GB, Ubuntu Server 24.04 (64-bit), 32 GB microSD, and a MacBook Pro M1 Pro as the host · **Status:** done for discovery and message delivery; latency, loss and autostart not yet measured
+**Variant:** T · **Hardware:** Raspberry Pi 4 Model B, 2 GB, Ubuntu Server 24.04 (64-bit), 32 GB microSD, and a MacBook Pro M1 Pro as the host · **Status:** done for discovery and message delivery; latency, loss and autostart not yet measured
 
 ## Goal
 

@@ -2,7 +2,7 @@
 
 [Index](README.md) · Previous: none · Next: [Compute thermal and power check](2026-12-15-pi-case-power.md)
 
-**Phase:** 4 · **Hardware:** iPhone 7 (eyes) and iPhone 6s (mouth), no servos · **Status:** done for the screens; motion and audio come later
+**Hardware:** iPhone 7 (eyes) and iPhone 6s (mouth), no servos · **Status:** done for the screens; motion and audio come later
 
 ## Goal
 

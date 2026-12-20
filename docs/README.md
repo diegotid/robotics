@@ -12,6 +12,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`compute-topology.md`](platform/compute-topology.md) | Where each function runs (ESP32, SBC, iPhones, host, iMac, internet), flows between nodes, protocols and failure behaviour, with a [diagram](platform/compute-topology.svg) |
 | [`wifi-network.md`](platform/wifi-network.md) | Wi-Fi latency spikes between the Mac and the Pi: cause (AWDL), measurements, workaround and checklist for the dedicated robot network |
 | [`command-freshness.md`](platform/command-freshness.md) | Draft policy for rejecting old velocity commands after a Wi-Fi outage, with the resume options and how to test them in the simulation |
+| [`phase1-to-phase2.md`](platform/phase1-to-phase2.md) | Phase 1 results against its acceptance criterion, the two closing checks, what is deferred to the robot, what to measure there and the block A purchase gate |
 | [`home-route-survey.md`](platform/home-route-survey.md) | Procedure and template for measuring the home route (thresholds, widths, drops, floors, Wi-Fi) before buying block A |
 
 ## Design

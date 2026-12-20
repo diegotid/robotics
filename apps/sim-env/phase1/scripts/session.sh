@@ -40,19 +40,23 @@ fi
 if [[ "${PHASE1_PROFILE:-clean}" != clean ]]; then
   python3 /phase1/scripts/sensor_adapter.py > /results/sensor-adapter.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle ]]; then
+if [[ "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
   python3 /phase1/scripts/command_watchdog.py --ros-args --params-file /phase1/config/watchdog.yaml > /results/watchdog-node.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == mapping || "$1" == navigate || "$1" == obstacle ]]; then
+if [[ "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
   python3 /phase1/scripts/resource_monitor.py > /results/resource-monitor.log 2>&1 & pids+=("$!")
 fi
 if [[ "$1" == mapping ]]; then
   ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:=/phase1/config/slam.yaml > /results/slam.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == navigate || "$1" == obstacle ]]; then
+if [[ "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
   ros2 launch /phase1/scripts/navigation.launch.py > /results/navigation.log 2>&1 & pids+=("$!")
 fi
+if [[ "${PHASE1_ONLINE_SLAM:-0}" == 1 ]]; then
+  ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:=/phase1/config/slam.yaml > /results/slam.log 2>&1 & pids+=("$!")
+fi
 case "$1" in
+  gate-regression) python3 /phase1/scripts/gate_regression.py "$PHASE1_GATE_CASE" ;;
   navigate|obstacle) python3 /phase1/scripts/navigation_test.py "$1" ;;
   mapping) python3 /phase1/scripts/mapping_test.py ;;
   watchdog) python3 /phase1/scripts/watchdog_test.py ;;

@@ -17,5 +17,6 @@
   "freshhold06": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 0.6, "freshness_release": true},
   "freshhold10": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 1, "freshness_release": true},
   "freshhold20": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 2, "freshness_release": true},
-  "freshhold50": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 5, "freshness_release": true}
+  "freshhold50": {"imperfections": true, "link": true, "trace": "wifi-ch112-baseline.csv", "peak_s": 195.952, "outage_s": 5, "freshness_release": true},
+  "gateclean": {"imperfections": false, "link": true, "delay_ms": 0}
 }

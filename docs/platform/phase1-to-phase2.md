@@ -11,7 +11,7 @@ Where the simulation stands against the phase 1 acceptance criterion in [`phases
 | The simulated robot reaches the corner | Nav2 reached the goal 3 of 3 times, 111 to 127 mm from it, judged on ground truth | Short synthetic route; smooth rigid floor; AMCL on a saved map |
 | It stops in front of an obstacle | Stopped with 0.23 to 0.25 m of conservative clearance in every obstacle trial, including the link-impaired ones | The stop is done by the local collision monitor; the lidar is simulated |
 | It stops if the command link drops, even with the simulated delay | Constant delays up to 200 ms tolerated; outages up to 1.75 s still reach the goal 3 of 3 with the gate (option B), a 2 s outage fails; any outage above 0.5 s stops the robot | Simulation at real time only in the timing-valid runs; one network profile |
-| Record the CPU load of Nav2 and SLAM | Nav2 about 0.8 cores while navigating; SLAM about 0.08 cores while mapping | **Measured separately; Nav2 and SLAM Toolbox active together are not measured** |
+| Record the CPU load of Nav2 and SLAM | **Measured together, 20 December 2026:** Nav2 0.667–0.736 mean cores, SLAM 0.065–0.070; concurrent total **0.732–0.807 mean / 0.913 peak 1 s cores**, with 3 timing-valid ground-truth arrivals. [Every attempt and process/group CPU](../../apps/sim-env/phase1/README.md#phase1-closure-results) | Online SLAM replaces AMCL and supplies the live map and map-to-odom; the fresh-map route uses an autonomous corridor staging goal. One Mac/4-vCPU VM; three additional staged attempts were timing-invalid. Voice, LLM, larger maps and hardware CPU are unmeasured |
 | No hardware, no internet at runtime | Every run used `--network none` | — |
 | Result to measure: the Mac as simulation environment and ROS 2 host | Gazebo Harmonic runs headless in the arm64 container; the Mac container with `rmw_zenoh` acted as ROS 2 host of the Pi over Wi-Fi | AWDL must be held down during measurements ([`wifi-network.md`](wifi-network.md)) |
 
@@ -57,7 +57,7 @@ From [`phases.md`](phases.md): block A is bought only when phase 1 has produced 
 | Motor datasheets reviewed, torque computed for the tallest threshold | Pending; needs the survey result |
 | Current prices on the day of purchase | Pending |
 
-Not a gate for block A, but needed before choosing the compute variant in phase 3: the Wi-Fi repeat on a fixed non-DFS channel (149 or 44) with the 1-hour run, and the same probe along the real route.
+Not a gate for block A, but needed before choosing the compute variant in phase 3: the same probe along the real route with the robot moving, and a decision on the watchdog and the resume window against the measured stalls. Two 1-hour runs on each of channel 112 and channel 44 are already in [`wifi-network.md`](wifi-network.md): the channel did not remove the stalls (four to five over 250 ms per hour on channel 44, longest echo gaps 750 and 994 ms; up to 2,067 ms on channel 112), and the simulated navigation fails at 2 s, so the worst measured stall is at the simulated failure point. The cause of the stalls is still open (the Pi radio, the access point or the Mac radio).
 
 ## Decisions already taken
 

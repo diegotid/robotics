@@ -2,7 +2,7 @@
 
 [Index](README.md) · Previous: [Two-phone face](2026-12-14-two-phone-face.md) · Next: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md)
 
-**Phase:** compute, variant T (2 GB Raspberry Pi 4, the alternative in [`bom.md`](../platform/bom.md)) · **Hardware:** Raspberry Pi 4 Model B, 2 GB, in an aluminium case with two fans, USB-C power meter, 32 GB microSD · **Status:** done for power and temperature under CPU load; peripherals not yet measured
+**Variant:** T (2 GB Raspberry Pi 4, the alternative in [`bom.md`](../platform/bom.md)) · **Hardware:** Raspberry Pi 4 Model B, 2 GB, in an aluminium case with two fans, USB-C power meter, 32 GB microSD · **Status:** done for power and temperature under CPU load; peripherals not yet measured
 
 ## Goal
 
@@ -10,7 +10,7 @@ Decide whether the Pi 4 can be the onboard computer of variant T, where the Pi r
 
 ## What was done
 
-I kept variant T because the design keeps the heavy processing on the Mac in the early phases. I chose the 2 GB Pi 4 over the Pi Zero 2 W because it has 64-bit Linux, gigabit Ethernet and dual-band Wi-Fi.
+I kept variant T because the design keeps the heavy processing on the Mac at the start. I chose the 2 GB Pi 4 over the Pi Zero 2 W because it has 64-bit Linux, gigabit Ethernet and dual-band Wi-Fi.
 
 I first tested the bare board. A four-worker CPU stress test for three minutes reached 83 °C, and the firmware reported throttling flags (`throttled=0x80008`). The board needed a case.
 

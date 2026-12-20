@@ -5,7 +5,7 @@ import time
 from pathlib import Path
 
 GROUPS = ('gazebo','nav2','slam','replay_commands','replay_sensors','link_supervisor',
-          'sensor_adapter','link_io','test_driver','bridge','watchdog','monitor','other')
+          'sensor_adapter','link_io','velocity_gate','test_driver','bridge','watchdog','monitor','other')
 hz = os.sysconf('SC_CLK_TCK')
 previous = {}
 previous_threads = {}
@@ -19,11 +19,11 @@ def classify(exe, argv):
     if 'link_replay.py' in argv:
         return 'replay_commands' if 'replay_commands' in argv else 'replay_sensors'
     for script, group in [('link_supervisor.py','link_supervisor'),('sensor_adapter.py','sensor_adapter'),
-                          ('link_io.py','link_io'),('command_watchdog.py','watchdog'),
+                          ('link_io.py','link_io'),('velocity_gate.py','velocity_gate'),('command_watchdog.py','watchdog'),
                           ('resource_monitor.py','monitor')]:
         if script in argv: return group
     if 'gz sim' in argv or 'gz-sim' in exe: return 'gazebo'
-    if 'navigation_test.py' in argv or 'mapping_test.py' in argv: return 'test_driver'
+    if 'navigation_test.py' in argv or 'mapping_test.py' in argv or 'gate_regression.py' in argv: return 'test_driver'
     if 'parameter_bridge' in exe: return 'bridge'
     return 'other'
 
@@ -75,7 +75,7 @@ with Path('/results/cpu.jsonl').open('w',buffering=1) as output:
                 process_cores=(count-previous[key])/hz/elapsed if key in previous else 0.
                 if key in previous: totals[group]+=(count-previous[key])/hz
                 # Only executable names are persisted for auxiliary processes.
-                pids[group].append({'pid':int(path.name),'exe':exe if group in ('nav2','slam') else Path(exe).name,'cores':process_cores})
+                pids[group].append({'pid':int(path.name),'start_ticks':start,'exe':exe if group in ('nav2','slam') else Path(exe).name,'cores':process_cores})
                 if group=='gazebo':
                     for task in (path/'task').iterdir():
                         tcount,tstart=ticks(task/'stat')

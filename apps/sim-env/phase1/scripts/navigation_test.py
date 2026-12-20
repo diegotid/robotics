@@ -13,6 +13,8 @@ from nav2_msgs.action import NavigateToPose
 from nav2_msgs.msg import CollisionMonitorState
 from geometry_msgs.msg import PoseWithCovarianceStamped, Twist
 from action_msgs.msg import GoalStatus, GoalStatusArray
+from nav_msgs.msg import OccupancyGrid
+from rclpy.qos import QoSProfile, DurabilityPolicy
 from lifecycle_msgs.srv import GetState
 from std_srvs.srv import Trigger
 from test_support import snapshot, truth
@@ -20,12 +22,17 @@ from test_support import snapshot, truth
 mode = sys.argv[1]
 profile = json.loads(Path('/results/experiment.json').read_text()) if Path('/results/experiment.json').exists() else {'name':'clean','link':False}
 report = {'pass': True, 'mode': mode, 'experiment': profile}
+online_slam = os.environ.get('PHASE1_ONLINE_SLAM', '0') == '1'
+report['online_slam'] = online_slam
+maps = []
 localization = []
 collision = []
 subs = [e.node.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', lambda m: localization.append(m), 10),
     e.node.create_subscription(CollisionMonitorState, '/collision_monitor_state',
         lambda m: collision.append({'wall_s': time.monotonic(), 'action_type': m.action_type,
                                     'polygon_name': m.polygon_name}), 10)]
+map_sub = e.node.create_subscription(OccupancyGrid, '/map', lambda m: maps.append(m),
+    QoSProfile(depth=1,durability=DurabilityPolicy.TRANSIENT_LOCAL))
 fixture_goals = e.node.create_publisher(GoalStatusArray, '/experiment/goal_status', 10)
 raw = e.node.create_publisher(Twist, '/cmd_vel_raw', 1)
 action = ActionClient(e.node, NavigateToPose, '/navigate_to_pose')
@@ -42,13 +49,15 @@ def wait_until(predicate, seconds, description):
 
 try:
     e.begin()
-    wait_until(lambda: action.server_is_ready() and bool(localization) and ('map', 'odom') in e.base.transforms,
+    wait_until(lambda: action.server_is_ready() and bool(maps if online_slam else localization) and ('map', 'odom') in e.base.transforms,
                45, 'Nav2 action server, AMCL pose and map->odom')
     # Discovery alone is not activation. Require every managed lifecycle node
     # active in two complete polls before submitting a goal.
     managed = ('map_server', 'amcl', 'controller_server', 'planner_server',
                'smoother_server', 'behavior_server', 'bt_navigator',
                'velocity_smoother', 'collision_monitor')
+    if online_slam:
+        managed = tuple(n for n in managed if n not in ('map_server','amcl'))+('slam_toolbox',)
     clients = {name: e.node.create_client(GetState, '/'+name+'/get_state') for name in managed}
     wait_until(lambda: all(c.service_is_ready() for c in clients.values()), 45, 'all lifecycle services')
     active_polls = []
@@ -84,10 +93,18 @@ try:
         report['host_odom_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/odom')]
         report['host_tf_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/tf')]
         report['watchdog_input_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/cmd_vel_nav')]
-        assert set(report['host_tf_publishers']) <= {'amcl','link_host_io'} and 'link_host_io' in report['host_tf_publishers'], report['host_tf_publishers']
+        assert set(report['host_tf_publishers']) <= ({'slam_toolbox','link_host_io'} if online_slam else {'amcl','link_host_io'}) and 'link_host_io' in report['host_tf_publishers'], report['host_tf_publishers']
         assert report['watchdog_input_publishers'] == ['collision_monitor'], report['watchdog_input_publishers']
         assert report['host_scan_publishers'] == ['link_host_io'], report['host_scan_publishers']
         assert report['host_odom_publishers'] == ['link_host_io'], report['host_odom_publishers']
+    if online_slam:
+        report['map_publishers'] = [p.node_name for p in e.node.get_publishers_info_by_topic('/map')]
+        report['active_node_names'] = e.node.get_node_names()
+        assert report['map_publishers'] == ['slam_toolbox'], report['map_publishers']
+        assert 'amcl' not in report['active_node_names'] and 'map_server' not in report['active_node_names']
+        report['initial_map'] = {'width':maps[-1].info.width,'height':maps[-1].info.height,
+            'origin':[maps[-1].info.origin.position.x,maps[-1].info.origin.position.y],
+            'resolution':maps[-1].info.resolution,'known_cells':sum(v>=0 for v in maps[-1].data)}
     fixture = mode == 'obstacle' and profile.get('outage_s',0) >= 2
     report['obstacle_preposition_link_ms'] = 50 if fixture else None
     e.reset_link('fixture' if fixture else 'navigation')
@@ -97,6 +114,30 @@ try:
     goal.pose.pose.position.x, goal.pose.pose.position.y = 2.12, 1.0
     goal.pose.pose.orientation.z, goal.pose.pose.orientation.w = math.sin(math.pi/4), math.cos(math.pi/4)
     report['navigation_wall_start_s'] = time.monotonic()
+    if online_slam:
+        # A fresh online map cannot see the occluded corner at spawn. Use an
+        # autonomous staging goal in the initially visible corridor; no prior
+        # map, AMCL, ground-truth steering or SLAM/Nav2 retuning is introduced.
+        from copy import deepcopy
+        staging = deepcopy(goal)
+        staging.pose.pose.position.x, staging.pose.pose.position.y = 1.6, 0.
+        staging.pose.pose.orientation.z, staging.pose.pose.orientation.w = 0., 1.
+        stage_start = time.monotonic()
+        first = action.send_goal_async(staging)
+        wait_until(first.done, 10, 'staging goal acceptance')
+        handle = first.result()
+        assert handle.accepted, 'Staging goal rejected'
+        stage_result = handle.get_result_async()
+        wait_until(stage_result.done, 90, 'staging navigation result')
+        stage_end = time.monotonic()
+        report['navigation_intervals'] = [{'start':stage_start,'end':stage_end,'goal':'visible-corridor'}]
+        report['staging'] = {'action_status':stage_result.result().status,'truth':truth(),
+            'distance_m':math.dist(truth()[:2],(1.6,0.))}
+        assert stage_result.result().status == 4 and report['staging']['distance_m'] < .20, 'Staging arrival failed'
+        map_count = len(maps)
+        wait_until(lambda:len(maps)>map_count, 5, 'updated online map after staging')
+        goal.pose.header.stamp = e.latest['clock'].clock
+        report['corner_wall_start_s'] = time.monotonic()
     request = action.send_goal_async(goal)
     wait_until(request.done, 10, 'goal acceptance')
     handle = request.result()
@@ -133,6 +174,9 @@ try:
     report['action_error_code'] = getattr(result.result().result, 'error_code', None)
     report['action_error_message'] = getattr(result.result().result, 'error_msg', None)
     report['navigation_wall_end_s'] = time.monotonic()
+    if online_slam:
+        report['navigation_intervals'].append({'start':report['corner_wall_start_s'],
+            'end':report['navigation_wall_end_s'],'goal':'corner'})
     e.pump(2)
     if profile.get('freshness_release'):
         phase = next((p for p in reversed(e.link_states) if p['phase']=='navigation'), None)
@@ -215,6 +259,9 @@ finally:
     if 'truth' in e.latest:
         report['final_truth'] = truth()
         report.setdefault('goal_distance_m', math.dist(truth()[:2], (2.12,1.0)))
+    if online_slam and maps:
+        report['final_map'] = {'messages':len(maps),'width':maps[-1].info.width,'height':maps[-1].info.height,
+            'known_cells':sum(v>=0 for v in maps[-1].data)}
     raw.publish(Twist())
     e.finish(report, mode)
 raise SystemExit(0 if report['pass'] else 1)

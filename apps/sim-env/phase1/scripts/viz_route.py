@@ -47,6 +47,9 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("run_dir", help="a results/<run> folder with trace.json and corridor.sdf")
     p.add_argument("-o", "--out", help="output file (default <run_dir>/route.html)")
+    p.add_argument("--title", help="page title (default: 'Route replay: <run folder name>')")
+    p.add_argument("--loop", action="store_true",
+                   help="start playing at once and restart after a short pause when the run ends")
     a = p.parse_args()
 
     trace_path = os.path.join(a.run_dir, "trace.json")
@@ -61,6 +64,8 @@ def main() -> int:
                 round(s.get("pitch", 0.0), 4)] for s in trace]
     data = {
         "name": os.path.basename(os.path.normpath(a.run_dir)),
+        "title": a.title,
+        "loop": a.loop,
         "boxes": read_boxes(sdf_path),
         "samples": samples,
         "goal": GOAL,
@@ -120,7 +125,8 @@ input[type=range]{flex:1;min-width:160px}
 </main>
 <script>
 const D=__DATA__;
-document.getElementById('title').textContent='Route replay: '+D.name;
+const T=D.title||('Route replay: '+D.name);
+document.getElementById('title').textContent=T;document.title=T;
 const S=D.samples,NS='http://www.w3.org/2000/svg',svg=document.getElementById('svg');
 const X0=-1.25,X1=3.35,Y0=-0.85,Y1=2.85,K=200;
 svg.setAttribute('viewBox',`0 0 ${(X1-X0)*K} ${(Y1-Y0)*K}`);
@@ -168,7 +174,8 @@ function tick(ts){
   if(playing){
     if(last!==null){acc+=(ts-last)/1000*parseFloat(speed.value);
       while(i<S.length-1&&S[i+1][0]-S[0][0]<=S[i][0]-S[0][0]+acc){acc-=S[i+1][0]-S[i][0];i++}
-      if(i>=S.length-1){playing=false;play.textContent='Replay'}}
+      if(i>=S.length-1){playing=false;play.textContent='Replay';
+        if(D.loop)setTimeout(()=>{i=0;acc=0;last=null;playing=true;play.textContent='Pause'},1800)}}
     last=ts;draw();
   }
   requestAnimationFrame(tick);
