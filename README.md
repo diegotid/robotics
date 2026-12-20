@@ -28,7 +28,7 @@ The project is also a learning bench: mechanics, electronics, firmware, ROS 2, N
 
 ## Follow the build
 
-Curious how this gets made, not just what it is? The **[build log](docs/log/README.md)** records each milestone in order: what was tried, what was measured, what broke and what came next. The latest entry is [Compute thermal and power check](docs/log/2026-12-15-pi-case-power.md).
+Curious how this gets made, not just what it is? The **[build log](docs/log/README.md)** records each milestone in order: what was tried, what was measured, what broke and what came next. The latest entry is [The base navigates in simulation on the Mac](docs/log/2026-12-20-base-simulation.md).
 
 ## The face
 
