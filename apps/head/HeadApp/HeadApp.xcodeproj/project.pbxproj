@@ -10,6 +10,8 @@
 		F16F22B130CE204300EF8DA9 /* HeadCore in Frameworks */ = {isa = PBXBuildFile; productRef = F16F22B030CE204300EF8DA9 /* HeadCore */; };
 		F16F22B430CE204300EF8DA9 /* HeadFace in Frameworks */ = {isa = PBXBuildFile; productRef = F16F22B330CE204300EF8DA9 /* HeadFace */; };
 		F16F22B730CE204300EF8DA9 /* HeadTransport in Frameworks */ = {isa = PBXBuildFile; productRef = F16F22B630CE204300EF8DA9 /* HeadTransport */; };
+		F1E704C630D0B029005AD0E4 /* HeadPerception in Frameworks */ = {isa = PBXBuildFile; productRef = F1E704C530D0B029005AD0E4 /* HeadPerception */; };
+		F1E704CD30D6F2C0005AD0E4 /* HeadAudio in Frameworks */ = {isa = PBXBuildFile; productRef = F1E704CC30D6F2C0005AD0E4 /* HeadAudio */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -43,6 +45,8 @@
 			buildActionMask = 2147483647;
 			files = (
 				F16F22B130CE204300EF8DA9 /* HeadCore in Frameworks */,
+				F1E704CD30D6F2C0005AD0E4 /* HeadAudio in Frameworks */,
+				F1E704C630D0B029005AD0E4 /* HeadPerception in Frameworks */,
 				F16F22B430CE204300EF8DA9 /* HeadFace in Frameworks */,
 				F16F22B730CE204300EF8DA9 /* HeadTransport in Frameworks */,
 			);
@@ -90,6 +94,8 @@
 				F16F22B030CE204300EF8DA9 /* HeadCore */,
 				F16F22B330CE204300EF8DA9 /* HeadFace */,
 				F16F22B630CE204300EF8DA9 /* HeadTransport */,
+				F1E704C530D0B029005AD0E4 /* HeadPerception */,
+				F1E704CC30D6F2C0005AD0E4 /* HeadAudio */,
 			);
 			productName = HeadApp;
 			productReference = F16F22A130CE1FC100EF8DA9 /* HeadApp.app */;
@@ -123,6 +129,8 @@
 				F16F22AF30CE204300EF8DA9 /* XCLocalSwiftPackageReference "../HeadCore" */,
 				F16F22B230CE204300EF8DA9 /* XCLocalSwiftPackageReference "../HeadFace" */,
 				F16F22B530CE204300EF8DA9 /* XCLocalSwiftPackageReference "../HeadTransport" */,
+				F1E704C430D0B029005AD0E4 /* XCLocalSwiftPackageReference "../HeadPerception" */,
+				F1E704CB30D6F2C0005AD0E4 /* XCLocalSwiftPackageReference "../HeadAudio" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = F16F22A230CE1FC100EF8DA9 /* Products */;
@@ -398,6 +406,14 @@
 			isa = XCLocalSwiftPackageReference;
 			relativePath = ../HeadTransport;
 		};
+		F1E704C430D0B029005AD0E4 /* XCLocalSwiftPackageReference "../HeadPerception" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../HeadPerception;
+		};
+		F1E704CB30D6F2C0005AD0E4 /* XCLocalSwiftPackageReference "../HeadAudio" */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ../HeadAudio;
+		};
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -412,6 +428,14 @@
 		F16F22B630CE204300EF8DA9 /* HeadTransport */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = HeadTransport;
+		};
+		F1E704C530D0B029005AD0E4 /* HeadPerception */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HeadPerception;
+		};
+		F1E704CC30D6F2C0005AD0E4 /* HeadAudio */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = HeadAudio;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
