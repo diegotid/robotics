@@ -1,6 +1,6 @@
 # From phase 1 to phase 2: what is closed, what is deferred, what to measure on the robot
 
-Where the simulation stands against the phase 1 acceptance criterion in [`phases.md`](phases.md), the two checks to run before calling it closed, what is deliberately left for the physical robot, and what to measure there so the simulated values can be replaced by real ones.
+Where the simulation stands against the phase 1 acceptance criterion in [`phases.md`](phases.md), the two closing checks and their results, what is deliberately left for the physical robot, and what to measure there so the simulated values can be replaced by real ones.
 
 **Status:** proposal. Facts come from the runs recorded in [`apps/sim-env`](../../apps/sim-env/README.md) (one machine, deterministic simulation, synthetic model). Values marked **[H]** are hypotheses.
 
@@ -15,10 +15,12 @@ Where the simulation stands against the phase 1 acceptance criterion in [`phases
 | No hardware, no internet at runtime | Every run used `--network none` | — |
 | Result to measure: the Mac as simulation environment and ROS 2 host | Gazebo Harmonic runs headless in the arm64 container; the Mac container with `rmw_zenoh` acted as ROS 2 host of the Pi over Wi-Fi | AWDL must be held down during measurements ([`wifi-network.md`](wifi-network.md)) |
 
-## Close before calling phase 1 done
+## Closing checks (done, 20 December 2026)
 
-1. **Re-run the Gazebo regression on the final gate code.** The last hardening of the gate (invalid inputs, a new goal during motion, interrupted recovery) passed unit and ROS checks but not the full simulation. Repeat the flat-ground test, the route, one outage case and the obstacle stop with the gate active.
-2. **Measure Nav2 and SLAM Toolbox running together** (CPU per process, real-time factor), because the choice between variants T, M and E in [`custom-base.md`](custom-base.md) depends on it.
+Both ran on the unchanged final gate code, option B, with `--network none`. Details and every attempt: [final-gate regression and simultaneous Nav2/SLAM](../../apps/sim-env/phase1/README.md#final-gate-regression-and-simultaneous-nav2slam-20-december-2026).
+
+1. **Gazebo regression on the final gate code: 14 of 14 trials passed on their first attempt, all timing-valid.** Route goal errors 0.111–0.118 m; 1 s and 1.75 s outages 3 of 3 each (0.108–0.125 m and 0.119–0.124 m); obstacle stop with 0.246 m clearance. The new-goal, interrupted-recovery and invalid-input paths held the robot still (0 m settled drift) and rearmed only after an explicit new goal and fresh commands. Limit: the new goal is a synthetic fixture; replacing an executing navigation action was not exercised.
+2. **Nav2 and SLAM Toolbox together:** 0.732–0.807 mean cores, 0.913 peak, with 3 timing-valid ground-truth arrivals (see the CPU row above). This is the input for choosing between variants T, M and E in [`custom-base.md`](custom-base.md).
 
 ## Deliberately deferred to the robot
 
@@ -52,7 +54,7 @@ From [`phases.md`](phases.md): block A is bought only when phase 1 has produced 
 
 | Requirement | State |
 | --- | --- |
-| Phase 1 results | Done, apart from the two closing checks above |
+| Phase 1 results | Done, including the two closing checks |
 | Home route measured | Procedure in [`home-route-survey.md`](home-route-survey.md); not measured |
 | Motor datasheets reviewed, torque computed for the tallest threshold | Pending; needs the survey result |
 | Current prices on the day of purchase | Pending |
