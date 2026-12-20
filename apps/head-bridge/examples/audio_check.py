@@ -6,6 +6,8 @@
     python examples/audio_check.py --url ws://PHONE:PORT/head sound      # the local sounds, one by one
     python examples/audio_check.py --url ws://PHONE:PORT/head refuse     # 2001 and 2002 answers
     python examples/audio_check.py --url ws://PHONE:PORT/head safe       # safe_state with the microphone open
+    python examples/audio_check.py --url ws://PHONE:PORT/head pause      # a 300 ms hole in a soft tone: underruns 1
+    python examples/audio_check.py --url ws://PHONE:PORT/head safe_voice # safe_state while a soft tone plays
 
 Nothing is written to disk unless you ask: the microphone check prints counts and levels only.
 To listen to what the phone sends, add `--save /tmp/mic.wav` to the `mic` check (the file holds
@@ -109,6 +111,51 @@ async def tone(client: HeadClient, rate: int, seconds: float, cancel: bool) -> N
             break
 
 
+async def pace(start: float, index: int) -> None:
+    """Wait until frame `index` is due, counting 20 ms per frame from `start`."""
+    await asyncio.sleep(max(0.0, start + (index + 1) * 0.02 - time.monotonic()))
+
+
+async def playouts(client: HeadClient) -> None:
+    for _ in range(2):
+        try:
+            print("tts.playout ->", (await client.wait_for("tts.playout", timeout=3)).body)
+        except asyncio.TimeoutError:
+            break
+
+
+async def pause(client: HeadClient, rate: int, hole_ms: int) -> None:
+    """A soft tone with a hole in the middle (300 ms by default): the player runs dry once."""
+    frames = tone_frames(rate, 2.0, 0.05)
+    await client.tts_begin(7, rate)
+    start = time.monotonic()
+    for index in range(50):
+        await client.tts_audio(frames[index])
+        await pace(start, index)
+    print(f"pausing the stream for {hole_ms} ms")
+    await asyncio.sleep(hole_ms / 1000)
+    start = time.monotonic()
+    for index in range(50, 100):
+        await client.tts_audio(frames[index])
+        await pace(start, index - 50)
+    await client.tts_end()
+    await playouts(client)
+    print("(expect underruns 1, cancelled False)")
+
+
+async def safe_voice(client: HeadClient, rate: int) -> None:
+    """A soft tone and a safe_state after half a second: the utterance must be cancelled."""
+    frames = tone_frames(rate, 5.0, 0.05)
+    await client.tts_begin(7, rate)
+    start = time.monotonic()
+    for index in range(25):
+        await client.tts_audio(frames[index])
+        await pace(start, index)
+    print("safe_state ->", (await client.safe_state("audio_check")).body)
+    await playouts(client)
+    print("(expect a second tts.playout with cancelled True, and silence at once)")
+
+
 async def sound(client: HeadClient) -> None:
     for name in ("tick", "blip", "confirm", "sorry", "chime"):
         print("sound.play", name)
@@ -164,9 +211,10 @@ async def refuse(client: HeadClient) -> None:
 async def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--url", required=True)
-    parser.add_argument("check", choices=["mic", "tone", "cancel", "sound", "refuse", "logs", "safe"])
+    parser.add_argument("check", choices=["mic", "tone", "cancel", "sound", "refuse", "logs", "safe", "pause", "safe_voice"])
     parser.add_argument("--seconds", type=float, default=5)
     parser.add_argument("--rate", type=int, default=16000, choices=[16000, 22050, 24000, 48000])
+    parser.add_argument("--hole-ms", type=int, default=300, help="pause check only: length of the hole in the stream")
     parser.add_argument("--save", metavar="FILE.wav", help="mic check only: write the received speech to this WAV on this Mac")
     args = parser.parse_args()
     client = HeadClient(args.url, BridgeConfig())
@@ -180,6 +228,10 @@ async def main() -> None:
             await logs(client)
         elif args.check == "safe":
             await safe(client)
+        elif args.check == "pause":
+            await pause(client, args.rate, args.hole_ms)
+        elif args.check == "safe_voice":
+            await safe_voice(client, args.rate)
         elif args.check == "sound":
             await sound(client)
         else:
