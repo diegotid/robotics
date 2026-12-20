@@ -8,6 +8,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | --- | --- |
 | [`custom-base.md`](platform/custom-base.md) | Wheeled mobile platform built from parts: architecture, compute variants and safety |
 | [`phases.md`](platform/phases.md) | Roadmap with acceptance criteria and purchase gates |
+| [`drive-torque.md`](platform/drive-torque.md) | First torque estimate for the drive and the caster: rug edges, rolling resistance, traction and decision rules for the survey |
 | [`bom.md`](platform/bom.md) | Bill of materials by block (no prices), three compute variants and pending checks |
 | [`compute-topology.md`](platform/compute-topology.md) | Where each function runs (ESP32, SBC, iPhones, host, iMac, internet), flows between nodes, protocols and failure behaviour, with a [diagram](platform/compute-topology.svg) |
 | [`wifi-network.md`](platform/wifi-network.md) | Wi-Fi latency spikes between the Mac and the Pi: cause (AWDL), measurements, workaround and checklist for the dedicated robot network |

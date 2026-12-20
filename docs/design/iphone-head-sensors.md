@@ -40,7 +40,7 @@ Each decision includes its trade-off: what is gained, what is paid and when to r
 | Audio | **Own channel** (PCM over WebSocket) with `AVAudioEngine` and voice processing, not WebRTC audio | Buffering and sync have to be built, but echo cancellation also covers the local sounds |
 | Link | One WebSocket per phone; the app is the server and the bridge (Mac, later SBC) is the client | The phone advertises the service; the same design works over Wi-Fi and over USB |
 | Kiosk | Guided Access on the bench; **supervised Single App Mode** on the robot | Supervision erases the device, but it survives restarts |
-| Toolchain | Code written on the **MacBook Pro** (Xcode 27.2) under compatibility rules; the **iMac on macOS 15.8.3 with Xcode 26.3** makes the build that goes to the phones and debugs it. The iMac is also the **host** at runtime. The iMac does not upgrade to macOS 27 | Two machines and a frozen toolchain, in exchange for the supported path with a debugger and no changes to either system |
+| Toolchain | Code written on the **MacBook Pro** (Xcode 27.2) under compatibility rules; the **iMac on macOS 15.8.3 with Xcode 26.3** makes the build that goes to the phones and debugs it. The **MacBook Pro** is the **host** at runtime (bridge, STT, LLM, TTS, ROS 2) and the iMac only builds; this reverses the 12/12/2026 decision and follows the host check of `phases.md` (H0). The iMac does not upgrade to macOS 27 | Two machines and a frozen toolchain, in exchange for the supported path with a debugger and no changes to either system |
 | Signing | **Paid account** (decided): Ad Hoc or development profile with the two devices registered, renewed once a year | Annual renewal that needs a working iOS 15 toolchain, instead of eyes that stop opening every 7 days |
 | Power | Charging controlled by the robot with hysteresis (40–80 %) and a thermal ladder in the app | More electronics in exchange for not keeping ten-year-old batteries hot at 100 % |
 
@@ -284,7 +284,7 @@ The main development Mac is a **MacBook Pro 2021 with M1 Pro** running **macOS 2
 | --- | --- |
 | Head app (Swift) | Final build, signing, install and debugging on the **iMac** with Xcode 26.3 (project created there, classic format) |
 | Editing and first compile | On the **MacBook Pro** with Xcode 27.2, keeping the project in the classic format and Swift 6.2 (rules in `dev-environment.local.md`); builds made there never go to the phones |
-| Bridge, STT, LLM, TTS, ROS 2 at runtime | On the **iMac** (host, decided 12/12/2026) |
+| Bridge, STT, LLM, TTS, ROS 2 at runtime | On the **MacBook Pro** (host). The iMac (8 GB of RAM, Intel) only builds and installs the app; it was proposed as host on 12/12/2026 and discarded on 21/12/2026 |
 | Source code | Same Git repository on both Macs; the Xcode project must open in 26.3, so do not adopt Xcode 27-only features in it |
 | iMac macOS | **Stay on macOS 15 or 26**. Turn off automatic macOS updates on the iMac: an upgrade to macOS 27 would bring Xcode 27, which cannot debug iOS 15, and Xcode 26.x is not supported on macOS 27 [F] |
 | Kiosk and supervision | Apple Configurator on the iMac (2.20 runs on macOS 15.7 or later [F]) |

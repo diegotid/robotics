@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <img alt="Status: early design" src="https://img.shields.io/badge/status-early%20design-orange">
+  <img alt="Status: early build" src="https://img.shields.io/badge/status-early%20build-orange">
   <img alt="Hardware: not validated" src="https://img.shields.io/badge/hardware-not%20validated-lightgrey">
   <img alt="ROS 2 Jazzy" src="https://img.shields.io/badge/ROS%202-Jazzy-22314E">
   <img alt="Local-first AI" src="https://img.shields.io/badge/AI-local--first-2a7f79">
@@ -24,7 +24,7 @@ A small home robot for playing with music, sounds and short phrases in Spanish. 
 
 The project is also a learning bench: mechanics, electronics, firmware, ROS 2, Nav2, simulation and conversational agents in one small system, with the same conceptual stack as a humanoid platform.
 
-> **Status.** Everything is at design stage. No hardware has been bought or validated, and cost and mass figures are estimates. Each document states its own level of confidence.
+> **Status (20 Dec 2026).** The head app runs on the reused iPhones (face, camera, microphone, voice) and its acceptance measurements are pending. The base navigates in simulation and the ROS 2 link to a Raspberry Pi is validated over Wi-Fi. No part of the base has been bought; cost and mass figures are estimates. Each document states its own level of confidence.
 
 ## Follow the build
 
