@@ -77,13 +77,13 @@ def wait_for(predicate, seconds):
 
 def truth():
     items = latest['truth'].transforms
-    t = next(t for t in items if t.child_frame_id == 'companion')
+    t = next(t for t in items if t.child_frame_id == 'quillo')
     return (t.transform.translation.x, t.transform.translation.y, yaw(t.transform.rotation))
 
 
 def snapshot():
     p = latest['odom'].pose.pose
-    tr = next(t for t in latest['truth'].transforms if t.child_frame_id == 'companion')
+    tr = next(t for t in latest['truth'].transforms if t.child_frame_id == 'quillo')
     return {'truth': truth(), 'odom': (p.position.x, p.position.y, yaw(p.orientation)),
             'truth_stamp_s': tr.header.stamp.sec+tr.header.stamp.nanosec/1e9,
             'odom_stamp_s': latest['odom'].header.stamp.sec+latest['odom'].header.stamp.nanosec/1e9}

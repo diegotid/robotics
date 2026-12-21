@@ -29,17 +29,17 @@
   gz_type_name: gz.msgs.Model
   direction: GZ_TO_ROS
 - ros_topic_name: /ground_truth
-  gz_topic_name: /model/companion/pose
+  gz_topic_name: /model/quillo/pose
   ros_type_name: tf2_msgs/msg/TFMessage
   gz_type_name: gz.msgs.Pose_V
   direction: GZ_TO_ROS
 - ros_topic_name: /diagnostics/left_contacts
-  gz_topic_name: /world/corridor/model/companion/link/left_wheel/sensor/left_contact/contact
+  gz_topic_name: /world/corridor/model/quillo/link/left_wheel/sensor/left_contact/contact
   ros_type_name: ros_gz_interfaces/msg/Contacts
   gz_type_name: gz.msgs.Contacts
   direction: GZ_TO_ROS
 - ros_topic_name: /diagnostics/right_contacts
-  gz_topic_name: /world/corridor/model/companion/link/right_wheel/sensor/right_contact/contact
+  gz_topic_name: /world/corridor/model/quillo/link/right_wheel/sensor/right_contact/contact
   ros_type_name: ros_gz_interfaces/msg/Contacts
   gz_type_name: gz.msgs.Contacts
   direction: GZ_TO_ROS

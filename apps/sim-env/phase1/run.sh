@@ -12,5 +12,5 @@ if [[ "${1:-test}" == navigate || "${1:-test}" == obstacle || "${1:-test}" == ga
   extra=(-v "$here/results/$map_run:/map:ro")
 fi
 exec docker run --rm -e PHASE1_ONLINE_SLAM="${PHASE1_ONLINE_SLAM:-0}" -e PHASE1_GATE_CASE="${PHASE1_GATE_CASE:-teleop}" -e PHASE1_GATE_OBSERVE_S="${PHASE1_GATE_OBSERVE_S:-0}" -e PHASE1_GATE="${PHASE1_GATE:-off}" -e PHASE1_CLOCK_OFFSET_S="${PHASE1_CLOCK_OFFSET_S:-0}" -e PHASE1_PROFILE="${4:-clean}" -e PHASE1_SEED="${5:-1}" -e PHASE1_RTF_POLICY="${PHASE1_RTF_POLICY:-stop}" --init --network none --shm-size=1g \
-  "${extra[@]}" -v "$here/../../ros2-link/replay/traces:/traces:ro" -v "$here:/phase1:ro" -v "$here/results/$label:/results" \
+  ${extra[@]+"${extra[@]}"} -v "$here/../../ros2-link/replay/traces:/traces:ro" -v "$here:/phase1:ro" -v "$here/results/$label:/results" \
   robotics/sim-env:jazzy bash -c 'cp /phase1/scripts/session.sh /results/session.sh; exec bash /results/session.sh "$1"' phase1 "${1:-test}"

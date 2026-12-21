@@ -31,7 +31,7 @@ def read_boxes(sdf_path):
     out = []
     for model in ET.parse(sdf_path).getroot().iter("model"):
         name = model.get("name")
-        if name in ("floor", "companion"):
+        if name in ("floor", "companion", "quillo"):
             continue
         pose = (model.findtext("pose") or "0 0 0 0 0 0").split()
         size = model.find(".//collision/geometry/box/size")

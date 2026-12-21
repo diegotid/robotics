@@ -31,7 +31,7 @@ def sample():
     if t-last_sample < 0.049:
         return
     last_sample = t
-    tr = next(t for t in latest['truth'].transforms if t.child_frame_id == 'companion')
+    tr = next(t for t in latest['truth'].transforms if t.child_frame_id == 'quillo')
     q = tr.transform.rotation
     trace.append({'t': t, **snapshot(), 'z': tr.transform.translation.z,
                   'roll': math.atan2(2*(q.w*q.x+q.y*q.z), 1-2*(q.x*q.x+q.y*q.y)),
