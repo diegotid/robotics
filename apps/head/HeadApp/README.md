@@ -135,3 +135,14 @@ Not verified: a ring that has actually wrapped around on a phone (only in `LogRi
 - Live `log` lines leave with the heartbeat, so they arrive up to `heartbeat_ms` late and only while the clock is synchronized (the heartbeat starts at the first `clock.set`). Before that, and after the link is lost, lines wait in the ring.
 - `dropped` in a `log.dump` counts lines overwritten by the ring, not lines left out by `max_lines` or `min_level` (D15).
 - A command refused in `ack` or `error` is the app's choice where the protocol leaves the code open (`2002` for closing a session that does not exist, `2003` for an unknown sound id, `3005` for the rest, `2001` for a `tts.begin` while an utterance is active: see D23 to D33 in the [conformance notes](../conformance/README.md)).
+
+## H1 bench variant (piece 7)
+
+Debug builds accept the launch argument `--h1-keep-audio-warm`, which passes
+`engineIdleStopMs: nil` to `AudioController`. Without it, and always in Release,
+the existing 5 s idle stop remains. This is a local bench switch, not a protocol
+command or a persistent setting. A `warm-nil` label in the bridge does not enable
+it. Build/install through the iMac gate and verify the actual launch before
+measuring. Procedures and the pending hardware results are in the
+[H1 runbook](../../../docs/software/head-h1-measurement.md) and
+[results table](../../../docs/software/head-h1-results.md).

@@ -69,3 +69,21 @@ asyncio.run(main())
 - The simulator is a test double. It does not prove that the real app behaves the same; the shared corpus and the specification do that job.
 - Interpretation decisions that the specification leaves open are listed in [`../head/conformance/README.md`](../head/conformance/README.md).
 - No TLS, as in protocol v1.
+
+## H1 measurement bench (piece 7)
+
+`python -m head_bridge.h1 --help` exposes `gaze`, `sound`, `timing`, `echo`,
+`health`, `reconnect` and numeric CSV `score` commands. Protocol v1 is unchanged.
+The [measurement runbook](../../docs/software/head-h1-measurement.md) covers the
+external 240 fps/audio procedures, warm/cold/nil engine variants, local STT on
+the **MacBook Pro**, microphone session renewal gaps, and optical timing uncertainty.
+The [results table](../../docs/software/head-h1-results.md) separates physical H1
+results (pending) from verified tools and earlier piece 6 observations.
+
+The bench needs Tk, eSpeak NG and a local whisper.cpp server/model in addition
+to the Python dependencies. Audio and transcripts remain in memory; optional
+JSONL output contains only selected numeric metrics/configuration, never raw
+protocol logs, faces, addresses, media or transcripts. Do not use the audio
+check's `--save` for the echo test. `HeadClient(retain_frames=False)` supports
+callback-only consumers without duplicating microphone audio in its frame queue;
+`on_hello` observes hello reception before clock synchronization.

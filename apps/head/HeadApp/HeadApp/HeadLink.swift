@@ -61,7 +61,16 @@ final class HeadLink {
 
         // Audio exists for both roles, but only the eyes phone ever touches AVFoundation. Nothing
         // runs until the bridge asks: the microphone is closed and the engine is not built.
-        let audio = AudioController(role: role, transport: transport, publishStatus: onAudioStatus)
+        #if DEBUG
+        // H1 bench only: keep the exact nil policy reachable without a protocol change.
+        let idleStopMs: Int? = ProcessInfo.processInfo.arguments.contains("--h1-keep-audio-warm") ? nil : 5_000
+        #else
+        let idleStopMs: Int? = 5_000
+        #endif
+        let audio = AudioController(
+            role: role, transport: transport, engineIdleStopMs: idleStopMs,
+            publishStatus: onAudioStatus
+        )
         self.audio = audio
 
         let host = HeadSessionHost(

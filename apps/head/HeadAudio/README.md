@@ -94,3 +94,9 @@ Needs the phone (nothing of this is covered by `swift test`): the permission pro
 - If the microphone permission is granted for the first time while an utterance is playing (a rare first-use case), the engine is rebuilt in `conversation` and the utterance is cancelled by the stall watchdog after 10 s.
 - The `2004` report and the `1004` for a full buffer share one rate limit.
 - Found on the iPhone 7 (19 December 2026): about 100 ms after the conversation engine starts, iOS posts `AVAudioEngineConfigurationChange` (voice processing settling its formats) and the engine stops itself. `AudioHardware` treats a change within 2 s of a start as settling: it restarts the engine and reinstalls the microphone tap. A voice utterance whose first chunk was scheduled inside that window can lose it (the stall watchdog then cancels it); not yet seen. Later changes are real interruptions.
+
+Piece 7 now has a [measurement runbook](../../../docs/software/head-h1-measurement.md)
+and [results table](../../../docs/software/head-h1-results.md). The external
+acoustic start is still pending: the earlier ~0.45 s excess in the reported
+interval is not itself a measurement of speaker onset. Neither `started_at` nor
+the buffer has been changed without that evidence.

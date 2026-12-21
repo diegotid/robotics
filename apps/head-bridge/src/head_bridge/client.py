@@ -84,7 +84,12 @@ def backoff_delays() -> Iterator[float]:
 
 
 class HeadClient:
-    """One WebSocket link to one phone. Create, ``await connect()``, use, ``await close()``."""
+    """One WebSocket link to one phone. Create, ``await connect()``, use, ``await close()``.
+
+    ``on_hello`` runs synchronously on receipt before handshake clock synchronization.
+    ``retain_frames=False`` delivers accepted media only to ``on_frame``; ``next_frame``
+    is then unused. Defaults preserve the queue-based interface for existing callers.
+    """
 
     def __init__(
         self,
@@ -94,12 +99,16 @@ class HeadClient:
         clock: MonotonicClock | None = None,
         on_message: Callable[[Message], None] | None = None,
         on_frame: Callable[[BinaryFrame], None] | None = None,
+        on_hello: Callable[[Message], None] | None = None,
+        retain_frames: bool = True,
     ) -> None:
         self.url = url
         self.config = config or BridgeConfig()
         self.clock = clock or MonotonicClock()
         self._on_message = on_message
         self._on_frame = on_frame
+        self._on_hello = on_hello
+        self._retain_frames = retain_frames
 
         self.hello: Message | None = None
         self.role: str | None = None
@@ -356,6 +365,8 @@ class HeadClient:
         if kind == "hello":
             if self._hello_future is not None and not self._hello_future.done():
                 self._hello_future.set_result(message)
+                if self._on_hello is not None:
+                    self._on_hello(message)
             else:
                 raise ProtocolError(Err.UNKNOWN_TYPE, "hello received twice")
             return
@@ -404,7 +415,8 @@ class HeadClient:
         except ProtocolError:
             self.discarded_frames += 1
             raise
-        self._frames.put_nowait(frame)
+        if self._retain_frames:
+            self._frames.put_nowait(frame)
         if self._on_frame is not None:
             self._on_frame(frame)
 
