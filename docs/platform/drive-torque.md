@@ -2,7 +2,7 @@
 
 First calculation for the purchase gate of block A in [`phases.md`](phases.md) ("motor datasheets reviewed, torque computed for the tallest threshold"). The house has no level changes except rugs, so the obstacle is the **edge of a rug** and the **pile** it adds to rolling resistance. The measured heights come from [`home-route-survey.md`](home-route-survey.md); this document gives the numbers to compare them with.
 
-**Status:** proposal. A quasi-static estimate with assumed values, no motor datasheet reviewed and nothing measured. Values marked **[H]** are hypotheses. It is a first filter for choosing parts, not a proof that the robot crosses a rug.
+**Status:** quasi-static estimate with assumed values, supplemented by rigid-contact geometry simulation. No motor datasheet or real traction measurement has been validated. Values marked **[H]** are hypotheses. It is a first filter for choosing parts, not a proof that the robot crosses a rug.
 
 ## Assumptions
 
@@ -71,6 +71,31 @@ The drive wheels can push at most `μ · load` before they slip: **about 21 to 2
 | 10 to 20 mm | Fix the edge or avoid it in the route; or a larger wheel and caster and a lower-speed motor; the model asks for 7 to 12 kg·cm at the wheel |
 | Above 20 mm | Not a rug: treat it as a threshold and use a ramp |
 
+## Result with the measured route (21 Dec 2026)
+
+The survey ([`home-route-survey.md`](home-route-survey.md); detail kept in the local file) found two rug edges, the tallest **7 mm** and the other 5 mm, rug pile up to 3 mm, no drops and no slopes other than those edges. The route also has a narrow charging spot and doors; private geometry stays in the local survey and numeric synthetic-world parameters. Numbers from the same model as above, for 7 mm:
+
+| Part | Result at 7 mm | Reading |
+| --- | --- | --- |
+| Drive wheel Ø 90 / Ø 100 | 10.9 N and 5.0 kg·cm / 10.2 N and 5.2 kg·cm per wheel | Peak, short moment; about 4.2 kg·cm at the other edge (5 mm) |
+| Caster Ø 25 mm | 30.0 N total | Above the 21 to 27 N of grip: it would stall |
+| Caster Ø 30 mm | 23.3 N | Inside the grip range only at the higher friction values: not enough margin |
+| Caster Ø 35 mm | 19.6 N | Barely inside |
+| Caster Ø 50 mm | 14.2 N | Comfortable |
+
+So the design case is a **7 mm rug edge crossed squarely**, and it decides three things: a caster of **Ø 50 mm or a ball caster of similar radius** (not the 30 mm minimum), wheels of Ø 90 to 100 mm, and a gearmotor that can give **about 8 kg·cm at the wheel in short peaks** (5 kg·cm of the model with a margin of 1.5 for the gear loss, the squashing of the rug and the 20 % extra load of the head **[H]**), at about 60 to 100 rpm. Compare with the continuous torque on the datasheet, not the stall torque.
+
+Two risks the numbers do not cover:
+
+- **Dock clearance:** the synthetic reverse exit measured 55 mm on each side of the tires, followed by a turn outside the bay. This checks an arbitrary rigid bay, not the real dock. On 21 Dec 2026 the author decided to move the charging zone to a wider spot ([`wider-dock-zone.md`](../decisions/wider-dock-zone.md)), so this tight bay stops being the design case for the dock. The planner also has a default 10 mm footprint padding beyond its 0.17 m radius; grid resolution matters in this tight space.
+- **Narrow-passage planning:** the new synthetic world tests this geometry separately from the retained corridor. The 0.4 m inflation radius is a graded cost field, not a hard half-width requirement. See the [narrow-route results](../../apps/sim-env/phase1/NARROW_RESULTS.md) for the failed nominal dock plan, tested grid alternatives and full-route outcome.
+
+## Rigid-contact follow-up (21 Dec 2026)
+
+Parameterized fixed supports of Ø30 mm and Ø50 mm both crossed the first square edge in timing-valid isolated runs, keeping 5 mm nominal support clearance and the original contact coefficients. This verifies geometry in this solver only. It does **not** validate the traction assumptions above, rug friction or rolling resistance, a real rolling/swivelling caster, or available motor torque. It does not justify reducing the physical caster recommendation.
+
+The nominal planner radius and inflation were retained in the finer-grid dock-plan candidate. The original front stop polygon blocked the exit turn; shrinking it spends forward stopping margin and has not produced a validated full-route configuration. Door traversal, the second edge, the real lidar and the real dock remain unverified. Every attempt, timing rejection, CPU measurement and parameter cost is in the [simulation report](../../apps/sim-env/phase1/NARROW_RESULTS.md).
+
 ## Cheap checks before buying anything
 
 - **Pile and edge:** add to the survey table the edge height, whether it curls or lies flat, and the pile height of each rug on the route.
@@ -82,5 +107,5 @@ The drive wheels can push at most `μ · load` before they slip: **about 21 to 2
 
 - The datasheet of each motor candidate: continuous torque, stall current, rpm at 12 V, and the encoder.
 - The real placement of the battery and the head, which sets the load on the drive wheels and the caster.
-- Measurements of the rugs of the route.
+- Rug friction, deformation and rolling resistance measurements; measured edge geometry alone does not establish traction.
 - The effect of the rug on odometry (slip) and on the lidar plane height; both are tested in phase 2.

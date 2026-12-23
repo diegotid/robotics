@@ -6,17 +6,25 @@ export LIBGL_ALWAYS_SOFTWARE=1 EGL_PLATFORM=surfaceless
 pids=()
 cleanup() { for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done; sleep 0.2; for pid in "${pids[@]}"; do kill -KILL "$pid" 2>/dev/null || true; done; wait || true; }
 trap cleanup EXIT INT TERM
-xacro /phase1/urdf/base.urdf.xacro > /results/base.urdf
+xacro /phase1/urdf/base.urdf.xacro support_radius:="${PHASE1_SUPPORT_RADIUS:-0.02}" > /results/base.urdf
 check_urdf /results/base.urdf | tee /results/urdf-check.log
 gz sdf -p /results/base.urdf > /results/base.sdf
 python3 /phase1/scripts/validate_model.py
 [[ "$1" == model ]] && exit 0
 python3 /phase1/scripts/prepare_experiment.py
-python3 /phase1/worlds/make_world.py
-gz sdf -k /results/corridor.sdf | tee /results/world-check.log
-gz sim -s -r --headless-rendering /results/corridor.sdf > /results/gazebo.log 2>&1 & pids+=("$!")
+world_name=corridor
+world_file=/results/corridor.sdf
+if [[ "${PHASE1_WORLD:-corridor}" == narrow ]]; then
+  world_name=narrow
+  world_file=/results/narrow.sdf
+  python3 /phase1/worlds/make_narrow.py "$1"
+else
+  python3 /phase1/worlds/make_world.py
+fi
+gz sdf -k "$world_file" | tee /results/world-check.log
+gz sim -s -r --headless-rendering "$world_file" > /results/gazebo.log 2>&1 & pids+=("$!")
 if [[ "$1" == world ]]; then
-  timeout 30 gz topic -e -t /world/corridor/stats -n 2 > /results/world-stats.txt
+  timeout 30 gz topic -e -t /world/$world_name/stats -n 2 > /results/world-stats.txt
   timeout 30 gz topic -e -t /scan -n 1 > /results/world-scan.txt
   echo 'PASS world server stats and lidar received'
   exit 0
@@ -40,27 +48,32 @@ fi
 if [[ "${PHASE1_PROFILE:-clean}" != clean ]]; then
   python3 /phase1/scripts/sensor_adapter.py > /results/sensor-adapter.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
+if [[ "$1" == narrow-edge || "$1" == narrow-dock || "$1" == watchdog || "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression || "$1" == narrow-nav || "$1" == narrow-plan || "$1" == narrow-undock ]]; then
   python3 /phase1/scripts/command_watchdog.py --ros-args --params-file /phase1/config/watchdog.yaml > /results/watchdog-node.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
+if [[ "$1" == mapping || "$1" == navigate || "$1" == obstacle || "$1" == gate-regression || "$1" == narrow-nav || "$1" == narrow-plan || "$1" == narrow-undock ]]; then
   python3 /phase1/scripts/resource_monitor.py > /results/resource-monitor.log 2>&1 & pids+=("$!")
 fi
 if [[ "$1" == mapping ]]; then
   ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:=/phase1/config/slam.yaml > /results/slam.log 2>&1 & pids+=("$!")
 fi
-if [[ "$1" == navigate || "$1" == obstacle || "$1" == gate-regression ]]; then
+if [[ "$1" == navigate || "$1" == obstacle || "$1" == gate-regression || "$1" == narrow-nav || "$1" == narrow-plan || "$1" == narrow-undock ]]; then
   ros2 launch /phase1/scripts/navigation.launch.py > /results/navigation.log 2>&1 & pids+=("$!")
 fi
 if [[ "${PHASE1_ONLINE_SLAM:-0}" == 1 ]]; then
   ros2 launch slam_toolbox online_async_launch.py use_sim_time:=true slam_params_file:=/phase1/config/slam.yaml > /results/slam.log 2>&1 & pids+=("$!")
 fi
 case "$1" in
+  narrow-edge|narrow-dock|narrow-nav|narrow-plan|narrow-undock) python3 /phase1/scripts/narrow_test.py "$1" ;;
   gate-regression) python3 /phase1/scripts/gate_regression.py "$PHASE1_GATE_CASE" ;;
   navigate|obstacle) python3 /phase1/scripts/navigation_test.py "$1" ;;
   mapping) python3 /phase1/scripts/mapping_test.py ;;
   watchdog) python3 /phase1/scripts/watchdog_test.py ;;
-  test) python3 /phase1/scripts/teleop_test.py ;;
+  test) if [[ "${PHASE1_FLAT_TIMING:-0}" == 1 ]]; then
+    python3 /phase1/scripts/flat_timing_test.py
+  else
+    python3 /phase1/scripts/teleop_test.py
+  fi ;;
   yaw|route) python3 /phase1/scripts/motion_test.py "$1" ;;
   *) echo "Unknown mode: $1" >&2; exit 2 ;;
 esac | tee /results/test.log

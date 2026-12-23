@@ -21,11 +21,11 @@ In all three, the microcontroller keeps the watchdog, the bumper, the edge senso
 | Ref | Item | Candidate | Qty | Verify on datasheet |
 | --- | --- | --- | --- | --- |
 | A1 | Chassis | Plates of aluminum, ABS or plywood, 4–6 mm; or a 2WD kit | 1 | Weight, battery space, ground clearance |
-| A2 | Gearmotors | 12 V DC with Hall encoder, JGB37-520 class, 150–200 rpm | 2 | Ratio, torque (up to 21 kg·cm advertised for some variants), stall current, encoder resolution |
+| A2 | Gearmotors | 12 V DC with encoder, about 60–100 rpm, able to give about 8 kg·cm at the wheel in short peaks ([`drive-torque.md`](drive-torque.md)). Candidate: Pololu 37D metal gearmotor 12 V, 100:1, 64 CPR encoder (100 rpm no load, 34 kg·cm extrapolated stall, 5.5 A). A JGB37-520 listing checked on 21 Dec 2026 (107 rpm, 12 V) gives only 3 kg·cm of stall torque, too little | 2 | Continuous torque (not the extrapolated stall), stall current against the driver, mass, shaft and mounting |
 | A3 | Wheels | Ø 85–100 mm with rubber, and axle mounts | 2 | Shaft diameter, grip |
-| A4 | Passive support | Caster wheel or ball caster | 1–2 | Height relative to the drive wheels |
+| A4 | Passive support | Caster wheel of Ø 50 mm or a ball caster of similar radius (the 7 mm rug edge of the survey; Ø 30 mm is not enough, see `drive-torque.md`) | 1–2 | Height relative to the drive wheels, keeping the chassis level |
 | A5 | Driver | Dual H-bridge, ≥ 3 A continuous per channel, with current limit | 1 | Voltage, current, 3.3 V logic |
-| A6 | Microcontroller | ESP32-S3-DevKitC-1 N16R8, dual USB-C | 1 | Free pins for encoders and e-stop |
+| A6 | Microcontroller | Freenove ESP32-S3 Development Board Kit (FNK0099A, 8 MB flash, 8 MB PSRAM), dual USB-C | 1 | Free pins for encoders and e-stop |
 | A7 | Battery | 4S LiFePO4 pack (≈ 12.8 V), 6–10 Ah, with integrated BMS | 1 | BMS current, cutoff voltage, connector |
 | A8 | Charger | Specific to 4S LiFePO4 (14.6 V), 2–3 A | 1 | Chemistry, charge cutoff, connector |
 | A9 | Protection | Inline fuse and accessible physical cutoff switch | 1 | Fuse rated current |

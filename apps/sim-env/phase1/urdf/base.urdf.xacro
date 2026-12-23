@@ -1,6 +1,8 @@
 <?xml version="1.0"?>
 <robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="quillo">
   <!-- Chosen within custom-base.md target ranges; allocation is synthetic, not measured. -->
+  <xacro:arg name="support_radius" default="0.02"/>
+  <xacro:property name="support_radius" value="$(arg support_radius)"/>
   <xacro:macro name="cylinder" params="name mass radius length">
     <link name="${name}">
       <inertial><mass value="${mass}"/><inertia ixx="${mass*(3*radius*radius+length*length)/12}" ixy="0" ixz="0" iyy="${mass*(3*radius*radius+length*length)/12}" iyz="0" izz="${mass*radius*radius/2}"/></inertial>
@@ -29,11 +31,11 @@
        simplified low-friction passive supports, not suspended/swivelling casters. -->
   <xacro:macro name="caster" params="name x">
     <link name="${name}">
-      <inertial><mass value="0.05"/><inertia ixx="0.000008" ixy="0" ixz="0" iyy="0.000008" iyz="0" izz="0.000008"/></inertial>
-      <visual><geometry><sphere radius="0.02"/></geometry></visual>
-      <collision><geometry><sphere radius="0.02"/></geometry></collision>
+      <inertial><mass value="0.05"/><inertia ixx="${0.4*0.05*support_radius*support_radius}" ixy="0" ixz="0" iyy="${0.4*0.05*support_radius*support_radius}" iyz="0" izz="${0.4*0.05*support_radius*support_radius}"/></inertial>
+      <visual><geometry><sphere radius="${support_radius}"/></geometry></visual>
+      <collision><geometry><sphere radius="${support_radius}"/></geometry></collision>
     </link>
-    <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} 0 -0.095"/></joint>
+    <joint name="${name}_joint" type="fixed"><parent link="base_link"/><child link="${name}"/><origin xyz="${x} 0 ${support_radius+0.005-0.12}"/></joint>
     <gazebo reference="${name}"><mu1>0.001</mu1><mu2>0.001</mu2></gazebo>
   </xacro:macro>
   <xacro:caster name="front_caster" x="0.09"/>

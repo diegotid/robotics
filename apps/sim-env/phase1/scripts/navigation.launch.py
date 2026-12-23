@@ -7,7 +7,7 @@ from launch_ros.actions import Node
 
 
 def generate_launch_description():
-    params = '/phase1/config/nav2.yaml'
+    params = '/results/nav2.yaml' if os.environ.get('PHASE1_WORLD') == 'narrow' else '/phase1/config/nav2.yaml'
     profile = json.loads(Path('/results/experiment.json').read_text())
     linked = profile['link']
     nodes = []
@@ -25,7 +25,7 @@ def generate_launch_description():
     for package, executable, remaps in specs:
         if linked and executable == 'velocity_smoother':
             remaps = [('cmd_vel', '/cmd_vel_raw'), ('cmd_vel_smoothed', '/host/cmd_vel')]
-        extra = [{'yaml_filename': '/map/map.yaml'}] if executable == 'map_server' else []
+        extra = [{'yaml_filename': '/results/map.yaml' if os.environ.get('PHASE1_WORLD') == 'narrow' else '/map/map.yaml'}] if executable == 'map_server' else []
         if linked and executable == 'collision_monitor':
             nodes.append(Node(package=package, executable=executable, name=executable,
                 parameters=[{'use_sim_time':True, **json.loads(Path('/results/robot-monitor.json').read_text())}],

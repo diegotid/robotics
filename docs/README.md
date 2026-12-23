@@ -49,6 +49,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | Document | Content |
 | --- | --- |
 | [`diy-vs-microduck.md`](decisions/diy-vs-microduck.md) | Why the main platform is the custom base and not the Microduck, what is given up and when to revisit the decision |
+| [`wider-dock-zone.md`](decisions/wider-dock-zone.md) | The charging zone goes in a place wider than the 40 cm point of the survey: targets for the new spot, what it changes and when to revisit |
 | [`playbook-screen.md`](decisions/playbook-screen.md) | Assessment of the BlackBerry PlayBook as the robot face |
 
 ## Earlier options

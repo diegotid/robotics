@@ -79,7 +79,9 @@ For Jetson: JetPack 7.2 adds Orin support with Ubuntu 24.04, and a reply on the 
 | Base diameter | 25–30 cm |
 | Total height with head | ≤ 40 cm |
 | Maximum speed | 0.3 m/s in phases 2–3; raise only with braking measurements |
-| Door thresholds | Able to cross 1–2 cm (wheels ≥ 90 mm) or leave ramps |
+| Door thresholds | Able to cross 1–2 cm (wheels ≥ 90 mm) or leave ramps. Measured route: rug edges of 7 mm and 5 mm, so a caster of Ø 50 mm or a ball caster of similar radius, and about 8 kg·cm at the wheel in short peaks ([`drive-torque.md`](drive-torque.md)) |
+| Chassis attitude | Level chassis and level lidar plane, pitch below about 1° **[H]**: in the narrow-route simulation a pitch of 0.056 rad (about 3.2°) probably made the 2D lidar see the floor at about 3.7 m ([`NARROW_RESULTS.md`](../../apps/sim-env/phase1/NARROW_RESULTS.md); cause not isolated) |
+| Stop zone | Do not shorten the forward stop zone for the real robot until the braking distance is measured; the 0.25 m polygon of the simulation is only a candidate |
 | Runtime | ≥ 2 h of mixed use |
 | Center of gravity | Low; battery in the base |
 
@@ -92,7 +94,7 @@ The tables below are a summary. **The detail on candidates, quantities and what 
 | Item | Candidate | Qty | € | Verify on datasheet |
 | --- | --- | --- | --- | --- |
 | Chassis | Two 4–6 mm plates of aluminum, ABS or plywood; or a 2WD kit | 1 | 20–40 | Weight, battery space, ground clearance |
-| Motors | 12 V DC gearmotor with Hall encoder, JGB37-520 class, 150–200 rpm | 2 | 25–45 | Torque, stall current, encoder resolution |
+| Motors | 12 V DC gearmotor with encoder, about 60–100 rpm and about 8 kg·cm at the wheel in short peaks (Pololu 37D 100:1 class; the JGB37-520 class checked gives too little torque) | 2 | 100–140 | Continuous torque, stall current, encoder resolution |
 | Wheels | Ø 85–100 mm with rubber tire and mounts | 2 | 10–20 | Shaft diameter, grip on the floor |
 | Passive support | Caster wheel or ball caster | 1–2 | 5–10 | Height relative to the drive wheels |
 | Driver | Dual H-bridge, ≥ 3 A continuous per channel, with current limit | 1 | 10–20 | Voltage, current, 3.3 V logic |

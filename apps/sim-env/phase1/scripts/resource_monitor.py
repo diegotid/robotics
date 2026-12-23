@@ -23,7 +23,7 @@ def classify(exe, argv):
                           ('resource_monitor.py','monitor')]:
         if script in argv: return group
     if 'gz sim' in argv or 'gz-sim' in exe: return 'gazebo'
-    if 'navigation_test.py' in argv or 'mapping_test.py' in argv or 'gate_regression.py' in argv: return 'test_driver'
+    if 'narrow_test.py' in argv or 'navigation_test.py' in argv or 'mapping_test.py' in argv or 'gate_regression.py' in argv: return 'test_driver'
     if 'parameter_bridge' in exe: return 'bridge'
     return 'other'
 

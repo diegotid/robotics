@@ -1786,3 +1786,15 @@ missing third valid B/0.3 s release slot and short-hold stale-only causal
 attribution were not rerun or closed by this task. These tests are evidence for
 the two requested simulation closing checks, not a hardware safety proof or an
 automatic block-A purchase approval. Work stops after **step 2**.
+
+
+<!-- synthetic-narrow-route -->
+## Synthetic narrow-route follow-up, 21 December 2026
+
+The new `narrow` variant and its separate fixtures are described in
+[NARROW_RESULTS.md](NARROW_RESULTS.md), including every attempt, parameter
+tradeoffs, dock clearances, edge checks, Nav2 CPU and remaining limits.
+The original corridor and retained phase 1 results above are unchanged.
+Use `scripts/run_narrow.py` for timing-aware, non-overwriting result slots;
+`run.sh narrow-nav NEW_LABEL` selects the new world directly. The default
+`test` and all historical modes keep their original world and configuration.
