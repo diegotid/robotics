@@ -36,6 +36,7 @@ Index of the project documents, grouped by type. For the overview, go back to th
 | [`toolchain-spike.md`](software/toolchain-spike.md) | Test of whether the MacBook Pro alone can build and debug the head app for iOS 15: three paths, a throwaway app, pass criterion and results table |
 | [`apps/head`](../apps/head/HeadCore/README.md) and [`apps/head-bridge`](../apps/head-bridge/README.md) | Code of the head protocol: Swift packages `HeadCore` (codec, clock, session state machine) and [`HeadTransport`](../apps/head/HeadTransport/README.md) (WebSocket server, Bonjour, session glue), Python `head_bridge` (client and phone simulator) and the shared [conformance corpus](../apps/head/conformance/README.md) |
 | [`head-kiosk-runbook.md`](software/head-kiosk-runbook.md) | Kiosk runbook for the head iPhones: supervision, Single App Mode, maintenance windows, recovery and yearly renewal |
+| [`quillo-system-prompt.md`](software/quillo-system-prompt.md) | System message of the language model: who Quillo is, what it is for, what it cannot do yet, and how to keep it stable for the prompt cache |
 | [`onboard-policy.md`](software/onboard-policy.md) | Onboard learned policy (system 0): obstacle avoidance and image-based dock approach, trained in Isaac and run in ONNX |
 
 ## Build log
