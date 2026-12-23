@@ -20,3 +20,8 @@ xcuserdata/
 # Purchase orders and invoices (personal data; never published)
 docs/orders/
 docs/progress
+
+# Purchase lists, remaining spend and budget decisions (prices, baskets, seller links; same as docs/orders/)
+docs/platform/shopping-list-block-a.md
+docs/platform/remaining-purchases.md
+docs/decisions/budget-reduction-v1.md
