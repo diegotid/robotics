@@ -1,6 +1,6 @@
 # The base navigates in simulation on the Mac (Dec 20th 2026)
 
-[Index](README.md) · Previous: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md) · Next: none yet
+[Index](README.md) · Previous: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md) · Next: [From the custom base to Turtle Duo](2026-12-24-turtle-duo-redesign.md)
 
 **Hardware:** none; MacBook Pro M1 Pro with a Colima VM of 4 vCPUs and 8 GiB · **Status:** done for the acceptance criterion, with the limits listed below; everything is synthetic and nothing was measured on a robot
 

@@ -1,8 +1,8 @@
-<h1 align="center">Personal Robotics</h1>
+<h1 align="center">Personal Robotics — Quillo</h1>
 
 <p align="center">
-  <b>A home companion that plays with sounds and phrases, moves around the house and, over time, learns useful context.</b><br>
-  An open design for a wheeled mobile base, built from parts and meant for learning the whole system end to end.
+  <b>A small home companion for accessible play, sounds and phrases, and a laboratory for Physical AI.</b><br>
+  An open design for a wheeled robot with an expressive two-phone face, local safety and distributed intelligence.
 </p>
 
 <p align="center">
@@ -13,89 +13,101 @@
 </p>
 
 <p align="center">
-  <img src="renders/blender/robot_final.png" alt="Render of the robot: a round base with two wheels, a fabric neck and a head made of two stacked phones" width="780">
+  <img src="docs/log/media/2026-12-24-turtle-duo.png" alt="Quillo Turtle Duo concept: two stacked inclined phones, open drive wheels, rear ball caster, green rectangular play button, compliant bumper and separate rear drive cutoff" width="780">
 </p>
 
-<p align="center"><sub>Render of the current proposal (Blender, <a href="renders/blender/robot_render.py"><code>robot_render.py</code></a>). Dimensions and masses are unvalidated estimates.</sub></p>
+<p align="center"><sub>Turtle Duo V1 — approved visual concept, not dimensional CAD or validated hardware.<br>
+<a href="renders/blender/robot_final.png">Original Blender design</a> · <a href="docs/log/2026-12-24-turtle-duo-redesign.md">Why Quillo was redesigned</a></sub></p>
 
 ## What it is
 
-A small home robot for playing with music, sounds and short phrases in Spanish. The person playing does not need to speak, pick from a menu or use a screen. Play comes first; navigation, voice and memory are added in phases, and no hardware is bought before measuring.
+Quillo is a small home robot for playing with music, sounds and short phrases in Spanish. Play comes first. The interaction is designed so that the person playing need not speak, pick from a menu or make precise touchscreen gestures. A large green button provides a simple input, complemented by expressive screens, pictograms and immediate feedback. Reach and ease of use remain to be tested.
 
-The project is also a learning bench: mechanics, electronics, firmware, ROS 2, Nav2, simulation and conversational agents in one small system, with the same conceptual stack as a humanoid platform.
+The current direction, **Turtle Duo**, replaces the original custom body and powered head with a compact commercial DFRobot Turtle ROB0005 aluminium chassis, two visible drive wheels and a rear ball caster. The two reused iPhones form a fixed, gently inclined face. The design calls for low-mounted electronics, a compliant bumper, proximity sensing, wheel feedback and a separate independent drive cutoff. The exposed wheels and phone mounts must meet physical safety and retention checks. The first version targets bounded autonomous movement on clear hard floors, not whole-home mapping or automatic docking.
 
-> **Status (20 Dec 2026).** The head app runs on the reused iPhones (face, camera, microphone, voice) and its acceptance measurements are pending. The base navigates in simulation and the ROS 2 link to a Raspberry Pi is validated over Wi-Fi. No part of the base has been bought; cost and mass figures are estimates. Each document states its own level of confidence.
+Quillo is also an experimental platform for Physical AI: mechanics, electronics, firmware, ROS 2, simulation and conversational agents in one small system. The aim is to study distributed inference across robot, local edge and, optionally, remote edge or cloud, while keeping motion control and safety independent of that infrastructure.
+
+> **Status (24 Dec 2026).** The Turtle Duo visual concept is approved. The two-phone face has been demonstrated, the Raspberry Pi has passed a CPU-only thermal and power check, and ROS 2 message delivery over Wi-Fi has been demonstrated. The original base navigated in simulation; those results do not validate Turtle Duo. The new mechanics, sensing, safety, full runtime and total cost remain open. The accumulated budget is capped at €500; affordability has not yet been confirmed.
 
 ## Follow the build
 
-Curious how this gets made, not just what it is? The **[build log](docs/log/README.md)** records each milestone in order: what was tried, what was measured, what broke and what came next. The latest entry is [The base navigates in simulation on the Mac](docs/log/2026-12-20-base-simulation.md).
+Curious how this gets made, not just what it is? The **[build log](docs/log/README.md)** records each milestone in order: what was tried, what was measured, what broke and what came next. The latest entry is [From the custom base to Turtle Duo](docs/log/2026-12-24-turtle-duo-redesign.md).
 
 ## The face
 
-The head uses two recycled iPhones stacked in landscape: the upper one draws the eyes and carries the camera, microphone and speaker; the lower one, rotated 180°, draws the mouth. The head tilts ±20° and pans ±90° on two servos, with a pan servo inside the body, power cables running through the neck and a frame printed by a service. Expressions are software: seven states (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) rendered by the same script.
+Two recycled landscape iPhones act as one face: eyes on the upper screen and a mouth on the lower one. Both have front cameras, and the proposed fixed inclinations (15° and 30° back from vertical, respectively) are intended to give them complementary views. Actual camera coverage, the device roles for audio and cameras, and the brackets have yet to be verified.
+
+Expressions are software, not mechanical joints. The original seven expressions (`happy`, `sad`, `surprise`, `sleepy`, `wink`, `listening`, `angry`) illustrate the approach that Turtle Duo carries forward.
 
 <p align="center">
-  <img src="renders/blender/robot_expressions.png" alt="Seven head expressions: happy, sad, surprise, sleepy, wink, listening and angry" width="780">
+  <img src="renders/blender/robot_expressions.png" alt="Seven expressions rendered on the original two-phone face: happy, sad, surprise, sleepy, wink, listening and angry" width="780">
 </p>
+
+*Expression study from the original Blender design; the new physical mounts and visual styling are still being developed.*
 
 ## Architecture at a glance
 
 ```text
-Agent (Mac now; mini-PC later)               play · voice · memory · local LLM
-        │  Narrow API: go_to(place), say, sound, stop
+Optional remote edge / cloud                 pluggable inference services
+        ↕
+Local edge host (Mac)                        speech · vision · LLM · planning · memory
+        │  Narrow API: bounded goal, say, sound, stop
+        ↕
+Onboard Raspberry Pi 4                      lean ROS 2 Jazzy · action gate · diagnostics
+        │  USB serial (wired, not Wi-Fi)
         ▼
-Onboard computer                             ROS 2 Jazzy · drivers · safety gate
-        │  USB serial (wired, not WiFi)
-        ▼
-Microcontroller (ESP32-S3)                   PID · odometry · watchdog · bumper · e-stop
+Microcontroller (ESP32-S3)                   wheel control · feedback · watchdog · bumper
         │
         ▼
-Motors + battery + physical cut-off
+Motors + battery + independent physical drive cutoff
+
+Two iPhones ↔ face/game and audio/video services (separate interaction path)
 ```
 
-The agent proposes and the controller validates: the model never sends speeds or power to the motors. There are three compute variants (**T** light, **M** Raspberry Pi 5, **E** Jetson) with the same architecture. Details and comparison are in [`custom-base.md`](docs/platform/custom-base.md).
+This is the proposed Turtle Duo runtime split, not an integrated system already running. The agent proposes and the controller validates: the model never sends raw motor speeds or power. ROS 2 stays in the runtime; the resource-intensive inference runs offboard. The local safety boundary must work regardless of ROS 2 or network availability. Nav2, SLAM and a lidar are not required for V1; richer perception or navigation can be explored later.
+
+The earlier [compute topology](docs/platform/compute-topology.md) and [Wi-Fi link milestone](docs/log/2026-12-16-ros2-wifi-link.md) provide a starting point for experiments with placement, latency, jitter, throughput and failure behaviour. The new system must be benchmarked on its own.
 
 ## Roadmap
 
-Each phase has a measurable acceptance criterion and a purchase gate: hardware for the next block is not bought until the gate is met. Details in [`phases.md`](docs/platform/phases.md).
+Each stage has a measurable acceptance criterion and a purchase gate. The following is the revised direction for Turtle Duo, pending detailed engineering; the [original phased plan](docs/platform/phases.md) remains a historical reference.
 
-| Phase | Outcome | New hardware |
-| :-: | --- | --- |
-| 0 | Sound game on the Mac | None |
-| 1 | Simulation of the base and the route | None |
-| 2 | Physical base with safe stop | Block A |
-| 3 | Map and navigation of one route | Block B |
-| 4 | Head and voice | Block C |
-| 5 | Dock and autonomous charging | Block D |
-| 6 | Memory and context | None |
-| 7 | Training and manipulation (optional) | GPU and arm |
+| Stage | Outcome / gate |
+| --- | --- |
+| Concept and engineering | Measure phones and camera coverage; validate chassis fit, stability and interaction mock-up; design and re-cost the assembly |
+| Drive and power | Bench-test drive feedback, power, protection and independent cutoff with restrained hardware |
+| Mechanical integration | Verify phone retention, bumper coverage, reachable gaps and stability before using the real phones |
+| Local autonomy and fault handling | Demonstrate bounded movement, obstacle stop and help request; reject stale commands and prevent unintended restarts in supervised tests |
+| Accessible play | Validate the button, sound, face and interaction while parked |
+| Distributed Physical AI | Integrate ROS 2 and the edge host; benchmark inference placement, link degradation and combined workload |
+| Supervised demonstration | Verify the combined behaviour, operating limits and accumulated cost before user-adjacent autonomous movement |
 
 ## Documentation
 
-All content lives in [`docs/`](docs/README.md), organized by type.
+All content lives in [`docs/`](docs/README.md), organized by type. The [Turtle Duo redesign entry](docs/log/2026-12-24-turtle-duo-redesign.md) describes the current concept. Many of the technical documents below predate the redesign and still describe the original custom base, moving head, lidar and purchase phases. They remain useful design and test records, not specifications or a validated BOM for Turtle Duo.
 
 | Folder | Content |
 | --- | --- |
-| [`docs/platform/`](docs/platform/) | What is built and how: [architecture](docs/platform/custom-base.md), [compute topology](docs/platform/compute-topology.md), [phases](docs/platform/phases.md) and [bill of materials](docs/platform/bom.md) |
-| [`docs/design/`](docs/design/) | Mechanical and head design: [iPhone head sensors](docs/design/iphone-head-sensors.md), [Android face (alternative)](docs/design/android-face.md), [two-phone head](docs/design/multi-screen-head.md), [head cabling](docs/design/head-cabling.md), [head frame brief](docs/design/head-frame-brief.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
+| [`docs/platform/`](docs/platform/) | Earlier platform design and technical references: [architecture](docs/platform/custom-base.md), [compute topology](docs/platform/compute-topology.md), [phases](docs/platform/phases.md) and [bill of materials](docs/platform/bom.md) |
+| [`docs/design/`](docs/design/) | Earlier mechanical and head design: [iPhone head sensors](docs/design/iphone-head-sensors.md), [Android face (alternative)](docs/design/android-face.md), [two-phone head](docs/design/multi-screen-head.md), [head cabling](docs/design/head-cabling.md), [head frame brief](docs/design/head-frame-brief.md), [tip-over stability](docs/design/tip-over-stability.md) and [materials](docs/design/materials.md) |
 | [`docs/software/`](docs/software/) | [Head protocol](docs/software/head-protocol.md), [head kiosk runbook](docs/software/head-kiosk-runbook.md) and [onboard learned policy](docs/software/onboard-policy.md) (trained in Isaac, run in ONNX) |
 | [`docs/decisions/`](docs/decisions/) | Why each path was chosen: [custom base vs Microduck](docs/decisions/diy-vs-microduck.md) and [PlayBook as a face](docs/decisions/playbook-screen.md) |
 | [`docs/earlier-options/`](docs/earlier-options/) | Alternatives assessed before the custom base: [Microduck](docs/earlier-options/microduck.md) and [Rolling](docs/earlier-options/rolling.md) |
 | [`docs/log/`](docs/log/README.md) | Build log: dated entries with measurements, photos and failures |
-| [`renders/`](renders/) | Blender model and render, expression images and shell studies |
+| [`renders/`](renders/) | Original Blender model and render, expression images and shell studies |
 
 ## Principles
 
-1. **Local first.** The basics work without internet, accounts or external services.
+1. **Local first.** Basic interaction is intended to work without internet, accounts or external services; remote inference is optional.
 2. **The agent proposes; the controller validates.** The model does not control motors or free-form actions.
-3. **Physical stop, independent** of the assistant and the network. If anything fails, it stops and does not resume on its own.
+3. **Physical drive stop, independent** of the assistant and the network. Motion faults must stop the drive; restoration of the link or power must not restart it. Manual rearm and a fresh authorized goal are required.
 4. **Privacy by default.** No recording of audio, video or full conversations. People are added only by opt-in and are easy to delete.
 5. **One stimulus, one immediate response.** The sound response does not wait for the model.
-6. **Do not buy before measuring.** Every purchase has a gate in [`phases.md`](docs/platform/phases.md).
+6. **Do not buy before measuring.** Every purchase has a gate, and the complete design must stay within the €500 accumulated cap without compromising safety.
 
-## Regenerating the renders
+## Regenerating the original Blender renders
 
-Requires [Blender](https://www.blender.org/) (the script is compatible with 3.x–4.x). From `renders/blender`:
+The commands below regenerate the historical custom-body design, not the Turtle Duo concept. Requires [Blender](https://www.blender.org/) (the script is compatible with 3.x–4.x). From `renders/blender`:
 
 ```bash
 blender -b -P robot_render.py -- --save-blend --expressions   # preview, final render, 7 expressions and robot.blend
@@ -104,7 +116,7 @@ blender -b -P robot_render.py -- --pan 45                     # head panned 45°
 blender -b -P robot_render.py -- --palette teal --face-style visor   # first colorway and flat face (files get a suffix)
 ```
 
-The README images (`robot_final.png`, `robot_expressions.png`) are plain files in the repo: after regenerating, commit the new PNGs and GitHub shows them. Nothing updates automatically.
+The original `robot_final.png` and `robot_expressions.png` are plain files in the repository. The Turtle Duo concept is a separate generated illustration kept with the redesign log, not an output of the Blender script. Nothing updates automatically.
 
 Options and geometry assumptions are in [`multi-screen-head.md`](docs/design/multi-screen-head.md#how-to-render).
 
