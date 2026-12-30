@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1360" width="1500" height="1360" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
-  <title>Compute locations and data flows of the home robot (variant T, phase 4)</title>
+  <title>Historical — superseded compute locations and data flows (original custom base, variant T, phase 4)</title>
   <style>
     .h1 { font-size: 24px; font-weight: 700; fill: #0f172a; }
     .sub { font-size: 13px; fill: #475569; }
@@ -23,7 +23,9 @@
   <rect x="0" y="0" width="1500" height="1360" fill="#ffffff"/>
 
   <!-- Title -->
-  <text x="20" y="38" class="h1">Compute locations and data flows</text>
+  <text x="20" y="38" class="h1">Compute locations and data flows — original custom base</text>
+  <rect x="1010" y="12" width="470" height="32" rx="6" fill="#fff3cd" stroke="#b45309"/>
+  <text x="1245" y="33" text-anchor="middle" font-size="15" font-weight="700" fill="#92400e">HISTORICAL · SUPERSEDED BY TURTLE DUO V1</text>
   <text x="20" y="62" class="sub">Variant T (light robot), phase 4 layout: head over Wi-Fi, head_bridge on the host. Design stage: nothing built or measured. Numbers ① – ⑯ match the flow table in compute-topology.md.</text>
 
   <!-- ============ INTERNET ============ -->
@@ -180,7 +182,7 @@
   <text x="804" y="1092" class="b">Watchdog: stops if no valid command ~500 ms</text>
   <text x="804" y="1112" class="b">Bumper, edges, e-stop → stop, no auto-resume</text>
   <text x="804" y="1132" class="b">Reads Talk and Stop buttons → events ⑧</text>
-  <text x="804" y="1152" class="b">Tilt and pan servos [A]</text>
+  <text x="804" y="1152" class="b">Tilt servo [A]</text>
   <text x="804" y="1176" class="s">Never receives anything from the agent</text>
   <text x="804" y="1192" class="s">  or the network directly</text>
 

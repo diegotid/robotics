@@ -1,12 +1,24 @@
 # Onboard learned policy (system 0)
 
-Design of a small learned policy that is trained in simulation with Isaac and runs **on board the robot in ONNX**, as the local reactive loop that complements the host agent. It is optional and comes after a working classical baseline exists. It belongs to phase 7 of [`phases.md`](../platform/phases.md).
+> **Historical — 24 Dec 2026.** Earlier learned-policy and docking proposal, not Turtle Duo V1 scope. Any future policy remains subordinate to independent local safety; automatic restart after motion faults is not permitted. See the [current distributed architecture](turtle-duo-distributed-architecture.md).
 
-**Status:** design; nothing implemented. Claims that come from sources are linked; the author's own proposals are marked as **proposal**.
+## TL;DR
+
+Historical optional learned-policy proposal explores simulation training and onboard ONNX after a classical baseline; it is outside V1 and cannot replace independent local safety.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
+Design of a small learned policy that is trained in simulation with Isaac and runs **on board the robot in ONNX**, as the local reactive loop that complements the host agent. It is optional and comes after a working classical baseline exists. It belongs to phase 7 of [`phases.md`](../platform/historical/phases.md).
+
+**Status:** design; nothing implemented. Claims that come from sources are linked; my own proposals are marked as **proposal**.
+
+**Note of 23 December 2026.** The first version has no dock (`v1-scope.md` (23 Dec scope, pending publication)), so the final dock approach (P2) has nothing to approach until a dock is built. P1 (obstacle avoidance) is unaffected.
 
 ## What it is for
 
-- **Learn the embodied / host split** with a real case: the onboard policy closes the reactive loop (10–20 Hz) and does not depend on the WLAN; the host decides goals (see [`custom-base.md`](../platform/custom-base.md)).
+- **Learn the embodied / host split** with a real case: the onboard policy closes the reactive loop (10–20 Hz) and does not depend on the WLAN; the host decides goals (see [`custom-base.md`](../platform/historical/custom-base.md)).
 - **Practise the full Physical AI cycle** at household scale: digital twin, reinforcement learning, distillation, export, deployment, and measurement against a baseline.
 - **Fix a measured failure**, if needed, of classical navigation (for example, docking fails under certain lighting).
 
@@ -85,4 +97,4 @@ It does not replace safety: the policy **proposes** velocities and the system **
 - [Dai and Lee: docking with PPO and sensor fusion (MDPI Processes, 2025)](https://www.mdpi.com/2227-9717/13/9/2842)
 - [ONNX Runtime with INT8 on Raspberry Pi 4 and 5 (third-party measurement)](https://zenn.dev/ux_xu/articles/ort-int8-ptq-cnn)
 - [Microduck: MuJoCo policy and PPO exported to ONNX](https://github.com/pollen-robotics/microduck_rl)
-- [`custom-base.md`](../platform/custom-base.md), [`phases.md`](../platform/phases.md), and [`diy-vs-microduck.md`](../decisions/diy-vs-microduck.md)
+- [`custom-base.md`](../platform/historical/custom-base.md), [`phases.md`](../platform/historical/phases.md), and [`diy-vs-microduck.md`](../decisions/historical/diy-vs-microduck.md)

@@ -1,5 +1,11 @@
 # head_bridge
 
+> **Current — 24 Dec 2026.** Existing component documentation, not the approved final Turtle Duo integration. Preserve measured bench limits. See [the Turtle Duo boundary contracts](../../docs/software/turtle-duo-ros2-contracts.md#6-iphonehead-bridge-and-native-edge-boundary).
+
+## TL;DR
+
+Python bridge for the two-phone face: discovery, clock synchronization, commands, telemetry and audio, plus a phone simulator. Operation with the phones mounted on the robot remains unverified.
+
 Host-side client of the head protocol v1 ([`head-protocol.md`](../../docs/software/head-protocol.md)): it discovers the iPhones, connects, syncs the common clock, sends commands and receives heartbeat, faces, logs and audio. It also ships a phone simulator, so the bridge can be developed and tested without an iPhone.
 
 | Item | Value |
@@ -50,6 +56,8 @@ asyncio.run(main())
 ```
 
 `run_forever(url_source, on_connected)` keeps one phone connected and reconnects with the backoff of the specification (0.5, 1, 2, then 5 s).
+
+Reconnection restores an audiovisual session only; it cannot rearm or resume the drive. In the current Turtle Duo design the bridge stays native on the local edge host, and the Pi handles the separate ROS 2 authority/runtime path. Local cues are implemented, but an offline physical green-button game and final two-phone mounted behavior are not verified; see [architecture §7](../../docs/software/turtle-duo-distributed-architecture.md#7-accessible-audiovisual-behavior-and-charging).
 
 ## What is where
 

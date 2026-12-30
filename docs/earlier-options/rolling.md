@@ -1,5 +1,15 @@
 # Wheeled Duck
 
+> **Historical — 24 Dec 2026.** Earlier concept; not the current Quillo build. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Earlier wheeled companion concept separated accessible sound play from chassis choice and proposed staged expansion to speech and movement; Turtle Duo is the later selected design.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 Small, programmable home robot for playing with music, sounds, and phrases in Spanish. The first test does not need a robot: it is enough that a person can trigger a sound on the Mac without speaking, reading a menu, or getting a complex gesture right.
 
 **Status:** starting proposal. No hardware has been chosen, bought, or validated. This project does not depend on the Microduck and does not try to imitate its gait.

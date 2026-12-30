@@ -1,0 +1,19 @@
+# Proposed V1 contract; simulation only, not hardware release.
+SampleMeta meta
+uint8[16] robot_boot
+uint8[16] mcu_boot
+uint8[16] arm_epoch
+SafetyMode state
+bool stop_on
+bool physical_armed
+bool drive_enabled
+uint8 bumper_closed_mask
+uint8 bumper_valid_mask
+bool driver_fault
+bool watchdog_ok
+uint32 local_fault_bits
+uint32 last_cmd_seq
+uint16 last_cmd_age_ms
+bool pack_valid
+float32 pack_v
+bool stopped_confirmed

@@ -1,8 +1,14 @@
 # Head protocol v1: app ↔ bridge
 
-Normative specification of the link between the iPhone head app and `head_bridge` (Mac now, onboard SBC later). It makes the message list of [`iphone-head-sensors.md`](../design/iphone-head-sensors.md#9-app-robot-interface-and-phased-plan) precise: units, ranges, sequences, errors and versioning. The machine-readable version of the JSON messages is [`head-protocol.schema.json`](head-protocol.schema.json); if this document and the schema disagree, fix both in the same change.
+> **Current — 24 Dec 2026.** Existing head protocol reference for the implemented components. Physical phone roles, power and transport deployment need revalidation; neither face nor transport has authority to rearm the drive. See [the Turtle Duo boundary contracts](turtle-duo-ros2-contracts.md#6-iphonehead-bridge-and-native-edge-boundary).
 
-**Status:** draft 1. Implementations in progress: [`HeadCore`](../../apps/head/HeadCore/README.md) (Swift, app side), [`head_bridge`](../../apps/head-bridge/README.md) (Python, bridge side and phone simulator), both tested against the shared [conformance corpus](../../apps/head/conformance/README.md), which also lists the points this draft leaves open. **Date:** 12 December 2026. Changes before the first implementation are free; after it, follow [Versioning](#versioning).
+## TL;DR
+
+Head protocol v1 defines typed audiovisual messages, binary frames, clock/session behavior, errors and privacy invariants; phone roles and mounted deployment still need validation.
+
+Normative specification of the existing v1 audiovisual link between each iPhone app and `head_bridge`. The current Turtle Duo design keeps the bridge native on the local edge host, with a restricted ROS/native gateway; it does not migrate the AV bridge onto the Pi by default. The wire format below is unchanged. The machine-readable and component contracts distinguish protocol fields from capabilities actually implemented. The machine-readable version of the JSON messages is [`head-protocol.schema.json`](head-protocol.schema.json); if this document and the schema disagree, fix both in the same change.
+
+**Status reviewed 30 December 2026:** v1 has implemented Swift app-side components and a Python bridge/simulator, tested against the shared [conformance corpus](../../apps/head/conformance/README.md). [HeadApp](../../apps/head/HeadApp/README.md) records actual role support and dated phone-bench checks; mounted AV performance, authenticated pairing, dual-camera/media extensions and production integration remain unqualified. E1/A acceptance is a separate motion-contract lab result, not head or physical acceptance. The protocol originated on 12 December 2026; follow [Versioning](#versioning) for changes.
 
 The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 2119.
 
@@ -13,9 +19,9 @@ The key words **MUST**, **MUST NOT**, **SHOULD** and **MAY** are used as in RFC 
 | Server | The **app** on each iPhone. It listens on TCP and accepts WebSocket (RFC 6455) connections on path `/head` |
 | Client | `head_bridge`. One bridge connects to each phone |
 | Discovery | Bonjour service type `_robohead._tcp`, TXT keys `role` (`eyes` or `mouth`), `proto` (supported major versions, comma-separated, e.g. `1`), `app` (app version). The port is whatever the app advertises; no fixed port in code |
-| Links | Wi-Fi (MVP) or TCP tunnelled over USB with `usbmuxd` (variant T). The protocol is identical on both |
+| Links | Current Turtle Duo baseline: local Wi-Fi directly between phones and the native edge bridge. A USB tunnel was a historical option, not a released V1 integration; permanently attached Lightning charge leads do not imply USB data transport |
 | Concurrency | One bridge per phone. A second connection while one is active MUST be closed with code `4001` (busy) |
-| Security | Plain `ws://` on the robot's own network segment. No secrets travel in the protocol. TLS (`wss://`) is out of scope for v1 |
+| Security | Existing v1 is plaintext `ws://` without authenticated pairing. Restrict it to the explicitly authorized isolated bench and synthetic/non-sensitive use. No authority credentials belong here; AV/metadata can still be sensitive. Authenticated encrypted pairing for broader deployment remains a separate unimplemented gate under the current system contracts |
 | Frames | **Text** frames carry one JSON message (UTF-8). **Binary** frames carry audio or image data ([section 5](#5-binary-frames)) |
 | Size limits | Text frame ≤ 64 KiB; binary frame ≤ 256 KiB. Larger frames MUST be rejected with error `1005` |
 
@@ -67,7 +73,7 @@ Example:
 | `ack` | app → bridge | `ok` (boolean), `code` (integer, only if `ok` is false) | — |
 | `error` | both | `code` (integer, [section 7](#7-error-codes)), `message` (string ≤ 256) | — |
 
-Capabilities (strings): `camera.front`, `faces.isp`, `faces.vision`, `mic`, `speaker`, `video.snapshot`, `video.webrtc`, `display.eyes`, `display.mouth`. The iPhone 7 (upper, role `eyes`) advertises `display.eyes` plus its camera, microphone and speaker. The iPhone 6s (lower, role `mouth`) advertises only `display.mouth` while its camera, microphone and speaker are disabled by design.
+Capability vocabulary (strings, not a list of implemented features): `camera.front`, `faces.isp`, `faces.vision`, `mic`, `speaker`, `video.snapshot`, `video.webrtc`, `display.eyes`, `display.mouth`. Current HeadApp implements eyes-role ISP metadata; `faces.vision`, snapshots and WebRTC are not implemented, and mouth camera/audio requests are refused (3005). A described binary/image field does not establish a working capture path. The iPhone 7 (upper, role `eyes`) advertises `display.eyes` plus its camera, microphone and speaker. The iPhone 6s (lower, role `mouth`) advertises only `display.mouth` while its camera, microphone and speaker are disabled by design.
 
 ### 4.2 Clock
 
@@ -83,8 +89,8 @@ The bridge records `t3` on reception of `clock.pong` and estimates offset and ro
 
 | Type | Body | Notes |
 | --- | --- | --- |
-| `expression.set` | `name` (`happy` \| `sad` \| `surprise` \| `sleepy` \| `wink` \| `listening` \| `angry` \| `neutral`), `at` (ms, optional), `transition_ms` (0–1000, default 150) | Names from [`multi-screen-head.md`](../design/multi-screen-head.md#expressions) plus `neutral`. Sent to both phones: the `eyes` phone draws the eyes and the `mouth` phone draws the mouth |
-| `gaze.set` | `yaw_deg` (−45 to 45), `pitch_deg` (−30 to 30), `converge_m` (0.2–5, optional), `at` (optional), `transition_ms` (0–1000, default 80) | Target in `head_link`. The `eyes` phone computes the position of each pupil from it. The `mouth` phone ignores it. Yaw within ±45° is covered by the head pan; larger angles need a base turn proposed to the controller. See [`multi-screen-head.md`](../design/multi-screen-head.md#pan-horizontal-turn) |
+| `expression.set` | `name` (`happy` \| `sad` \| `surprise` \| `sleepy` \| `wink` \| `listening` \| `angry` \| `neutral`), `at` (ms, optional), `transition_ms` (0–1000, default 150) | Names from [`multi-screen-head.md`](../design/historical/multi-screen-head.md#expressions) plus `neutral`. Sent to both phones: the `eyes` phone draws the eyes and the `mouth` phone draws the mouth |
+| `gaze.set` | `yaw_deg` (−45 to 45), `pitch_deg` (−30 to 30), `converge_m` (0.2–5, optional), `at` (optional), `transition_ms` (0–1000, default 80) | Target in `head_link` for rendered pupil position only. The `eyes` phone renders it and the `mouth` phone ignores it. Turtle Duo has fixed phones: no pan/tilt actuator or implicit base turn follows a gaze command. A separate bounded motion task would require physical ARM, a fresh authenticated caregiver grant, live edge permit and all local gates; this protocol cannot issue them. |
 | `blink` | `at` (optional), `duration_ms` (80–400, default 150) | The `mouth` phone ignores it |
 | `mouth.track` | `utterance` (u32), `start_at` (common-clock ms), `step_ms` (10–100, default 40), `levels` (array of 1–600 numbers, 0–1) | Mouth opening while the voice plays: `levels[i]` applies from `start_at + i·step_ms`. Only the `mouth` phone uses it; the `eyes` phone ignores it. Longer utterances are sent as several messages, each with its own `start_at` |
 
@@ -225,3 +231,13 @@ These hold for every implementation and every version:
 | --- | --- |
 | 2026-12-12 | Draft 1 |
 | 2026-12-14 | `video.config`: optional field `faces` (camera for face detection only, no image). Reply codes of `video.config` and the safe state now mention the camera. No change of major version (optional field) |
+
+## Historical deployment and gaze assumptions — retained context
+
+The following original descriptions belong to the earlier head/custom-base design and are superseded by the current deployment and motion boundary above. They do not change the v1 message encoding:
+
+> Normative specification of the link between the iPhone head app and `head_bridge` (Mac now, onboard SBC later). It makes the message list of [`iphone-head-sensors.md`](../design/historical/iphone-head-sensors.md#9-app-robot-interface-and-phased-plan) precise: units, ranges, sequences, errors and versioning.
+
+> **Status:** draft 1. Implementations in progress: [`HeadCore`](../../apps/head/HeadCore/README.md) (Swift, app side), [`head_bridge`](../../apps/head-bridge/README.md) (Python, bridge side and phone simulator), both tested against the shared [conformance corpus](../../apps/head/conformance/README.md), which also lists the points this draft leaves open. **Date:** 12 December 2026. Changes before the first implementation are free; after it, follow [Versioning](#versioning).
+
+> Target in `head_link`. The `eyes` phone computes the position of each pupil from it. The `mouth` phone ignores it. In the first version the head has no pan (`v1-scope.md` (23 Dec scope, pending publication)), so any yaw beyond what the pupils can show needs a base turn proposed to the controller; if a pan servo is added later, yaw within ±45° is covered by it and larger angles need a base turn. See [`multi-screen-head.md`](../design/historical/multi-screen-head.md#pan-horizontal-turn)

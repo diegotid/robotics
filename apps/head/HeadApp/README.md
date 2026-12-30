@@ -1,6 +1,12 @@
 # HeadApp
 
-The iPhone app of the head: it draws its half of the face ([`HeadFace`](../HeadFace)), sees faces with the camera ([`HeadPerception`](../HeadPerception)), speaks and listens ([`HeadAudio`](../HeadAudio)) and obeys `head_bridge` over the network ([`HeadTransport`](../HeadTransport)). Protocol: [`head-protocol.md`](../../../docs/software/head-protocol.md). Build rules (iOS 15.6, Xcode 26.3 on the iMac): see `docs/software/dev-environment.local.md`.
+> **Current — 24 Dec 2026.** Existing app and bench documentation. Final phone-role assignment and physical integration are open. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+The iPhone app renders the face and integrates camera, audio and network packages; bench functionality exists, but final phone roles, mounted performance and integration need validation.
+
+The iPhone app of the head: it draws its half of the face ([`HeadFace`](../HeadFace)), sees faces with the camera ([`HeadPerception`](../HeadPerception)), speaks and listens ([`HeadAudio`](../HeadAudio)) and obeys `head_bridge` over the network ([`HeadTransport`](../HeadTransport)). Protocol: [`head-protocol.md`](../../../docs/software/head-protocol.md). Build rules (iOS 15.6, Xcode 26.3 on the iMac): see the private development setup note.
 
 ## What the bridge can do today
 
@@ -67,7 +73,9 @@ Capture: front wide-angle camera, 640 x 480, 15 fps, mirroring and stabilization
 
 Debug: *Setup > Show detected face boxes* draws the boxes with `#id yaw roll` over the screen and shows the camera status. It resets to off at every launch. `python -m head_bridge faces` prints the same data on the Mac.
 
-**Manual step in Xcode (once).** The Xcode project does not list the new package yet: in Xcode use *File > Add Package Dependencies > Add Local...*, choose `apps/head/HeadPerception` and add the product `HeadPerception` to the `HeadApp` target. Until then the app does not compile.
+**Current project inspection — 30 December 2026:** `HeadApp.xcodeproj/project.pbxproj` already references and links `HeadPerception`. This static inspection is not a new successful app build.
+
+**Original package-linking instruction (historical, retained).** The Xcode project does not list the new package yet: in Xcode use *File > Add Package Dependencies > Add Local...*, choose `apps/head/HeadPerception` and add the product `HeadPerception` to the `HeadApp` target. Until then the app does not compile.
 
 **Before Single App Mode.** Accept the camera prompt once on the bench (`python -m head_bridge faces`); the prompt cannot be answered in kiosk mode.
 
@@ -90,7 +98,9 @@ The microphone, the voice and the local sounds live on the eyes phone. The logic
 
 **Microphone hardware.** With voice processing the input hardware runs while the engine runs, even when no frame is sent. `mic_open` reports the **session**. That is why the engine stops when idle. The first sound after an idle period pays the engine start-up.
 
-**Manual step in Xcode (once).** The Xcode project does not list the new package yet. In Xcode (on the iMac, 26.3) use *File > Add Package Dependencies > Add Local...*, choose `apps/head/HeadAudio` and add the product `HeadAudio` to the `HeadApp` target. `HeadPerception` needs the same if it is not linked yet. Until then the app does not compile. The microphone permission text (`NSMicrophoneUsageDescription`) is already in the project settings; it still says "press Talk": reword it if the prompt should explain the bridge.
+**Current project inspection — 30 December 2026:** the project already references and links both `HeadAudio` and `HeadPerception`. The microphone permission text still describes “press Talk”; the current accessible interaction design must not assume a speech input or interpret that text as a physical green-button implementation. No project setting or device was changed by this review.
+
+**Original package-linking instruction (historical, retained).** The Xcode project does not list the new package yet. In Xcode (on the iMac, 26.3) use *File > Add Package Dependencies > Add Local...*, choose `apps/head/HeadAudio` and add the product `HeadAudio` to the `HeadApp` target. `HeadPerception` needs the same if it is not linked yet. Until then the app does not compile. The microphone permission text (`NSMicrophoneUsageDescription`) is already in the project settings; it still says "press Talk": reword it if the prompt should explain the bridge.
 
 ### Phone checklist (piece 6)
 
@@ -110,9 +120,11 @@ Nothing here is covered by `swift test`. Do it on the iPhone 7 (`eyes`) built fr
 
 ## Verified and not verified
 
+**Reading the dated bench history:** the records below retain their original dates, controls and limitations. A later observation may supersede an earlier “not verified” for that exact check; neither establishes mounted Turtle Duo acceptance. The initial package-linking instructions above describe the original integration step, not evidence that the present Xcode project is still missing a dependency. Inspect the authorized current project/setup before changing it. The [H1 record](../../../docs/software/head-h1-results.md) still lacks the required physical H1 measurements.
+
 Verified automatically: `CommandTiming` and `LogRing` (`HeadCore` tests: wrap-around, filters, limits, clock conversion, live lines, concurrent appends) and the delivery of the driver to the host (`HeadTransport` tests). The app target has no tests.
 
-Verified by hand on 14 December 2026, built with Xcode 26.3 on the iMac and run on the iPhone 7 (`eyes`) and the iPhone 6s (`mouth`) with `examples/face_check.py` from the MacBook Pro: Bonjour discovery, `hello` (role, model, capabilities, `profile_expires`), clock sync (error under 8 ms), `expression.set`, a scheduled command, a command in the past (dropped), `gaze.set`, `blink`, `mouth.track`, `safe_state` (`neutral`), link closed by the bridge (`sleepy`) and the heartbeat. The author watched both screens and saw what the script lists. The local network permission must be accepted first; until then nothing is advertised.
+Verified by hand on 14 December 2026, built with Xcode 26.3 on the iMac and run on the iPhone 7 (`eyes`) and the iPhone 6s (`mouth`) with `examples/face_check.py` from the MacBook Pro: Bonjour discovery, `hello` (role, model, capabilities, `profile_expires`), clock sync (error under 8 ms), `expression.set`, a scheduled command, a command in the past (dropped), `gaze.set`, `blink`, `mouth.track`, `safe_state` (`neutral`), link closed by the bridge (`sleepy`) and the heartbeat. I watched both screens and saw what the script lists. The local network permission must be accepted first; until then nothing is advertised.
 
 Verified by hand on 14 December 2026 with `examples/log_check.py`, on the same two phones: `log.request` with the default and with `min_level=debug`, `max_lines=5` (lines in order, `t` on the common clock, `dropped` 0), the app's own lines (connection, `hello.ack`, `clock.set`, a late command dropped, `mic.open` refused, `safe_state`), a live `log` for a warning within one heartbeat, and a heartbeat with battery, `thermal` `nominal`, `fps` 0, `mic_open` false, `clock_synced` true and `video` off.
 
@@ -121,6 +133,8 @@ Piece 5, 15 December 2026: `swift test` (`HeadPerception`, `HeadTransport`, `Hea
 Piece 6, 19 December 2026: `swift test` in `HeadAudio` passes (118 tests). Built on the iMac and run on the iPhone 7 (`eyes`) and the iPhone 6s (`mouth`) with `examples/audio_check.py`. Seen by hand: the permission prompt and its answer (checklist 2), and with the permission switched off in Settings `mic.open` gives `3002` with no session opened; the one-session rule (`2001`, `2002`; checklist 4); 239 frames in a 5 s session and 739 in a session capped at 15 s by `mic_limit`, no `seq` gaps, `t_us` in steps of 20 000 µs, `mic.closed` `timeout` and `mic_open` false afterwards (3); a cut link with the microphone open closes the session, the next `mic.open` is accepted, and `safe_state` with the microphone open gives `mic.closed` `safe_state`, no frame after it and `mic_open` false (5); tones at 16, 24 and 48 kHz heard, two `tts.playout` messages, `underruns` 0, also for a 15 s tone at 24 kHz sent at an exact real-time pace (6; the same tone sent with fixed 20 ms sleeps, about 9 % slower than real time, gave 9 underruns: the sender was at fault, not the phone); a hole in the stream of 600 and 1000 ms gives `underruns` 1 and a cut that was heard, while 300 ms gives 0 and no cut, twice (the player holds about 0.5 s of audio ahead of the sender; see `HeadAudio`); `safe_state` while a tone plays cancels it in 363 ms (`cancelled: true`, `underruns` 0); an alarm during a tone cuts it, `tts.playout` `cancelled: true`, and `mic.open` is refused with `3004` while it rings (9); `tts.cancel` stops at 470 ms, `cancelled: true` (7); the speech of a 10 s session saved on the Mac with `--save` and played back: very clear, levels up to 0.21 while speaking, 489 frames, no `seq` gaps (3, intelligibility); the five sounds and `2003` for an unknown id (1, with the bridge connected); an alarm during a session gives `mic.closed` `interrupted`, and `mic.open` works after it (9, alarm part); the engine stops 5 s after the last use and the orange dot goes off (10); the iPhone 6s refuses `mic.open` with `3005` and leaves no session (11). The first run exposed that iOS posts a configuration change about 100 ms after a conversation engine starts; the fix is in `AudioHardware` and the log line `engine formats settled…` confirms it ran. Measured, for piece 7: capture to hand-over 27.5 min, 79.3 mean, 132.2 max ms; clock error 6.6 ms.
 
 Not verified in piece 6: `3004` for a `mic.open` made while an alarm is ringing; interruption while a voice plays; a headset plugged and unplugged (only the unit tests cover it; nobody plugs one into the assembled robot); (a call cannot happen: no SIM, no Apple account; Siri stays off); the prompt answered "Don't allow" (only the permission switched off in Settings was tried); echo, volume and the direction of the speaker; the pauses mid-utterance that must give `underruns` 1; Setup > Audio buttons with no bridge; the time the first sound takes after the engine was idle.
+
+**Historical pre-camera/audio checklist (retained):** `PerceptionController` and `AudioController` now implement `SafeStateResponder`, and `HeadLink` supplies `MediaStatus`. The initial “nothing implements them yet” below is superseded as an implementation statement; it remains part of the original checklist and does not qualify every physical behavior.
 
 Not verified: a ring that has actually wrapped around on a phone (only in `LogRingTests`); `SafeStateResponder` and `MediaStatus` with a real camera or microphone (nothing implements them yet); the `1004` answer to a command more than 10 s ahead (the bridge refuses to send one; covered only by `CommandTimingTests`); the link timeout without a closed connection; the visible offset of a scheduled command against `clock.set`'s `error_ms`, measured; behaviour with the screen locked or the app in the background (the idle timer is off, nothing else is done).
 

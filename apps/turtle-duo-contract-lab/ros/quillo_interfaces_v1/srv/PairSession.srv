@@ -1,0 +1,12 @@
+# Local OFF fixture selects both identities and the credential; ROS cannot enroll a peer.
+uint16 profile
+uint32 credential_epoch
+uint8[16] pi_boot
+uint8[16] edge_boot
+uint8[16] authority_session
+uint8[16] clock_map_id
+uint8[16] challenge
+uint8[32] pi_proof
+---
+bool accepted
+uint8[32] edge_proof

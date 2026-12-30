@@ -1,0 +1,22 @@
+uint16 profile
+uint32 credential_epoch
+uint8[16] pi_boot
+uint8[16] edge_boot
+uint8[16] authority_session
+uint8[16] clock_map_id
+uint8[16] nonce
+uint64 t0_pi_ns
+uint8[32] auth_tag
+---
+bool authenticated
+uint16 profile
+uint32 credential_epoch
+uint8[16] pi_boot
+uint8[16] edge_boot
+uint8[16] authority_session
+uint8[16] clock_map_id
+uint8[16] nonce
+uint64 t0_pi_ns
+uint64 t1_edge_rx_ns
+uint64 t2_edge_tx_ns
+uint8[32] auth_tag

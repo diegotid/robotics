@@ -1,6 +1,12 @@
 # ros2-link
 
-Tools for the ROS 2 link between the Raspberry Pi (variant T onboard computer) and the Mac (host) over Wi-Fi with `rmw_zenoh`: measure latency and loss at 20 Hz, keep the Mac environment as an image, and run the zenoh router as a boot service on the Pi.
+> **Current — 24 Dec 2026.** Reusable link tools and reproduction instructions; previous experiments are evidence, not new runtime or safety specifications. See [the Turtle Duo experiment plan](../../docs/software/turtle-duo-inference-experiments.md) for new E2 gates.
+
+## TL;DR
+
+Tools measure ROS 2 message latency and loss between the Raspberry Pi and Mac, reproduce the network setup and replay traces. Earlier tests do not establish current runtime reliability.
+
+Reusable tools for the ROS 2 link between the Raspberry Pi and the edge host over Wi-Fi with `rmw_zenoh` (first measured under the historical variant T): measure latency and loss at 20 Hz, keep the Mac environment as an image, and run the zenoh router as a boot service on the Pi.
 
 **Status:** the probe, the Mac image (built and run under Colima on an M1 Pro, rmw_zenoh 0.2.13 on both sides) and the router service on the Pi 4 have run on the real hardware. Measurements and findings (AWDL on the Mac, a degraded period on channel 112, proposed criteria) are in [`wifi-network.md`](../../docs/platform/wifi-network.md); they come from one home network and one pair of machines. **Verified since:** after the Pi rebooted by itself, the router service was running without anything started by hand, and the Mac container connected through it (the overnight runs received all their echoes). **Not verified here:** `replay/link_replay.py` with a real ROS 2 (it was tested only against a stand-in for `rclpy`, plus unit tests of the link model; the simulation spike in `apps/sim-env` reports a run in the container).
 
@@ -14,6 +20,8 @@ Tools for the ROS 2 link between the Raspberry Pi (variant T onboard computer) a
 | `results/` | Mac | CSV and JSON of each run (the CSVs are not tracked by Git) |
 
 ## 1. Router as a service on the Pi
+
+**Reproduction scope:** the setup/reboot commands below document the original bench service and remain reusable only within an explicitly authorized configuration task. This documentation update does not install, reboot or reconfigure anything. Later [E2 typed integration/timing](../../docs/software/turtle-duo-e2-authority-integration.md) keeps B OPEN / NO-GO. Generic RTT/loss/echo characterization is not a substitute for real valid-permit, lease, trust/recovery and resource qualification under [E2-FLOW-1](../../docs/software/turtle-duo-e2-flow-review.md).
 
 Copy `pi/` and `probe/` to the Pi (`scp -r pi probe <user>@<pi>:~/ros2-link/`), stop any router running in an SSH terminal, then:
 

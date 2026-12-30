@@ -1,5 +1,15 @@
 # Prompt for the next session: first part of phase 1
 
+> **Historical — 24 Dec 2026.** Completed historical task brief; do not execute as a new Turtle Duo task. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Historical work brief for the first custom-base simulation phase, retained as evidence of the original plan; it is not a new Turtle Duo assignment.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../../docs/platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 Paste this into a coding agent that has a shell on the Mac, opened in the root of this repo. The environment spike is finished; this starts the real phase 1 work.
 
 ```text
@@ -16,7 +26,7 @@ Task: implement only the first part of Phase 1, in this order, checking each ste
 Stop there and report. Do not configure Nav2 or SLAM yet.
 
 Rules: write only in this repo (new work under apps/sim-env/ or a new apps/ folder), never in
-/Users/diego/Code/Telefonica (read-only context). Everything in English, synthetic data only, no
+unrelated repositories or directories. Everything in English, synthetic data only, no
 hardware, no secrets, no personal data. Internet only to download packages at build time. Use the
 existing image; if it needs changes, extend it, do not edit apps/ros2-link/docker/Dockerfile. The
 simulation must run in real time (link delays are wall-clock; the measured real-time factor is

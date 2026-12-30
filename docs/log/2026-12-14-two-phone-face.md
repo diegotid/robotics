@@ -1,12 +1,22 @@
 # Two-phone face (Dec 14th 2026)
 
+> **Evidence — 24 Dec 2026.** Dated milestone; preserves the original two-phone bench demonstration, not final Turtle Duo integration. See [the current project direction](../../README.md).
+
 [Index](README.md) · Previous: none · Next: [Compute thermal and power check](2026-12-15-pi-case-power.md)
 
 **Hardware:** iPhone 7 (eyes) and iPhone 6s (mouth), no servos · **Status:** done for the screens; motion and audio come later
 
+## TL;DR
+
+14 Dec bench milestone: both reused iPhones displayed synchronized eyes and mouth under Mac control; no motion or final Turtle Duo integration was established.
+
+## Original dated record — preserved
+
+This entry records that milestone, including the next steps known then. It is not a live implementation or acceptance checklist; consult the [current Turtle Duo roadmap](../platform/turtle-duo-roadmap.md) for present gates and status. Original observations and media below are unchanged.
+
 ## Goal
 
-Draw the robot's eyes on one iPhone and its mouth on the other, and check that the Mac can drive both screens as one face in the layout chosen for the head ([`multi-screen-head.md`](../design/multi-screen-head.md)).
+Draw the robot's eyes on one iPhone and its mouth on the other, and check that the Mac can drive both screens as one face in the layout chosen for the head ([`multi-screen-head.md`](../design/historical/multi-screen-head.md)).
 
 ## What was done
 
@@ -34,6 +44,6 @@ Latency and synchronisation between the phones are not measured yet. Audio and t
 
 ## References
 
-- [`multi-screen-head.md`](../design/multi-screen-head.md): head layout and expressions
+- [`multi-screen-head.md`](../design/historical/multi-screen-head.md): head layout and expressions
 - [`head-protocol.md`](../software/head-protocol.md): the commands the phones receive
 - [`apps/head/HeadApp`](../../apps/head/HeadApp/README.md): the app and the check script

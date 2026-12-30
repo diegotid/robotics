@@ -1,0 +1,4376 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-28",
+  "status": "Diagnostic bench evidence; B OPEN / NO-GO; no acceptance campaign",
+  "criteria_unchanged": {
+    "valid_silence_ms": 150,
+    "origin_ttl_ms": 250,
+    "map_half_width_ms": 50,
+    "authentication": true,
+    "no_automatic_rearm": true
+  },
+  "socket_conditions": [
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.94978,
+        "p95": 53.604809,
+        "p99": 59.486487,
+        "max": 63.402279
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.627994,
+        "p95": 86.968561,
+        "p99": 115.271352,
+        "max": 122.05211
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 12.637452,
+        "p95": 52.031956,
+        "p99": 82.420083,
+        "max": 92.933802
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006259,
+        "p95": 0.009481,
+        "p99": 0.011425,
+        "max": 0.075128
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-docker-tcp-1",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.016515,
+        "p95": 53.160045,
+        "p99": 57.530084,
+        "max": 60.186346
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.992858,
+        "p95": 76.673861,
+        "p99": 122.441104,
+        "max": 128.697888
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 10,
+      "receiver_gaps_under_5_ms": 10,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 14.608073,
+        "p95": 55.78463,
+        "p99": 89.204194,
+        "max": 90.254486
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006,
+        "p95": 0.007408,
+        "p99": 0.009111,
+        "max": 0.009481
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-docker-tcp-2",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.049712,
+        "p95": 59.225607,
+        "p99": 61.970587,
+        "max": 72.482941
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.996654,
+        "p95": 79.978991,
+        "p99": 135.076247,
+        "max": 139.347472
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 7,
+      "receiver_gaps_under_5_ms": 7,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 13.336098,
+        "p95": 452.860446,
+        "p99": 704.514374,
+        "max": 798.608658
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.005741,
+        "p95": 0.008537,
+        "p99": 0.010445,
+        "max": 0.011777
+      },
+      "echoes_over_250_ms": [
+        {
+          "seq": 47,
+          "rtt_ms": 798.608658,
+          "continued_sends": 16
+        },
+        {
+          "seq": 48,
+          "rtt_ms": 753.348508,
+          "continued_sends": 15
+        },
+        {
+          "seq": 49,
+          "rtt_ms": 704.514374,
+          "continued_sends": 14
+        },
+        {
+          "seq": 50,
+          "rtt_ms": 653.974137,
+          "continued_sends": 13
+        },
+        {
+          "seq": 51,
+          "rtt_ms": 602.938182,
+          "continued_sends": 12
+        },
+        {
+          "seq": 52,
+          "rtt_ms": 551.427216,
+          "continued_sends": 11
+        },
+        {
+          "seq": 53,
+          "rtt_ms": 502.520952,
+          "continued_sends": 10
+        },
+        {
+          "seq": 54,
+          "rtt_ms": 452.860446,
+          "continued_sends": 9
+        },
+        {
+          "seq": 55,
+          "rtt_ms": 403.134736,
+          "continued_sends": 8
+        },
+        {
+          "seq": 56,
+          "rtt_ms": 352.925059,
+          "continued_sends": 7
+        },
+        {
+          "seq": 57,
+          "rtt_ms": 569.434509,
+          "continued_sends": 11
+        },
+        {
+          "seq": 58,
+          "rtt_ms": 520.205184,
+          "continued_sends": 10
+        },
+        {
+          "seq": 59,
+          "rtt_ms": 470.619298,
+          "continued_sends": 9
+        },
+        {
+          "seq": 60,
+          "rtt_ms": 419.570343,
+          "continued_sends": 8
+        },
+        {
+          "seq": 61,
+          "rtt_ms": 372.0829,
+          "continued_sends": 7
+        },
+        {
+          "seq": 62,
+          "rtt_ms": 320.473109,
+          "continued_sends": 6
+        },
+        {
+          "seq": 63,
+          "rtt_ms": 272.756474,
+          "continued_sends": 5
+        }
+      ],
+      "condition": "raw-ready-docker-tcp-3",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.005886,
+        "p95": 52.088337,
+        "p99": 60.56382,
+        "max": 71.274797
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.176133,
+        "p95": 80.213765,
+        "p99": 133.071705,
+        "max": 139.086587
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 5,
+      "receiver_gaps_under_5_ms": 7,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 11.893623,
+        "p95": 57.756527,
+        "p99": 98.657177,
+        "max": 103.574182
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.00724,
+        "p95": 0.010111,
+        "p99": 0.049518,
+        "max": 0.063129
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-docker-udp-1",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.029503,
+        "p95": 51.835088,
+        "p99": 53.740459,
+        "max": 61.722182
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.013339,
+        "p95": 83.425213,
+        "p99": 133.272851,
+        "max": 136.016657
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 5,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 12.42071,
+        "p95": 68.979038,
+        "p99": 100.358105,
+        "max": 102.133805
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007407,
+        "p95": 0.009741,
+        "p99": 0.052296,
+        "max": 0.059481
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-docker-udp-2",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.000576,
+        "p95": 53.399596,
+        "p99": 56.539884,
+        "max": 60.284978
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.999821,
+        "p95": 82.162751,
+        "p99": 128.566743,
+        "max": 129.245121
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 12.563263,
+        "p95": 56.677164,
+        "p99": 88.675523,
+        "max": 104.358588
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007704,
+        "p95": 0.010907,
+        "p99": 0.061147,
+        "max": 0.073647
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-docker-udp-3",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.997416,
+        "p95": 52.481375,
+        "p99": 55.133791,
+        "max": 60.088958
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.002895,
+        "p95": 73.907888,
+        "p99": 138.634483,
+        "max": 146.358485
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 7,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 10.578291,
+        "p95": 54.519666,
+        "p99": 97.892459,
+        "max": 105.099417
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006093,
+        "p95": 0.007092,
+        "p99": 0.008333,
+        "max": 0.010092
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-tcp-1",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.034875,
+        "p95": 51.807042,
+        "p99": 54.256917,
+        "max": 79.406125
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.007987,
+        "p95": 88.708328,
+        "p99": 127.068712,
+        "max": 134.523866
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 10.769541,
+        "p95": 79.00625,
+        "p99": 95.713916,
+        "max": 120.583875
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006185,
+        "p95": 0.008629,
+        "p99": 0.009611,
+        "max": 0.072091
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-tcp-2",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.007833,
+        "p95": 52.1745,
+        "p99": 54.404584,
+        "max": 55.218416
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.835194,
+        "p95": 67.071001,
+        "p99": 104.143258,
+        "max": 106.332462
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 10,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 11.18125,
+        "p95": 58.885167,
+        "p99": 71.028916,
+        "max": 111.329166
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.005611,
+        "p95": 0.006704,
+        "p99": 0.007963,
+        "max": 0.070017
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-tcp-3",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.976958,
+        "p95": 51.85375,
+        "p99": 55.291333,
+        "max": 63.629834
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.905656,
+        "p95": 103.072498,
+        "p99": 132.127739,
+        "max": 139.649856
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 12,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 12.111125,
+        "p95": 129.57675,
+        "p99": 485.252375,
+        "max": 584.20175
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006926,
+        "p95": 0.009778,
+        "p99": 0.052,
+        "max": 0.060406
+      },
+      "echoes_over_250_ms": [
+        {
+          "seq": 215,
+          "rtt_ms": 584.20175,
+          "continued_sends": 11
+        },
+        {
+          "seq": 216,
+          "rtt_ms": 533.440875,
+          "continued_sends": 10
+        },
+        {
+          "seq": 217,
+          "rtt_ms": 485.252375,
+          "continued_sends": 9
+        },
+        {
+          "seq": 218,
+          "rtt_ms": 435.280291,
+          "continued_sends": 8
+        },
+        {
+          "seq": 219,
+          "rtt_ms": 385.002083,
+          "continued_sends": 7
+        },
+        {
+          "seq": 220,
+          "rtt_ms": 335.699542,
+          "continued_sends": 6
+        },
+        {
+          "seq": 221,
+          "rtt_ms": 285.179667,
+          "continued_sends": 5
+        }
+      ],
+      "condition": "raw-ready-native-udp-1",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.841125,
+        "p95": 53.540417,
+        "p99": 57.3665,
+        "max": 60.163375
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.641882,
+        "p95": 82.460654,
+        "p99": 107.386131,
+        "max": 110.865665
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 10,
+      "receiver_gaps_under_5_ms": 10,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 11.602375,
+        "p95": 64.723542,
+        "p99": 80.335708,
+        "max": 111.9755
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007463,
+        "p95": 0.009444,
+        "p99": 0.052092,
+        "max": 0.081183
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-udp-2",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.015209,
+        "p95": 51.866,
+        "p99": 55.222084,
+        "max": 58.26775
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.996284,
+        "p95": 87.196946,
+        "p99": 131.378345,
+        "max": 138.706945
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 5,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 11.048791,
+        "p95": 55.440792,
+        "p99": 97.584667,
+        "max": 101.481333
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007297,
+        "p95": 0.009481,
+        "p99": 0.049666,
+        "max": 0.063703
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-udp-3",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.060833,
+        "p95": 52.815541,
+        "p99": 56.87875,
+        "max": 58.855666
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.982636,
+        "p95": 71.737627,
+        "p99": 102.585839,
+        "max": 151.286941
+      },
+      "receiver_gaps_over_150_ms": 1,
+      "receiver_gaps_under_1_ms": 6,
+      "receiver_gaps_under_5_ms": 10,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 10.887417,
+        "p95": 60.797042,
+        "p99": 100.01575,
+        "max": 111.223791
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.008166,
+        "p95": 0.012036,
+        "p99": 0.071962,
+        "max": 0.085091
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-udp-stream-1",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.98175,
+        "p95": 53.270583,
+        "p99": 57.24025,
+        "max": 60.676792
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.672585,
+        "p95": 88.686514,
+        "p99": 136.256541,
+        "max": 165.422763
+      },
+      "receiver_gaps_over_150_ms": 1,
+      "receiver_gaps_under_1_ms": 7,
+      "receiver_gaps_under_5_ms": 8,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 11.5985,
+        "p95": 85.883209,
+        "p99": 101.95275,
+        "max": 128.679167
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.008203,
+        "p95": 0.013093,
+        "p99": 0.075109,
+        "max": 0.090943
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-udp-stream-2",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.992041,
+        "p95": 51.654583,
+        "p99": 54.871583,
+        "max": 64.992333
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.999488,
+        "p95": 82.727261,
+        "p99": 138.318748,
+        "max": 159.861466
+      },
+      "receiver_gaps_over_150_ms": 1,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 10.318625,
+        "p95": 89.3685,
+        "p99": 100.103958,
+        "max": 129.401833
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.008871,
+        "p95": 0.012185,
+        "p99": 0.016296,
+        "max": 0.07748
+      },
+      "echoes_over_250_ms": [],
+      "condition": "raw-ready-native-udp-stream-3",
+      "network": "Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.982,
+        "p95": 51.904542,
+        "p99": 52.906833,
+        "max": 57.322375
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.879258,
+        "p95": 61.245196,
+        "p99": 126.68957,
+        "max": 131.655092
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 9,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 5.137792,
+        "p95": 36.654125,
+        "p99": 84.260959,
+        "max": 85.828208
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.005648,
+        "p95": 0.007185,
+        "p99": 0.008667,
+        "max": 0.009945
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-tcp-1",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.012458,
+        "p95": 52.124083,
+        "p99": 54.066125,
+        "max": 60.630458
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.013257,
+        "p95": 60.454394,
+        "p99": 99.49467,
+        "max": 136.603771
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 3,
+      "receiver_gaps_under_5_ms": 7,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 5.058875,
+        "p95": 46.068417,
+        "p99": 55.846333,
+        "max": 99.1385
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.006055,
+        "p95": 0.007,
+        "p99": 0.007963,
+        "max": 0.070406
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-tcp-2",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.018416,
+        "p95": 51.950792,
+        "p99": 54.243417,
+        "max": 63.126584
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.953123,
+        "p95": 62.368933,
+        "p99": 136.218671,
+        "max": 138.340824
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 5,
+      "receiver_gaps_under_5_ms": 5,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 4.889584,
+        "p95": 45.704458,
+        "p99": 92.150375,
+        "max": 93.809167
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.005371,
+        "p95": 0.006834,
+        "p99": 0.010556,
+        "max": 0.067758
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-tcp-3",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.863875,
+        "p95": 52.109208,
+        "p99": 52.387416,
+        "max": 53.975917
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.829231,
+        "p95": 84.948347,
+        "p99": 138.43863,
+        "max": 143.585325
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 6,
+      "receiver_gaps_under_5_ms": 7,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 4.969542,
+        "p95": 47.998958,
+        "p99": 93.482458,
+        "max": 95.904
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007463,
+        "p95": 0.009222,
+        "p99": 0.07124,
+        "max": 0.080498
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-udp-1",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 50.055584,
+        "p95": 51.883667,
+        "p99": 52.53425,
+        "max": 57.847875
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 50.124736,
+        "p95": 77.519838,
+        "p99": 105.082714,
+        "max": 108.020336
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 7,
+      "receiver_gaps_under_5_ms": 9,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 5.031584,
+        "p95": 34.288708,
+        "p99": 61.673417,
+        "max": 67.2945
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007093,
+        "p95": 0.009111,
+        "p99": 0.049111,
+        "max": 0.069573
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-udp-2",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    },
+    {
+      "sent": 200,
+      "received": 200,
+      "echoed": 200,
+      "missing_echoes": 0,
+      "sender_gap_ms": {
+        "n": 200,
+        "p50": 49.993667,
+        "p95": 52.54275,
+        "p99": 59.4255,
+        "max": 60.121125
+      },
+      "receiver_gap_ms": {
+        "n": 200,
+        "p50": 49.917999,
+        "p95": 74.418329,
+        "p99": 102.546327,
+        "max": 103.262871
+      },
+      "receiver_gaps_over_150_ms": 0,
+      "receiver_gaps_under_1_ms": 5,
+      "receiver_gaps_under_5_ms": 8,
+      "rtt_ms": {
+        "n": 200,
+        "p50": 4.897834,
+        "p95": 28.81225,
+        "p99": 56.934583,
+        "max": 62.072916
+      },
+      "processing_ms": {
+        "n": 200,
+        "p50": 0.007129,
+        "p95": 0.009741,
+        "p99": 0.046796,
+        "max": 0.219385
+      },
+      "echoes_over_250_ms": [],
+      "condition": "wired-native-udp-3",
+      "network": "Pi Ethernet; Mac Wi-Fi"
+    }
+  ],
+  "local_timer_conditions": [
+    {
+      "label": "native-absolute-buffer-1",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 15.259,
+      "gap_ms": {
+        "n": 160,
+        "p50": 50.095458,
+        "p95": 55.299333,
+        "p99": 61.105083,
+        "max": 61.43925
+      },
+      "wall_minus_mono_ms": 0.029959,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "guest-absolute-buffer-1",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 61.865825,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.677384,
+        "p95": 54.518782,
+        "p99": 57.855942,
+        "max": 68.729798
+      },
+      "wall_minus_mono_ms": 0.036882,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-absolute-buffer-1",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 191.367416,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.918643,
+        "p95": 54.009785,
+        "p99": 59.709573,
+        "max": 63.729425
+      },
+      "wall_minus_mono_ms": 0.027172,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-ros-buffer-1",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1555.815491,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.947082,
+        "p95": 54.953931,
+        "p99": 65.989669,
+        "max": 83.405696
+      },
+      "wall_minus_mono_ms": 0.069598,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "native-relative-buffer-1",
+      "exit": 0,
+      "clock": "relative",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 16.859,
+      "gap_ms": {
+        "n": 150,
+        "p50": 53.471,
+        "p95": 55.123625,
+        "p99": 57.198917,
+        "max": 57.782666
+      },
+      "wall_minus_mono_ms": 0.0925,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-ros-stream-1",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "stream",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1230.375291,
+      "gap_ms": {
+        "n": 161,
+        "p50": 50.05525,
+        "p95": 52.356031,
+        "p99": 66.733304,
+        "max": 67.386398
+      },
+      "wall_minus_mono_ms": 0.02188,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-stream-2",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "stream",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1398.732131,
+      "gap_ms": {
+        "n": 161,
+        "p50": 50.072465,
+        "p95": 58.231695,
+        "p99": 65.565182,
+        "max": 67.858193
+      },
+      "wall_minus_mono_ms": 0.021671,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "native-relative-buffer-2",
+      "exit": 0,
+      "clock": "relative",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 23.997,
+      "gap_ms": {
+        "n": 148,
+        "p50": 53.910834,
+        "p95": 57.659459,
+        "p99": 60.494833,
+        "max": 60.628917
+      },
+      "wall_minus_mono_ms": 0.052334,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-ros-buffer-2",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1486.265744,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.811805,
+        "p95": 56.770929,
+        "p99": 66.819244,
+        "max": 68.6293
+      },
+      "wall_minus_mono_ms": 0.022213,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-absolute-buffer-2",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 83.743345,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.839869,
+        "p95": 53.828565,
+        "p99": 55.739342,
+        "max": 56.181729
+      },
+      "wall_minus_mono_ms": 0.030853,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "guest-absolute-buffer-2",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 75.634918,
+      "gap_ms": {
+        "n": 160,
+        "p50": 50.110339,
+        "p95": 53.993973,
+        "p99": 61.790338,
+        "max": 64.362167
+      },
+      "wall_minus_mono_ms": 0.016991,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "native-absolute-buffer-2",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 22.691,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.961792,
+        "p95": 53.364875,
+        "p99": 53.867292,
+        "max": 54.4815
+      },
+      "wall_minus_mono_ms": 0.037959,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "native-absolute-buffer-3",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 25.261,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.822875,
+        "p95": 53.531333,
+        "p99": 60.883334,
+        "max": 65.160459
+      },
+      "wall_minus_mono_ms": 0.05725,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "guest-absolute-buffer-3",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 75.165374,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.989368,
+        "p95": 54.460563,
+        "p99": 58.694265,
+        "max": 61.127459
+      },
+      "wall_minus_mono_ms": 0.028449,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-absolute-buffer-3",
+      "exit": 0,
+      "clock": "absolute",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 54.36042,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.630362,
+        "p95": 54.419275,
+        "p99": 70.1245,
+        "max": 72.239875
+      },
+      "wall_minus_mono_ms": 0.020454,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-ros-buffer-3",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1444.743136,
+      "gap_ms": {
+        "n": 160,
+        "p50": 50.044041,
+        "p95": 52.718527,
+        "p99": 59.397761,
+        "max": 61.107521
+      },
+      "wall_minus_mono_ms": 0.029911,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "native-relative-buffer-3",
+      "exit": 0,
+      "clock": "relative",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 23.211,
+      "gap_ms": {
+        "n": 149,
+        "p50": 53.756667,
+        "p95": 56.341541,
+        "p99": 60.780458,
+        "max": 65.17325
+      },
+      "wall_minus_mono_ms": 0.049833,
+      "phase_lateness_valid": true
+    },
+    {
+      "label": "docker-ros-stream-3",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "stream",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1521.386906,
+      "gap_ms": {
+        "n": 159,
+        "p50": 50.092774,
+        "p95": 57.165592,
+        "p99": 60.904847,
+        "max": 101.808344
+      },
+      "wall_minus_mono_ms": 0.030663,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load0-1",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1561.521487,
+      "gap_ms": {
+        "n": 159,
+        "p50": 49.890747,
+        "p95": 52.986545,
+        "p99": 64.687459,
+        "max": 120.530428
+      },
+      "wall_minus_mono_ms": 0.276186,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load1-1",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 501.924879,
+      "gap_ms": {
+        "n": 161,
+        "p50": 50.01049,
+        "p95": 51.385196,
+        "p99": 51.867835,
+        "max": 51.9957
+      },
+      "wall_minus_mono_ms": 0.009124,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load1-2",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 495.923972,
+      "gap_ms": {
+        "n": 161,
+        "p50": 50.010825,
+        "p95": 51.226719,
+        "p99": 51.441476,
+        "max": 51.72687
+      },
+      "wall_minus_mono_ms": 0.009333,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load0-2",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1376.15987,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.988056,
+        "p95": 52.113426,
+        "p99": 57.585446,
+        "max": 62.342212
+      },
+      "wall_minus_mono_ms": 0.064457,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load0-3",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 1398.469304,
+      "gap_ms": {
+        "n": 160,
+        "p50": 50.029714,
+        "p95": 54.347318,
+        "p99": 67.409869,
+        "max": 74.465212
+      },
+      "wall_minus_mono_ms": 0.051084,
+      "phase_lateness_valid": false
+    },
+    {
+      "label": "docker-ros-load1-3",
+      "exit": 0,
+      "clock": "ros",
+      "logging": "buffer",
+      "duration_s": 8.0,
+      "warmup_s": 2.0,
+      "cpu_ms": 565.479206,
+      "gap_ms": {
+        "n": 160,
+        "p50": 49.966596,
+        "p95": 51.527644,
+        "p99": 52.930623,
+        "max": 56.360673
+      },
+      "wall_minus_mono_ms": 0.012084,
+      "phase_lateness_valid": false
+    }
+  ],
+  "pi_timer_conditions": [
+    {
+      "label": "pi-timer-absolute-1",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "absolute",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 9.950192604,
+        "cpu_ms": 25.811764,
+        "wall_minus_mono_ms": 0.0355,
+        "gap_ms": {
+          "n": 160,
+          "p50": 49.999599,
+          "p95": 50.03619,
+          "p99": 50.062931,
+          "max": 50.065727
+        },
+        "late_ms": {
+          "n": 160,
+          "p50": 0.133465,
+          "p95": 0.167968,
+          "p99": 0.197264,
+          "max": 0.199647
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": 0,
+        "sent": 0,
+        "echoes": 0
+      }
+    },
+    {
+      "label": "pi-timer-ros-1",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "ros",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 10.007299418,
+        "cpu_ms": 2778.136085,
+        "wall_minus_mono_ms": 0.048667,
+        "gap_ms": {
+          "n": 160,
+          "p50": 49.999339,
+          "p95": 50.090948,
+          "p99": 50.145782,
+          "max": 50.18954
+        },
+        "late_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": null,
+        "sent": 0,
+        "echoes": 0
+      }
+    },
+    {
+      "label": "pi-timer-ros-2",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "ros",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 10.013385244,
+        "cpu_ms": 2767.136882,
+        "wall_minus_mono_ms": 0.047092,
+        "gap_ms": {
+          "n": 160,
+          "p50": 49.999858,
+          "p95": 50.086005,
+          "p99": 50.174632,
+          "max": 50.194818
+        },
+        "late_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": null,
+        "sent": 0,
+        "echoes": 0
+      }
+    },
+    {
+      "label": "pi-timer-absolute-2",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "absolute",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 9.950174308,
+        "cpu_ms": 24.843956,
+        "wall_minus_mono_ms": 0.035962,
+        "gap_ms": {
+          "n": 160,
+          "p50": 49.999876,
+          "p95": 50.008543,
+          "p99": 50.048431,
+          "max": 50.07319
+        },
+        "late_ms": {
+          "n": 160,
+          "p50": 0.132209,
+          "p95": 0.140992,
+          "p99": 0.184311,
+          "max": 0.206333
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": 0,
+        "sent": 0,
+        "echoes": 0
+      }
+    },
+    {
+      "label": "pi-timer-absolute-3",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "absolute",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 9.950177938,
+        "cpu_ms": 24.415133,
+        "wall_minus_mono_ms": 0.034314,
+        "gap_ms": {
+          "n": 160,
+          "p50": 49.999784,
+          "p95": 50.016691,
+          "p99": 50.036301,
+          "max": 50.04932
+        },
+        "late_ms": {
+          "n": 160,
+          "p50": 0.131038,
+          "p95": 0.137972,
+          "p99": 0.16719,
+          "max": 0.182719
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": 0,
+        "sent": 0,
+        "echoes": 0
+      }
+    },
+    {
+      "label": "pi-timer-ros-3",
+      "exit": 0,
+      "summary": {
+        "event": "summary",
+        "role": "timer",
+        "transport": "udp",
+        "clock": "ros",
+        "logging": "buffer",
+        "duration_s": 8.0,
+        "warmup_s": 2.0,
+        "elapsed_s": 10.015829,
+        "cpu_ms": 2738.993353,
+        "wall_minus_mono_ms": 0.054684,
+        "gap_ms": {
+          "n": 160,
+          "p50": 50.002728,
+          "p95": 50.072524,
+          "p99": 50.119337,
+          "max": 50.150726
+        },
+        "late_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "rtt_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "processing_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "publish_ms": {
+          "n": 0,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "missed_releases": null,
+        "sent": 0,
+        "echoes": 0
+      }
+    }
+  ],
+  "ros_conditions": [
+    {
+      "label": "ros-be1-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 190,
+          "lost": 10,
+          "loss_pct": 5.0,
+          "uplink_lost_est": 10,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 137.897663,
+          "pi_arrival_gap_max_ms": 131.033277,
+          "rtt_ms": {
+            "min": 11.021076,
+            "p50": 18.6273585,
+            "p95": 39.57153635,
+            "p99": 53.946109040000024,
+            "max": 56.389422,
+            "mean": 21.968610384210525,
+            "stdev": 8.471727650188583
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.948188,
+            "p99": 66.03216238000002,
+            "max": 69.136317
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            39.57153635,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            53.946109040000024,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            5.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            137.897663,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r10-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 556.402596,
+          "pi_arrival_gap_max_ms": 154.183467,
+          "rtt_ms": {
+            "min": 10.001906,
+            "p50": 20.135419499999998,
+            "p95": 341.0419885500002,
+            "p99": 512.1315287499996,
+            "max": 594.525503,
+            "mean": 62.2246447,
+            "stdev": 108.3291310843345
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 28
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 17
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.247541,
+            "p99": 65.32564884000003,
+            "max": 68.843223
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            341.0419885500002,
+            100.0,
+            false
+          ],
+          "rtt_p99_ms": [
+            512.1315287499996,
+            250.0,
+            false
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            556.402596,
+            250.0,
+            false
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r10-2",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 162.447294,
+          "pi_arrival_gap_max_ms": 136.967733,
+          "rtt_ms": {
+            "min": 9.506575,
+            "p50": 18.5461295,
+            "p95": 80.35417860000021,
+            "p99": 108.11768447999988,
+            "max": 126.54369,
+            "mean": 26.207692714999997,
+            "stdev": 22.242088963576546
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 8
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.056298,
+            "p99": 68.2840916,
+            "max": 78.66705
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            80.35417860000021,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            108.11768447999988,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            162.447294,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-be1-2",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 189,
+          "lost": 11,
+          "loss_pct": 5.5,
+          "uplink_lost_est": 7,
+          "downlink_lost_est": 4,
+          "max_burst": 2,
+          "max_stall_ms": 158.067833,
+          "pi_arrival_gap_max_ms": 111.956703,
+          "rtt_ms": {
+            "min": 10.116681,
+            "p50": 18.637507,
+            "p95": 39.436771999999976,
+            "p99": 65.57057136,
+            "max": 105.155276,
+            "mean": 21.36525755026455,
+            "stdev": 10.605543311974184
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 1
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.068164,
+            "p99": 62.628912660000054,
+            "max": 72.280533
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            39.436771999999976,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            65.57057136,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            5.5,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            2,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            158.067833,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-be1-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 193,
+          "lost": 7,
+          "loss_pct": 3.5,
+          "uplink_lost_est": 7,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 148.635497,
+          "pi_arrival_gap_max_ms": 110.941387,
+          "rtt_ms": {
+            "min": 9.155945,
+            "p50": 18.239685,
+            "p95": 54.532876600000016,
+            "p99": 104.63575592000001,
+            "max": 111.377829,
+            "mean": 23.06570609326425,
+            "stdev": 17.112773684734325
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 5
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.050637,
+            "p99": 59.04017884000001,
+            "max": 65.032436
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            54.532876600000016,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            104.63575592000001,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            3.5,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            148.635497,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r10-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 290.205576,
+          "pi_arrival_gap_max_ms": 133.00378,
+          "rtt_ms": {
+            "min": 9.34948,
+            "p50": 18.761221,
+            "p95": 88.03257420000003,
+            "p99": 186.36208104999955,
+            "max": 276.615273,
+            "mean": 29.04006319,
+            "stdev": 32.67599880799284
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 6
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 1
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.986108,
+            "p99": 67.2190083,
+            "max": 69.889456
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            88.03257420000003,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            186.36208104999955,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            290.205576,
+            250.0,
+            false
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r1-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 192,
+          "lost": 8,
+          "loss_pct": 4.0,
+          "uplink_lost_est": 7,
+          "downlink_lost_est": 1,
+          "max_burst": 3,
+          "max_stall_ms": 199.20244,
+          "pi_arrival_gap_max_ms": 199.640974,
+          "rtt_ms": {
+            "min": 9.395699,
+            "p50": 19.2933435,
+            "p95": 60.808795799999956,
+            "p99": 107.11702546000004,
+            "max": 128.293862,
+            "mean": 26.21486303125,
+            "stdev": 19.909266144020858
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 5
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.850174,
+            "p99": 70.76338574000002,
+            "max": 85.093033
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            60.808795799999956,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            107.11702546000004,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            3,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            199.20244,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r1-2",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 195,
+          "lost": 5,
+          "loss_pct": 2.5,
+          "uplink_lost_est": 4,
+          "downlink_lost_est": 1,
+          "max_burst": 1,
+          "max_stall_ms": 141.180541,
+          "pi_arrival_gap_max_ms": 135.082764,
+          "rtt_ms": {
+            "min": 11.257408,
+            "p50": 20.596453,
+            "p95": 60.637082500000005,
+            "p99": 102.55276599999999,
+            "max": 112.015824,
+            "mean": 27.0617238,
+            "stdev": 18.402617434938975
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.762417,
+            "p99": 61.32893450000001,
+            "max": 87.762258
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            60.637082500000005,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            102.55276599999999,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            2.5,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            141.180541,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "ros-r1-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 164,
+          "lost": 36,
+          "loss_pct": 18.0,
+          "uplink_lost_est": 20,
+          "downlink_lost_est": 16,
+          "max_burst": 22,
+          "max_stall_ms": 1092.950312,
+          "pi_arrival_gap_max_ms": 136.295023,
+          "rtt_ms": {
+            "min": 9.834798,
+            "p50": 19.0947345,
+            "p95": 59.54215249999998,
+            "p99": 498.787470190003,
+            "max": 1349.83635,
+            "mean": 37.666438963414635,
+            "stdev": 125.87978640128918
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 3
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.004145,
+            "p99": 60.817819480000026,
+            "max": 69.117974
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            59.54215249999998,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            498.787470190003,
+            250.0,
+            false
+          ],
+          "loss_pct": [
+            18.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            22,
+            5,
+            false
+          ],
+          "max_stall_ms": [
+            1092.950312,
+            250.0,
+            false
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-regular-r1-1",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA regular"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 51.393723,
+          "pi_arrival_gap_max_ms": 50.790159,
+          "rtt_ms": {
+            "min": 3.713864,
+            "p50": 4.052655,
+            "p95": 4.460519399999998,
+            "p99": 5.2173971,
+            "max": 5.240747,
+            "mean": 4.061926916666667,
+            "stdev": 0.29441672616312026
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.001099,
+            "p99": 50.275485100000004,
+            "max": 50.336648
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.460519399999998,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            5.2173971,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            51.393723,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r1-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 60,
+          "lost": 60,
+          "loss_pct": 50.0,
+          "uplink_lost_est": 60,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 100.849035,
+          "pi_arrival_gap_max_ms": 100.601298,
+          "rtt_ms": {
+            "min": 3.828585,
+            "p50": 3.9558695,
+            "p95": 4.6156467999999995,
+            "p99": 4.70378855,
+            "max": 4.735681,
+            "mean": 4.030573183333334,
+            "stdev": 0.23071644955597848
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.35529,
+            "p99": 99.87980538,
+            "max": 99.907365
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.6156467999999995,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            4.70378855,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            50.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            100.849035,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r10-1",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 98.541777,
+          "pi_arrival_gap_max_ms": 98.85329,
+          "rtt_ms": {
+            "min": 3.793493,
+            "p50": 5.4165865,
+            "p95": 6.518407549999999,
+            "p99": 7.103662740000001,
+            "max": 9.224884,
+            "mean": 5.238711341666667,
+            "stdev": 1.1523777251090206
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.414919,
+            "p99": 99.83797403999999,
+            "max": 99.875495
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            6.518407549999999,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            7.103662740000001,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            98.541777,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r10-2",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 98.564573,
+          "pi_arrival_gap_max_ms": 99.120638,
+          "rtt_ms": {
+            "min": 3.748104,
+            "p50": 5.428336,
+            "p95": 6.68153105,
+            "p99": 7.236353840000001,
+            "max": 9.197552,
+            "mean": 5.261476466666666,
+            "stdev": 1.180633915838471
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.359976,
+            "p99": 99.92852375999999,
+            "max": 99.942328
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            6.68153105,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            7.236353840000001,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            98.564573,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r1-2",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 60,
+          "lost": 60,
+          "loss_pct": 50.0,
+          "uplink_lost_est": 60,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 101.546023,
+          "pi_arrival_gap_max_ms": 100.651038,
+          "rtt_ms": {
+            "min": 3.820177,
+            "p50": 3.94637,
+            "p95": 4.7133503,
+            "p99": 5.069145179999998,
+            "max": 5.369985,
+            "mean": 4.06341395,
+            "stdev": 0.29711964544441377
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.42127,
+            "p99": 99.988975,
+            "max": 100.078529
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.7133503,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            5.069145179999998,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            50.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            101.546023,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-regular-r1-2",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA regular"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 51.586165,
+          "pi_arrival_gap_max_ms": 50.906435,
+          "rtt_ms": {
+            "min": 3.054968,
+            "p50": 4.1440515,
+            "p95": 4.62423755,
+            "p99": 5.345354,
+            "max": 5.372392,
+            "mean": 4.115832058333334,
+            "stdev": 0.3311933039471132
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.001562,
+            "p99": 50.27203048,
+            "max": 50.529349
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.62423755,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            5.345354,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            51.586165,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-regular-r1-3",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA regular"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 51.661682,
+          "pi_arrival_gap_max_ms": 50.894602,
+          "rtt_ms": {
+            "min": 3.666884,
+            "p50": 4.063433,
+            "p95": 4.2291602,
+            "p99": 5.046662450000002,
+            "max": 5.296468,
+            "mean": 4.000860041666667,
+            "stdev": 0.25355909112158964
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.002247,
+            "p99": 50.15779852000001,
+            "max": 50.587885
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.2291602,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            5.046662450000002,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            51.661682,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r1-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 60,
+          "lost": 60,
+          "loss_pct": 50.0,
+          "uplink_lost_est": 60,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 101.293601,
+          "pi_arrival_gap_max_ms": 101.069753,
+          "rtt_ms": {
+            "min": 3.612681,
+            "p50": 3.9834709999999998,
+            "p95": 4.7278429,
+            "p99": 4.913673549999999,
+            "max": 5.082564,
+            "mean": 4.0926784666666665,
+            "stdev": 0.31989049214778
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.450512,
+            "p99": 100.55131155999999,
+            "max": 100.675038
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            4.7278429,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            4.913673549999999,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            50.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            101.293601,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "pi-localros-burst-r10-3",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 6.0,
+          "label": "Pi localhost-only RCA burst"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 120,
+          "received": 120,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 98.767902,
+          "pi_arrival_gap_max_ms": 98.672959,
+          "rtt_ms": {
+            "min": 3.759993,
+            "p50": 5.639934,
+            "p95": 6.68256575,
+            "p99": 7.619191170000002,
+            "max": 9.589415,
+            "mean": 5.302536458333334,
+            "stdev": 1.180163138278256
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 0.356346,
+            "p99": 99.86889604000001,
+            "max": 99.914772
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            6.68256575,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            7.619191170000002,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            98.767902,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-be1-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 192,
+          "lost": 8,
+          "loss_pct": 4.0,
+          "uplink_lost_est": 8,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 159.6269,
+          "pi_arrival_gap_max_ms": 110.771655,
+          "rtt_ms": {
+            "min": 6.453629,
+            "p50": 12.057316,
+            "p95": 37.15934625,
+            "p99": 101.55470176000003,
+            "max": 118.863701,
+            "mean": 16.08666190625,
+            "stdev": 15.061842622324301
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 3
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.036679,
+            "p99": 60.34346790000005,
+            "max": 74.304308
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            37.15934625,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            101.55470176000003,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            159.6269,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r1-1",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 192,
+          "lost": 8,
+          "loss_pct": 4.0,
+          "uplink_lost_est": 7,
+          "downlink_lost_est": 1,
+          "max_burst": 1,
+          "max_stall_ms": 142.890488,
+          "pi_arrival_gap_max_ms": 145.016096,
+          "rtt_ms": {
+            "min": 7.387658,
+            "p50": 12.972828,
+            "p95": 22.224402149999996,
+            "p99": 59.464829460000004,
+            "max": 60.663332,
+            "mean": 14.500760932291668,
+            "stdev": 7.530192951721748
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.017305,
+            "p99": 56.651381740000026,
+            "max": 67.52228
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            22.224402149999996,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            59.464829460000004,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            142.890488,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r10-1",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 135.308998,
+          "pi_arrival_gap_max_ms": 135.212049,
+          "rtt_ms": {
+            "min": 7.01967,
+            "p50": 10.986727,
+            "p95": 50.127874,
+            "p99": 94.07434367,
+            "max": 97.569066,
+            "mean": 16.382973405,
+            "stdev": 17.915208970397007
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.960263,
+            "p99": 54.837383700000004,
+            "max": 70.214034
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            50.127874,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            94.07434367,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            135.308998,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r10-2",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 133.96077,
+          "pi_arrival_gap_max_ms": 133.154527,
+          "rtt_ms": {
+            "min": 6.662307,
+            "p50": 11.403227999999999,
+            "p95": 45.31442320000002,
+            "p99": 91.69467449999999,
+            "max": 95.047251,
+            "mean": 16.181522455,
+            "stdev": 17.159412401332958
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.982553,
+            "p99": 59.78535146000001,
+            "max": 64.994257
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            45.31442320000002,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            91.69467449999999,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            133.96077,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r1-2",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 192,
+          "lost": 8,
+          "loss_pct": 4.0,
+          "uplink_lost_est": 7,
+          "downlink_lost_est": 1,
+          "max_burst": 1,
+          "max_stall_ms": 149.409952,
+          "pi_arrival_gap_max_ms": 141.069852,
+          "rtt_ms": {
+            "min": 6.939807,
+            "p50": 12.587821,
+            "p95": 55.25366259999997,
+            "p99": 83.07226923000009,
+            "max": 174.272555,
+            "mean": 19.052235901041666,
+            "stdev": 18.747137953686998
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 2
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.037755,
+            "p99": 64.68179122000001,
+            "max": 70.575917
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            55.25366259999997,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            83.07226923000009,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            149.409952,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-be1-2",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 191,
+          "lost": 9,
+          "loss_pct": 4.5,
+          "uplink_lost_est": 9,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 139.379987,
+          "pi_arrival_gap_max_ms": 136.063149,
+          "rtt_ms": {
+            "min": 6.872937,
+            "p50": 11.973443,
+            "p95": 39.827605000000005,
+            "p99": 47.849448,
+            "max": 48.809129,
+            "mean": 15.625792837696336,
+            "stdev": 9.339143016857435
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.008622,
+            "p99": 53.64222496,
+            "max": 53.772272
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            39.827605000000005,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            47.849448,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.5,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            139.379987,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-be1-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "best_effort",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 195,
+          "lost": 5,
+          "loss_pct": 2.5,
+          "uplink_lost_est": 5,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 138.35953,
+          "pi_arrival_gap_max_ms": 135.042405,
+          "rtt_ms": {
+            "min": 6.532655,
+            "p50": 12.192491,
+            "p95": 42.50068240000006,
+            "p99": 56.44156180000009,
+            "max": 99.457924,
+            "mean": 15.57152349230769,
+            "stdev": 11.916876208711091
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.955028,
+            "p99": 63.436583819999996,
+            "max": 66.550866
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            42.50068240000006,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            56.44156180000009,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            2.5,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            138.35953,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r1-3",
+      "ping_exit": 1,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 190,
+          "lost": 10,
+          "loss_pct": 5.0,
+          "uplink_lost_est": 10,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 128.177999,
+          "pi_arrival_gap_max_ms": 126.044226,
+          "rtt_ms": {
+            "min": 6.570408,
+            "p50": 11.2590525,
+            "p95": 25.250774850000035,
+            "p99": 36.56370525000002,
+            "max": 40.209981,
+            "mean": 13.182654836842106,
+            "stdev": 5.773876776780736
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.024924,
+            "p99": 56.75550376000004,
+            "max": 80.325682
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            25.250774850000035,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            36.56370525000002,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            5.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            128.177999,
+            250.0,
+            true
+          ],
+          "pass": false
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    },
+    {
+      "label": "wired-ros-r10-3",
+      "ping_exit": 0,
+      "echo_exit": 124,
+      "result": {
+        "meta": {
+          "reliability": "reliable",
+          "payload_bytes": 40,
+          "warmup_s": 2.0,
+          "duration_s": 10.0,
+          "label": "short RCA diagnostic; no acceptance"
+        },
+        "summary": {
+          "rate_hz": 20.0,
+          "sent": 200,
+          "received": 200,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 119.835688,
+          "pi_arrival_gap_max_ms": 119.952576,
+          "rtt_ms": {
+            "min": 6.422622,
+            "p50": 12.255524000000001,
+            "p95": 49.82187715000022,
+            "p99": 78.83281472999998,
+            "max": 83.053977,
+            "mean": 16.54193916,
+            "stdev": 14.828486755270402
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.973875,
+            "p99": 57.54257610000004,
+            "max": 67.237684
+          }
+        },
+        "verdict": {
+          "rtt_p95_ms": [
+            49.82187715000022,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            78.83281472999998,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            119.835688,
+            250.0,
+            true
+          ],
+          "pass": true
+        }
+      },
+      "echo_timeout_double_shutdown_exception": true
+    }
+  ],
+  "historical_clock_reconstruction": [
+    {
+      "cell": "fixture-awake-be1-01",
+      "clock_invalid_all": 11,
+      "clock_invalid_measured": 11,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 98
+      },
+      "rejects_measured": {
+        "invalidated_map": 98
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 33.643654119,
+        "warm": true
+      },
+      "preceding_invalid_delta_ms": null
+    },
+    {
+      "cell": "fixture-awake-be1-02",
+      "clock_invalid_all": 14,
+      "clock_invalid_measured": 14,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 110,
+        "expired_or_expanded_map": 4
+      },
+      "rejects_measured": {
+        "invalidated_map": 110,
+        "expired_or_expanded_map": 4
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 8.503997851,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": null
+    },
+    {
+      "cell": "fixture-awake-be1-03",
+      "clock_invalid_all": 19,
+      "clock_invalid_measured": 18,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 140,
+        "expired_or_expanded_map": 24
+      },
+      "rejects_measured": {
+        "expired_or_expanded_map": 24,
+        "invalidated_map": 132
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 1.613561428,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": 2.788878999999911
+    },
+    {
+      "cell": "fixture-awake-r1-01",
+      "clock_invalid_all": 17,
+      "clock_invalid_measured": 16,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 122,
+        "expired_or_expanded_map": 9
+      },
+      "rejects_measured": {
+        "expired_or_expanded_map": 9,
+        "invalidated_map": 113
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 2.613220627,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": 5.763885999999996
+    },
+    {
+      "cell": "fixture-awake-r1-02",
+      "clock_invalid_all": 13,
+      "clock_invalid_measured": 12,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 98,
+        "expired_or_expanded_map": 3
+      },
+      "rejects_measured": {
+        "invalidated_map": 91,
+        "expired_or_expanded_map": 3
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 7.203274115,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": 6.989754000000126
+    },
+    {
+      "cell": "fixture-awake-r1-03",
+      "clock_invalid_all": 19,
+      "clock_invalid_measured": 18,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 146,
+        "expired_or_expanded_map": 14
+      },
+      "rejects_measured": {
+        "invalidated_map": 136,
+        "expired_or_expanded_map": 14
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 4.614043258,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": 3.3591849999998757
+    },
+    {
+      "cell": "fixture-awake-r10-01",
+      "clock_invalid_all": 13,
+      "clock_invalid_measured": 13,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "expired_or_expanded_map": 51,
+        "invalidated_map": 111
+      },
+      "rejects_measured": {
+        "expired_or_expanded_map": 51,
+        "invalidated_map": 111
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 14.883224269,
+        "warm": true
+      },
+      "preceding_invalid_delta_ms": null
+    },
+    {
+      "cell": "fixture-awake-r10-02",
+      "clock_invalid_all": 17,
+      "clock_invalid_measured": 16,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 152,
+        "expired_or_expanded_map": 31
+      },
+      "rejects_measured": {
+        "invalidated_map": 143,
+        "expired_or_expanded_map": 21
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 1.614176696,
+        "warm": false
+      },
+      "preceding_invalid_delta_ms": 2.395071999999887
+    },
+    {
+      "cell": "fixture-awake-r10-03",
+      "clock_invalid_all": 19,
+      "clock_invalid_measured": 19,
+      "rejects_all": {
+        "no_map_yet": 10,
+        "invalidated_map": 179,
+        "expired_or_expanded_map": 28
+      },
+      "rejects_measured": {
+        "invalidated_map": 179,
+        "expired_or_expanded_map": 28
+      },
+      "retirement": {
+        "event": "retired",
+        "t_s": 37.446000938,
+        "warm": true
+      },
+      "preceding_invalid_delta_ms": null
+    }
+  ],
+  "burst_publisher_sha256": "fae5015601817032ea6e7125a0ab4b7046feb93f78836cc14a615a097b694d96",
+  "historical_transport_pairs": [
+    {
+      "cell": "link-awake-be1-01",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-be1-02",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-be1-03",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-r1-01",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-r1-02",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-r1-03",
+      "qualified_pairs": 0,
+      "pairs": []
+    },
+    {
+      "cell": "link-awake-r10-01",
+      "qualified_pairs": 9,
+      "pairs": [
+        {
+          "seq": 564,
+          "send_gap_ms": 52.938151,
+          "arrival_gap_ms": 150.012536,
+          "delta_ms": 97.074385
+        },
+        {
+          "seq": 1718,
+          "send_gap_ms": 51.98598,
+          "arrival_gap_ms": 160.770229,
+          "delta_ms": 108.784249
+        },
+        {
+          "seq": 3430,
+          "send_gap_ms": 49.494624,
+          "arrival_gap_ms": 210.377167,
+          "delta_ms": 160.882543
+        },
+        {
+          "seq": 3917,
+          "send_gap_ms": 56.939226,
+          "arrival_gap_ms": 156.946125,
+          "delta_ms": 100.006899
+        },
+        {
+          "seq": 4127,
+          "send_gap_ms": 53.48548,
+          "arrival_gap_ms": 150.481454,
+          "delta_ms": 96.99597400000002
+        },
+        {
+          "seq": 4777,
+          "send_gap_ms": 66.111392,
+          "arrival_gap_ms": 155.120359,
+          "delta_ms": 89.00896700000001
+        },
+        {
+          "seq": 4854,
+          "send_gap_ms": 57.213784,
+          "arrival_gap_ms": 160.753692,
+          "delta_ms": 103.539908
+        },
+        {
+          "seq": 5159,
+          "send_gap_ms": 48.720359,
+          "arrival_gap_ms": 315.634684,
+          "delta_ms": 266.91432499999996
+        },
+        {
+          "seq": 5637,
+          "send_gap_ms": 51.722551,
+          "arrival_gap_ms": 150.524027,
+          "delta_ms": 98.80147599999998
+        }
+      ]
+    },
+    {
+      "cell": "link-awake-r10-02",
+      "qualified_pairs": 14,
+      "pairs": [
+        {
+          "seq": 2006,
+          "send_gap_ms": 70.029005,
+          "arrival_gap_ms": 155.45915,
+          "delta_ms": 85.430145
+        },
+        {
+          "seq": 2362,
+          "send_gap_ms": 54.440989,
+          "arrival_gap_ms": 190.919026,
+          "delta_ms": 136.478037
+        },
+        {
+          "seq": 2368,
+          "send_gap_ms": 73.599175,
+          "arrival_gap_ms": 1553.266334,
+          "delta_ms": 1479.6671589999999
+        },
+        {
+          "seq": 2399,
+          "send_gap_ms": 46.713838,
+          "arrival_gap_ms": 212.919532,
+          "delta_ms": 166.205694
+        },
+        {
+          "seq": 2531,
+          "send_gap_ms": 51.357629,
+          "arrival_gap_ms": 150.74808,
+          "delta_ms": 99.39045099999998
+        },
+        {
+          "seq": 2540,
+          "send_gap_ms": 63.540565,
+          "arrival_gap_ms": 342.169634,
+          "delta_ms": 278.62906899999996
+        },
+        {
+          "seq": 2740,
+          "send_gap_ms": 72.20925,
+          "arrival_gap_ms": 163.169725,
+          "delta_ms": 90.960475
+        },
+        {
+          "seq": 3034,
+          "send_gap_ms": 49.780031,
+          "arrival_gap_ms": 150.191885,
+          "delta_ms": 100.411854
+        },
+        {
+          "seq": 3695,
+          "send_gap_ms": 50.883197,
+          "arrival_gap_ms": 1199.453911,
+          "delta_ms": 1148.570714
+        },
+        {
+          "seq": 4250,
+          "send_gap_ms": 54.564537,
+          "arrival_gap_ms": 156.587094,
+          "delta_ms": 102.022557
+        },
+        {
+          "seq": 4879,
+          "send_gap_ms": 50.676273,
+          "arrival_gap_ms": 158.554505,
+          "delta_ms": 107.878232
+        },
+        {
+          "seq": 5665,
+          "send_gap_ms": 56.727782,
+          "arrival_gap_ms": 257.215077,
+          "delta_ms": 200.48729500000002
+        },
+        {
+          "seq": 5676,
+          "send_gap_ms": 50.150005,
+          "arrival_gap_ms": 177.226512,
+          "delta_ms": 127.07650700000002
+        },
+        {
+          "seq": 5718,
+          "send_gap_ms": 52.063448,
+          "arrival_gap_ms": 165.776331,
+          "delta_ms": 113.712883
+        }
+      ]
+    },
+    {
+      "cell": "link-awake-r10-03",
+      "qualified_pairs": 5,
+      "pairs": [
+        {
+          "seq": 1532,
+          "send_gap_ms": 53.146362,
+          "arrival_gap_ms": 156.812331,
+          "delta_ms": 103.66596899999999
+        },
+        {
+          "seq": 2067,
+          "send_gap_ms": 51.944361,
+          "arrival_gap_ms": 262.975555,
+          "delta_ms": 211.03119399999997
+        },
+        {
+          "seq": 4111,
+          "send_gap_ms": 50.889657,
+          "arrival_gap_ms": 155.378577,
+          "delta_ms": 104.48892000000001
+        },
+        {
+          "seq": 5117,
+          "send_gap_ms": 50.055252,
+          "arrival_gap_ms": 159.856688,
+          "delta_ms": 109.801436
+        },
+        {
+          "seq": 6187,
+          "send_gap_ms": 50.485017,
+          "arrival_gap_ms": 165.505761,
+          "delta_ms": 115.02074400000001
+        }
+      ]
+    }
+  ],
+  "polling_phase_model": [
+    {
+      "arrival_phase_ms": 0,
+      "deadline_ms": 150,
+      "first_polled_retirement_ms": 150.0,
+      "overrun_ms": 0.0
+    },
+    {
+      "arrival_phase_ms": 1,
+      "deadline_ms": 151,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 9.0
+    },
+    {
+      "arrival_phase_ms": 2,
+      "deadline_ms": 152,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 8.0
+    },
+    {
+      "arrival_phase_ms": 3,
+      "deadline_ms": 153,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 7.0
+    },
+    {
+      "arrival_phase_ms": 4,
+      "deadline_ms": 154,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 6.0
+    },
+    {
+      "arrival_phase_ms": 5,
+      "deadline_ms": 155,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 5.0
+    },
+    {
+      "arrival_phase_ms": 6,
+      "deadline_ms": 156,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 4.0
+    },
+    {
+      "arrival_phase_ms": 7,
+      "deadline_ms": 157,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 3.0
+    },
+    {
+      "arrival_phase_ms": 8,
+      "deadline_ms": 158,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 2.0
+    },
+    {
+      "arrival_phase_ms": 9,
+      "deadline_ms": 159,
+      "first_polled_retirement_ms": 160.0,
+      "overrun_ms": 1.0
+    }
+  ],
+  "source_sha256": {
+    "apps/turtle-duo-e2-lab/root_cause_probe.py": "c2ddf1da67e518f53605118f16f215ffe30b9755f1f75a6194add5850601f6aa",
+    "apps/turtle-duo-e2-lab/summarize_root_cause.py": "bce75f64249e6e6a8bc8845e668b166ff28f57c1411c2b06f56f1b98f8de054c",
+    "apps/ros2-link/probe/latency_probe.py": "ac921c489f2988d9be8fa3ba5a9d12f9587a06493f346e7c85986f1522c3f6a2",
+    "apps/ros2-link/probe/probe_stats.py": "8e9213d87443c765fc0717cefecbb42703083c2ccbc02ec734bb43aa40261cea"
+  },
+  "diagnostic_source_revisions": {
+    "probe-v1": "e180f6919d62380ac7906ee3b539fd78d32cfa52c1c8134423bd9dd350f3babc",
+    "probe-v2": "68982eb69a4508ee05e11310367371c5fe5ca82b310e255f9dcb82438599901d",
+    "probe-v3": "9b97303694a96a548160caf9efac99ed485055b06272f2f80837404c0a34bd4d",
+    "probe-v4": "eab0a8f6716289d5c2a787eee97e2008bea812b17d0453b9c54b7605e25d109f",
+    "probe-v5": "c2ddf1da67e518f53605118f16f215ffe30b9755f1f75a6194add5850601f6aa"
+  },
+  "diagnostic_sources_used": {
+    "local_timer_matrix": "probe-v1",
+    "initial_socket_attempt": "probe-v2",
+    "matched_wifi_and_pi_timer_matrix": "probe-v3",
+    "wired_socket_matrix_if_completed": "probe-v5",
+    "final_diagnostic_code_tests": "probe-v5"
+  },
+  "ethernet_continuation": {
+    "condition": "Pi Ethernet, Wi-Fi administratively down; Mac Wi-Fi",
+    "owner_confirmed_connection": true,
+    "owner_confirmed_power_cycle_before_ethernet": true,
+    "pre_ros_observation": {
+      "utc": "2026-12-28T19:40:14.044851+00:00",
+      "phase": "before-ros",
+      "pi_route_ethernet": true,
+      "pi_ethernet_carrier": true,
+      "pi_ethernet_up": true,
+      "pi_wifi_interfaces_observed": 1,
+      "pi_wifi_all_admin_down": true,
+      "same_boot_as_wifi": false,
+      "same_router_pid_and_restart_count": false,
+      "firmware_flags_zero": true,
+      "mac_route": "Wi-Fi"
+    },
+    "comparison_limits": [
+      "Later noninterleaved block; no A-B-A restoration.",
+      "Pi link medium and Wi-Fi administrative state both changed.",
+      "Pi boot and router process differ from earlier Wi-Fi baseline.",
+      "Existing Mac applications were preserved, not held to a repeatable workload."
+    ],
+    "post_ros_observation": {
+      "utc": "2026-12-28T20:11:40.991604+00:00",
+      "phase": "after-ros",
+      "pi_route_ethernet": true,
+      "pi_ethernet_carrier": true,
+      "pi_ethernet_up": true,
+      "pi_wifi_interfaces_observed": 1,
+      "pi_wifi_all_admin_down": true,
+      "same_boot_as_wifi": false,
+      "same_router_pid_and_restart_count": false,
+      "firmware_flags_zero": true,
+      "mac_route": "Wi-Fi",
+      "same_boot_as_wired_pre_ros": true,
+      "same_router_as_wired_pre_ros": true
+    }
+  },
+  "diagnostic_code_checks": {
+    "unit_tests_passed": 5,
+    "unit_tests_total": 5,
+    "scope": "statistics, measurement phase, 40-byte frame and fragmented/coalesced loopback TCP; not acceptance"
+  },
+  "limitations": [
+    "Short repeated controls, not acceptance or an upper timing bound.",
+    "Initial ROS process-grid lateness/missed-release fields excluded.",
+    "Socket RTT and arrival aggregates matched by measured send sequence, not receive warmup flags.",
+    "Initial four complete socket diagnostics and one failed startup retained separately, not pooled.",
+    "No physical cutoff, calibrated clock, RF capture, power-meter measurement, deployed-security or inference benchmark."
+  ]
+}

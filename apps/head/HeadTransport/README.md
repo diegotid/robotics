@@ -1,5 +1,11 @@
 # HeadTransport
 
+> **Current — 24 Dec 2026.** Existing head transport component; not a drive-control or safety contract. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+The phones announce themselves on the network and accept a single connection from the control app. Communication and disconnection behavior are tested for audiovisual interaction, not motor control.
+
 Network side of the head app: WebSocket server, Bonjour advertisement and the glue between the network and the [`HeadCore`](../HeadCore) session state machine. Protocol: [`head-protocol.md`](../../../docs/software/head-protocol.md).
 
 ## Contents
@@ -22,6 +28,8 @@ Replies to commands go through the driver, which the host receives in `sessionOp
 
 ## Test
 
+**Status review — 30 December 2026:** [HeadApp's dated records](../HeadApp/README.md#verified-and-not-verified) and the [two-phone bench milestone](../../../docs/log/2026-12-14-two-phone-face.md) subsequently document app builds, Bonjour/handshake and selected iOS behavior. The original implementation notes below retain their narrower as-written scope; they do not mean those later checks never happened. Deployment authentication and mounted integration are still unqualified.
+
 ```
 cd apps/head/HeadTransport
 swift test
@@ -37,7 +45,7 @@ Not verified: Bonjour discovery from another machine (needs the app on a phone o
 
 - The server cannot enforce the path `/head` (D14 in the [conformance notes](../conformance/README.md)).
 - A close frame carries the code but not the reason text.
-- Written before the H0 gate passed, at the author's request; it needs no iPhone to test. Piece 3 onwards waits for H0.
+- Historical sequencing note: this package was written before H0; the [subsequent toolchain/phone evidence](../../../docs/software/toolchain-spike.md) records that gate passing. New device provisioning or mounted integration still needs its own authorization; this old sequencing note does not reopen H0.
 
 ## `perform`
 

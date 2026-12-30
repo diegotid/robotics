@@ -1,0 +1,21 @@
+MotionContext context
+Grant grant
+Primitive primitive
+---
+uint8 SUCCEEDED=0
+uint8 CANCELLED=1
+uint8 ABORTED=2
+uint8 terminal
+Reason reason
+uint32 elapsed_ms
+float32 traveled_m
+bool traveled_valid
+float32 turned_rad
+bool turned_valid
+bool stopped_confirmed
+---
+MotionStatus status
+uint32 remaining_ms
+float32 remaining_distance_m
+float32 remaining_turn_rad
+uint16 age_upper_ms

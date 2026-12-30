@@ -1,0 +1,157 @@
+{
+  "profile_id": "E2-FLOW-1-TYPED-1",
+  "registered_utc": "2026-12-29T09:25:03.472975+00:00",
+  "policy": "E2-FLOW-1",
+  "scope": "Directed synthetic F0-F3 integration on actual Pi and Mac/Colima; freshly allocated disconnected Linux PTY only",
+  "repetitions_per_condition": 3,
+  "conditions": [
+    "cancel",
+    "permit_pause",
+    "ranges_loss",
+    "normal",
+    "stop_service",
+    "stop_topic",
+    "bad_mac",
+    "replay",
+    "stale",
+    "wrong_context",
+    "clock_bad_tag",
+    "partial_write",
+    "blocked_write",
+    "credential_revoke",
+    "parked"
+  ],
+  "source_revision": "v5",
+  "source_sha256": {
+    "flow_authority.py": "a3e7956434018bb5f7250e1dd19872b58cd20f5a9a91a1da123985fd389d8c5c",
+    "flow_authority_edge.py": "8c3090f4b2bb7f8e2e6456adecf896847d77695095787750d95cbb7acdc3f83e",
+    "flow_authority_setup.py": "b47ae13b99b425e6624a2098f131d9757325053c0c3d088940ede5f6797fed2a",
+    "test_flow_authority.py": "e4dbffc65324c2af94d87c880c6c046f3b80f583d3e2865a9e7ed1ed4a42cb5f"
+  },
+  "normal_control_s": 2,
+  "positive_continuous_numeric_control_min_ms": 250,
+  "permit_period_ms": 50,
+  "permit_silence_ceiling_ms": 150,
+  "permit_origin_ttl_ms": 250,
+  "clock_rpc_ms": 500,
+  "clock_map_age_ms": 1000,
+  "clock_uncertainty_ms": 50,
+  "serial_lease_ceiling_ms": 150,
+  "independent_virtual_watchdog_ceiling_ms": 150,
+  "original_dispatch_margin_ms": 5,
+  "original_queue_serial_reserve_ms": [
+    2.5,
+    2.5
+  ],
+  "original_challenge_operating_window_ms": 20,
+  "permit_qos": "reference BE1 / volatile / 100 ms deadline / 250 ms lifespan / 150 ms liveliness",
+  "permit_cdr_bytes_observed": 228,
+  "network": "Pi Wi-Fi and Mac Wi-Fi; existing router; no interface changes",
+  "runtime": "existing pinned Jazzy/Zenoh packages; no image pull or install",
+  "observer": "buffered bounded 20000 records per role; overflow is explicit; fixture readiness is diagnostic only and never motion authority",
+  "key_lifetime": "disposable random 32-byte key; private per-role temporary stores with boot-local 600 s lifetime; removed after each case",
+  "full_acceptance": false,
+  "not_qualified": [
+    "production service identities/ACL/keystore and revocation distribution",
+    "physical cutoff/rest or serial firmware",
+    "three five-minute normal windows, ten eligible S05 repetitions, or one-hour soak",
+    "required phone/model modalities, turns/nonzero odometry, normal COMPLETE",
+    "concurrent F4 load and mixed workload resources"
+  ],
+  "prior_registration": {
+    "profile_id": "E2-FLOW-1-TYPED-1",
+    "registered_utc": "2026-12-29T09:20:49.134302+00:00",
+    "policy": "E2-FLOW-1",
+    "scope": "Directed synthetic F0-F3 integration on actual Pi and Mac/Colima; freshly allocated disconnected Linux PTY only",
+    "repetitions_per_condition": 3,
+    "conditions": [
+      "cancel",
+      "permit_pause",
+      "ranges_loss",
+      "normal",
+      "stop_service",
+      "stop_topic",
+      "bad_mac",
+      "replay",
+      "stale",
+      "wrong_context",
+      "clock_bad_tag",
+      "partial_write",
+      "blocked_write",
+      "credential_revoke",
+      "parked"
+    ],
+    "source_revision": "v4",
+    "source_sha256": {
+      "flow_authority.py": "c1a11e2b8f327302a06e24f44cd89b652b1ddb14da7ca855d9f494486567f0e6",
+      "flow_authority_edge.py": "8c3090f4b2bb7f8e2e6456adecf896847d77695095787750d95cbb7acdc3f83e",
+      "flow_authority_setup.py": "b47ae13b99b425e6624a2098f131d9757325053c0c3d088940ede5f6797fed2a",
+      "test_flow_authority.py": "26c96ac0133454612885369e7cab99d10fb4419aea6539dddf38504ee4f37b97"
+    },
+    "normal_control_s": 2,
+    "positive_continuous_numeric_control_min_ms": 250,
+    "permit_period_ms": 50,
+    "permit_silence_ceiling_ms": 150,
+    "permit_origin_ttl_ms": 250,
+    "clock_rpc_ms": 500,
+    "clock_map_age_ms": 1000,
+    "clock_uncertainty_ms": 50,
+    "serial_lease_ceiling_ms": 150,
+    "independent_virtual_watchdog_ceiling_ms": 150,
+    "original_dispatch_margin_ms": 5,
+    "original_queue_serial_reserve_ms": [
+      2.5,
+      2.5
+    ],
+    "original_challenge_operating_window_ms": 20,
+    "permit_qos": "reference BE1 / volatile / 100 ms deadline / 250 ms lifespan / 150 ms liveliness",
+    "permit_cdr_bytes_observed": 228,
+    "network": "Pi Wi-Fi and Mac Wi-Fi; existing router; no interface changes",
+    "runtime": "existing pinned Jazzy/Zenoh packages; no image pull or install",
+    "observer": "buffered bounded 20000 records per role; overflow is explicit; fixture readiness is diagnostic only and never motion authority",
+    "key_lifetime": "disposable random 32-byte key; private per-role temporary stores with boot-local 600 s lifetime; removed after each case",
+    "full_acceptance": false,
+    "not_qualified": [
+      "production service identities/ACL/keystore and revocation distribution",
+      "physical cutoff/rest or serial firmware",
+      "three five-minute normal windows, ten eligible S05 repetitions, or one-hour soak",
+      "required phone/model modalities, turns/nonzero odometry, normal COMPLETE",
+      "concurrent F4 load and mixed workload resources"
+    ]
+  },
+  "revision_reason": "E2 stub samples fresh local time after codec/MCU decision; regression proves original lease is unchanged. Earlier attempts retained.",
+  "follow_up_registration": {
+    "registered_utc": "2026-12-29T09:35:36.631033+00:00",
+    "source_revision": "v6",
+    "source_sha256": {
+      "flow_authority.py": "3fca8ebc642650496f5f63bcec4231602252f43e538d9ed6bc68e67653325c90",
+      "flow_authority_edge.py": "ffbf425ca8db894caa44b2a3ffc78093c5133ceb3b2aa709c09087b82dcc3e99",
+      "flow_authority_setup.py": "8e01aedb0ab7d1b6131ed0b2aaabf72f3911b83bf953768d08d0034551d6d6b3",
+      "test_flow_authority.py": "70892390ca09b8e2dde0f2cb2f15572b201e19cfdf9ca6f22cfd913197ae4748"
+    },
+    "conditions": [
+      "startup_bad_clock",
+      "normal",
+      "parked"
+    ],
+    "repetitions_per_condition": 3,
+    "scope": "Affected startup-failure cleanup, explicit capability diagnostic, rejected-map observation and marked temporary-store boundary; no gate/lease/profile change",
+    "normal_control_s": 2,
+    "process_start": "fresh per case; OS caches not reset",
+    "startup_bad_clock_expected": "Received bad first clock response; no ARM/admission/output; clean finite closure and signed unarmed-goal denial",
+    "qualified_s05_fault_repetitions": false
+  },
+  "final_guard_revision": {
+    "revision": "v7",
+    "utc": "2026-12-29T09:47:20.582040+00:00",
+    "source_sha256": {
+      "flow_authority.py": "4c0dd8230172ac1125b14ade16b2d2bc72a5974cd2ff32ce81971549d1c15775",
+      "flow_authority_edge.py": "ffbf425ca8db894caa44b2a3ffc78093c5133ceb3b2aa709c09087b82dcc3e99",
+      "flow_authority_setup.py": "8e01aedb0ab7d1b6131ed0b2aaabf72f3911b83bf953768d08d0034551d6d6b3",
+      "test_flow_authority.py": "e265b0f318fdc2f8f193ea7ee9dbc06701d393a7540504a1de3b183476a66c7f"
+    },
+    "scope": "One-time virtual ARM requires live exported original trust deadline and no gate/gateway fault; isolated regression validation only",
+    "Pi_Mac_measurements": "NOT RUN for v7; v5/v6 evidence retained under their own hashes",
+    "native_and_isolated_linux_unit_tests": 13
+  }
+}

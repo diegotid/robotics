@@ -1,0 +1,47 @@
+{
+  "profile_id": "E2-FLOW-1-W0-NATIVE-1",
+  "policy": "E2-FLOW-1",
+  "registered_utc": "2026-12-28T23:39:34.197344+00:00",
+  "flow": "F4",
+  "scope": "standalone deterministic native loopback worker IPC fixture; no production API or motion authority",
+  "worker_revision": "e2-w0-native-v1",
+  "placement": "native Mac client and worker, separate processes",
+  "transport": "length-framed bounded JSON over loopback TCP; disposable session HMAC; not E1 wire profile",
+  "python": "3.12.16",
+  "normal_rate_hz": 1,
+  "measured_windows_s": [
+    360,
+    360,
+    360
+  ],
+  "warmup_requests_per_window": 20,
+  "minimum_measured_requests": 1000,
+  "application_payload_bytes": 40,
+  "max_frame_bytes": 4096,
+  "max_live_requests": 1,
+  "waiting_requests": 0,
+  "max_connections": 2,
+  "retry_count": 0,
+  "original_client_deadline_ms": 1000,
+  "useful_on_time_pct_min": 99,
+  "useful_result_p95_ms_max": 500,
+  "timeout_cancel_invalid_overload_count_as_success": false,
+  "auth_and_result_rejection_corpus": "three repeats; positive controls; received late reply, duplicate, wrong schema/worker/token, stale input, wrong session, bad auth, authority fields, cancellation/revocation after admission, busy, own worker crash and fresh inference recovery",
+  "faults_pooled_into_normal": false,
+  "workload": "existing applications and normal authoring activity preserved; no deliberate added CPU/GPU/AV load; no concurrent new ROS probe during normal cells",
+  "not_qualified": [
+    "actual F0/F1 path",
+    "production inference API",
+    "deployed privilege/key isolation",
+    "representative resource/load soak",
+    "model quality",
+    "Pi worker",
+    "physical safety"
+  ],
+  "source_sha256": {
+    "apps/turtle-duo-e2-lab/flow_w0.py": "dc9c7bd71cecbfd0ef72c88024f46ffd6aa2480ce05421cf11444e92c6ec0649",
+    "apps/turtle-duo-e2-lab/run_flow_w0.py": "6ca249f2941bee59c1cbbb8382c4d1240202e9205fda0fff652cf91d5d16333b",
+    "apps/turtle-duo-e2-lab/root_cause_probe.py": "c2ddf1da67e518f53605118f16f215ffe30b9755f1f75a6194add5850601f6aa",
+    "apps/turtle-duo-e2-lab/test_flow_w0.py": "d818fe7c5dbbdef86ccb43495323152a955aad27e323f75ae1a164aeea84bef7"
+  }
+}

@@ -1,12 +1,22 @@
 # ROS 2 link between the Pi and the Mac over Wi-Fi (Dec 16th 2026)
 
+> **Evidence — 24 Dec 2026.** Dated link experiment; not a Turtle Duo runtime or safety acceptance test. See [the current project direction](../../README.md).
+
 [Index](README.md) · Previous: [Compute thermal and power check](2026-12-15-pi-case-power.md) · Next: [The base navigates in simulation on the Mac](2026-12-20-base-simulation.md)
 
 **Variant:** T · **Hardware:** Raspberry Pi 4 Model B, 2 GB, Ubuntu Server 24.04 (64-bit), 32 GB microSD, and a MacBook Pro M1 Pro as the host · **Status:** done for discovery and message delivery; latency, loss and autostart not yet measured
 
+## TL;DR
+
+16 Dec milestone: ROS 2 messages successfully crossed the Pi–Mac Wi-Fi link using Zenoh; this initial connectivity check did not qualify latency, loss or autostart.
+
+## Original dated record — preserved
+
+This entry records that milestone, including the next steps known then. It is not a live implementation or acceptance checklist; consult the [current Turtle Duo roadmap](../platform/turtle-duo-roadmap.md) for present gates and status. Original observations and media below are unchanged.
+
 ## Goal
 
-Check that the Mac can exchange ROS 2 messages with the Pi over Wi-Fi. The bill of materials lists this as an open risk before buying block B: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over Wi-Fi ([`bom.md`](../platform/bom.md)). The test needs a topic published on the Pi to reach a listener running on the Mac.
+Check that the Mac can exchange ROS 2 messages with the Pi over Wi-Fi. The bill of materials lists this as an open risk before buying block B: Docker on macOS does not expose the host network as Linux does, and multicast DDS discovery may fail over Wi-Fi ([`bom.md`](../platform/historical/bom.md)). The test needs a topic published on the Pi to reach a listener running on the Mac.
 
 ## What was done
 
@@ -22,7 +32,7 @@ The first attempts failed in three separate ways, and I fixed each in turn:
 
 ## Result
 
-After the three fixes, the listener on the Mac receives the "Hello World" messages that the talker publishes on the Pi, over Wi-Fi. The router showed two connections, one local and one from the Mac. This closes the discovery risk in [`bom.md`](../platform/bom.md) for variant T: the Mac can act as the ROS 2 host of the Pi.
+After the three fixes, the listener on the Mac receives the "Hello World" messages that the talker publishes on the Pi, over Wi-Fi. The router showed two connections, one local and one from the Mac. This closes the discovery risk in [`bom.md`](../platform/historical/bom.md) for variant T: the Mac can act as the ROS 2 host of the Pi.
 
 <p align="center">
   <img src="media/2026-12-16-ros2-listener.svg" alt="Terminal on the Mac inside the ROS 2 container, showing the listener receiving Hello World messages from the Pi" width="620">
@@ -49,6 +59,6 @@ Measure latency and message loss at about 20 Hz, the rate planned for `/cmd_vel`
 
 ## References
 
-- [`bom.md`](../platform/bom.md): pending verifications of the host network
-- [`compute-topology.md`](../platform/compute-topology.md): where each function runs
-- [`custom-base.md`](../platform/custom-base.md): compute variants and architecture
+- [`bom.md`](../platform/historical/bom.md): pending verifications of the host network
+- [`compute-topology.md`](../platform/historical/compute-topology.md): where each function runs
+- [`custom-base.md`](../platform/historical/custom-base.md): compute variants and architecture

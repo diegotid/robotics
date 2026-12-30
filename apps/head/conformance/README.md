@@ -1,11 +1,17 @@
 # Head protocol conformance corpus
 
+> **Current — 24 Dec 2026.** Existing protocol conformance corpus; not acceptance of final Turtle Duo integration. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+Shared test messages check that the Swift phone app and Python bridge interpret valid and invalid messages consistently. Passing these tests does not establish hardware integration.
+
 Synthetic JSON messages shared by the two implementations of [`head-protocol.md`](../../../docs/software/head-protocol.md):
 
 - the Swift package [`HeadCore`](../HeadCore) (`swift test`), and
 - the Python package [`head_bridge`](../../head-bridge) (`pytest`).
 
-Both run every file here, so the app and the bridge cannot drift apart. The Python tests also check that [`head-protocol.schema.json`](../../../docs/software/head-protocol.schema.json) accepts exactly the valid files and rejects every invalid file that is JSON.
+Both run every file here, so the app and the bridge cannot drift apart. The corpus checks the covered v1 message behavior; it does not prove complete implementation equivalence, authenticated deployment, E1 motion authority or assembled-robot acceptance. The Python tests also check that [`head-protocol.schema.json`](../../../docs/software/head-protocol.schema.json) accepts exactly the valid files and rejects every invalid file that is JSON.
 
 ## Layout
 
@@ -31,7 +37,7 @@ The specification lists the codes but does not say where the "envelope" ends and
 
 ## Interpretation decisions
 
-These points are not settled by the specification. They are implemented as listed. The author accepted D1 to D11 on 12 December 2026; review them first when testing with the real phones (H1). If one changes, change both implementations and this list.
+These points are not settled by the specification. They are implemented as listed. I accepted D1 to D11 on 12 December 2026; review them first when testing with the real phones (H1). If one changes, change both implementations and this list.
 
 | # | Question | Decision implemented |
 | --- | --- | --- |

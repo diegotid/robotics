@@ -1,0 +1,5339 @@
+{
+  "schema_version": 1,
+  "title": "Turtle Duo E2 disconnected bench aggregates, 27-28 December 2026",
+  "status": "Partial bench evidence; B OPEN / NO-GO for accepted runtime",
+  "scope": "Compute-only, owner-confirmed physical isolation; synthetic identities; no actuators or physical cutoff measurement",
+  "power_measurement": "PENDING; USB-C meter not connected",
+  "image": {
+    "tag": "robotics/ros2-mac:jazzy",
+    "checked_id": "sha256:2102f8aa1587be1d181a2c841e583be1d1b7126c16bb81b2fb623a1a56f3b117",
+    "method": "Checked before each transport stage; --pull=never; runtime invoked by existing local tag"
+  },
+  "package_builds": {
+    "ros-jazzy-ros-base": "0.11.0-1noble.20261106.065144",
+    "ros-jazzy-rmw-zenoh-cpp": "0.2.13-1noble.20261105.104459",
+    "ros-jazzy-rclpy": "7.1.13-1noble.20261105.191212"
+  },
+  "observed_runtime": {
+    "pi_model": "Raspberry Pi 4 Model B Rev 1.1",
+    "pi_mem_total_mib_rounded": 1838,
+    "pi_arch": "aarch64",
+    "image_arch": "aarch64",
+    "os_both": "Ubuntu 24.04.5 LTS",
+    "runtime_python_both": "3.12.3",
+    "docker_version": "29.5.2",
+    "existing_vm_cpus": 4,
+    "existing_vm_memory_bytes": 8308363264
+  },
+  "frozen_source_sha256": {
+    "apps/turtle-duo-e2-lab/test_fixture.py": "471ef25f28ce11d64aa2ba5591a50c742f4d3663315a58204e5c8c793bb7ca91",
+    "apps/turtle-duo-e2-lab/summarize.py": "5ab20ba44f885156f7ccd511d712bf2f9af5761d4ac5122eb384074453e770af",
+    "apps/turtle-duo-e2-lab/ros_fixture.py": "aaa020f51f5cb722df7c5aff5b7ccc8d1c9f4e811b43fd2548e00fdc5fbd5c5a",
+    "apps/turtle-duo-e2-lab/pi_resources.py": "fad7b5e1840e07099dd4944829a06aafde65224e12c09b398c53aff802fd1155",
+    "apps/turtle-duo-e2-lab/permit_fixture.py": "876b3ce8acafec6c531da775a84fb9f2d21cad163a31faefef126ef942023627",
+    "apps/ros2-link/probe/probe_stats.py": "8e9213d87443c765fc0717cefecbb42703083c2ccbc02ec734bb43aa40261cea",
+    "apps/ros2-link/probe/latency_probe.py": "ac921c489f2988d9be8fa3ba5a9d12f9587a06493f346e7c85986f1522c3f6a2",
+    "apps/ros2-link/probe/analyze.py": "66c31c191688a406d8acc35e4c7e03e2925097d51ca441f20e390783e5cfac4d"
+  },
+  "conditions": {
+    "domain": 188,
+    "target_rate_hz": 20,
+    "probe_payload_bytes_before_overhead": 40,
+    "normal_warmup_s": 10,
+    "normal_duration_s": 300,
+    "normal_repetitions_per_qos": 3,
+    "qos": [
+      "BE1",
+      "R1",
+      "R10"
+    ],
+    "order_seed": 20261227,
+    "order_by_repetition": [
+      [
+        "R1",
+        "BE1",
+        "R10"
+      ],
+      [
+        "R10",
+        "R1",
+        "BE1"
+      ],
+      [
+        "R1",
+        "R10",
+        "BE1"
+      ]
+    ],
+    "temporary_idle_sleep_assertion": "Owner-authorized caffeinate -i, process-bound",
+    "radio_changes": false,
+    "pi_frequency_mhz_snapshot": 5220,
+    "pi_power_save_snapshot": "on",
+    "host_awdl_snapshot": "active",
+    "normal_pi_signal_dbm_snapshot_range": [
+      -61,
+      -56
+    ]
+  },
+  "unchanged_criteria": {
+    "probe_rtt_p95_ms": 100,
+    "probe_rtt_p99_ms": 250,
+    "probe_loss_pct": 1,
+    "probe_max_burst": 5,
+    "historical_probe_no_echo_ms": 250,
+    "signed_valid_silence_ms": 150,
+    "signed_origin_age_upper_exclusive_ms": 250,
+    "mapping_half_width_ms": 50,
+    "unqualified_combined_drift_allowance_ppm": 100
+  },
+  "pause_diagnostic_summary": {
+    "observed_injections": 10,
+    "eligible_controls": 2,
+    "retired_before_injection": 8,
+    "qualified_s05_passes": 0,
+    "note": "Eligible diagnostic retirement/no-rearm observations do not prove the unchanged 150 ms temporal limit."
+  },
+  "interpretation_limits": [
+    "Original probe verdicts retained; RTT/2 legacy fields are not qualified one-way age.",
+    "Signed String fixture is not the E1 typed grant/permit, gate, sensor/MCU adapter or serial stub.",
+    "Valid arrivals after retirement are diagnostic and never restore authority.",
+    "Mapping assumes unqualified combined 100 ppm relative drift; no hard real-time claim.",
+    "10 ms diagnostic timer and logged retirement are not a physical output/cutoff measurement.",
+    "Console logging, SSH and Docker observer overhead remains unqualified.",
+    "Resource summaries include setup/warmup/tail; protected PSS unavailable.",
+    "One-hour diagnostic has independently started probe/fixture windows; no qualified full-hour representative integrated overlap.",
+    "Typed runtime, inference/AV contention, payload competition, deployed trust, full fault/recovery and representative soak remain pending."
+  ],
+  "router_only_baseline": [
+    {
+      "status": "DESCRIPTIVE_ONLY",
+      "samples": 300,
+      "duration_s": 300.000149,
+      "metrics": {
+        "mem_available_kib": {
+          "n": 300,
+          "p50": 1497128,
+          "p95": 1497916,
+          "p99": 1497924,
+          "max": 1497924
+        },
+        "cpu_c": {
+          "n": 300,
+          "p50": 34.563,
+          "p95": 35.05,
+          "p99": 35.537,
+          "max": 35.537
+        },
+        "disk_free_bytes": {
+          "n": 300,
+          "p50": 23271735296,
+          "p95": 23271735296,
+          "p99": 23271735296,
+          "max": 23271735296
+        },
+        "sample_delay_ms": {
+          "n": 300,
+          "p50": 0.143,
+          "p95": 0.164,
+          "p99": 0.168,
+          "max": 0.18
+        },
+        "cpu_pct": {
+          "cpu": {
+            "n": 300,
+            "p50": 0.501,
+            "p95": 1.25,
+            "p99": 1.754,
+            "max": 2.244
+          },
+          "cpu0": {
+            "n": 300,
+            "p50": 1.0,
+            "p95": 2.0,
+            "p99": 2.0,
+            "max": 2.0
+          },
+          "cpu1": {
+            "n": 300,
+            "p50": 0.99,
+            "p95": 1.98,
+            "p99": 2.0,
+            "max": 4.95
+          },
+          "cpu2": {
+            "n": 300,
+            "p50": 0.99,
+            "p95": 2.0,
+            "p99": 3.03,
+            "max": 4.04
+          },
+          "cpu3": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.98,
+            "p99": 2.02,
+            "max": 3.0
+          }
+        }
+      },
+      "min_available_mib": 1460.60546875,
+      "min_disk_gib": 21.673492431640625,
+      "swap_in_delta": 0,
+      "swap_out_delta": 0,
+      "oom_kill_delta": 0,
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false,
+      "process_exit_code": 0,
+      "complete_300s": true
+    },
+    {
+      "status": "DESCRIPTIVE_ONLY",
+      "samples": 300,
+      "duration_s": 300.000143,
+      "metrics": {
+        "mem_available_kib": {
+          "n": 300,
+          "p50": 1498780,
+          "p95": 1504384,
+          "p99": 1504636,
+          "max": 1504888
+        },
+        "cpu_c": {
+          "n": 300,
+          "p50": 34.563,
+          "p95": 35.537,
+          "p99": 35.537,
+          "max": 36.024
+        },
+        "disk_free_bytes": {
+          "n": 300,
+          "p50": 23271727104,
+          "p95": 23271727104,
+          "p99": 23271727104,
+          "max": 23271727104
+        },
+        "sample_delay_ms": {
+          "n": 300,
+          "p50": 0.145,
+          "p95": 0.165,
+          "p99": 0.17,
+          "max": 0.188
+        },
+        "cpu_pct": {
+          "cpu": {
+            "n": 300,
+            "p50": 0.501,
+            "p95": 1.003,
+            "p99": 1.504,
+            "max": 2.513
+          },
+          "cpu0": {
+            "n": 300,
+            "p50": 1.0,
+            "p95": 2.0,
+            "p99": 2.0,
+            "max": 3.03
+          },
+          "cpu1": {
+            "n": 300,
+            "p50": 0.99,
+            "p95": 1.01,
+            "p99": 2.0,
+            "max": 6.0
+          },
+          "cpu2": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.01,
+            "p99": 3.0,
+            "max": 4.04
+          },
+          "cpu3": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.98,
+            "p99": 3.0,
+            "max": 3.96
+          }
+        }
+      },
+      "min_available_mib": 1457.9140625,
+      "min_disk_gib": 21.673480987548828,
+      "swap_in_delta": 0,
+      "swap_out_delta": 0,
+      "oom_kill_delta": 0,
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false,
+      "process_exit_code": 0,
+      "complete_300s": true
+    },
+    {
+      "status": "DESCRIPTIVE_ONLY",
+      "samples": 300,
+      "duration_s": 300.000141,
+      "metrics": {
+        "mem_available_kib": {
+          "n": 300,
+          "p50": 1504512,
+          "p95": 1505956,
+          "p99": 1505956,
+          "max": 1506208
+        },
+        "cpu_c": {
+          "n": 300,
+          "p50": 34.563,
+          "p95": 35.537,
+          "p99": 35.537,
+          "max": 35.537
+        },
+        "disk_free_bytes": {
+          "n": 300,
+          "p50": 23271710720,
+          "p95": 23271710720,
+          "p99": 23271710720,
+          "max": 23271710720
+        },
+        "sample_delay_ms": {
+          "n": 300,
+          "p50": 0.145,
+          "p95": 0.164,
+          "p99": 0.168,
+          "max": 0.169
+        },
+        "cpu_pct": {
+          "cpu": {
+            "n": 300,
+            "p50": 0.501,
+            "p95": 1.003,
+            "p99": 1.504,
+            "max": 2.506
+          },
+          "cpu0": {
+            "n": 300,
+            "p50": 1.0,
+            "p95": 1.98,
+            "p99": 2.0,
+            "max": 2.0
+          },
+          "cpu1": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.98,
+            "p99": 2.0,
+            "max": 3.0
+          },
+          "cpu2": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.98,
+            "p99": 2.0,
+            "max": 3.96
+          },
+          "cpu3": {
+            "n": 300,
+            "p50": 0.0,
+            "p95": 1.98,
+            "p99": 3.96,
+            "max": 5.102
+          }
+        }
+      },
+      "min_available_mib": 1464.296875,
+      "min_disk_gib": 21.67346954345703,
+      "swap_in_delta": 0,
+      "swap_out_delta": 0,
+      "oom_kill_delta": 0,
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false,
+      "process_exit_code": 0,
+      "complete_300s": true
+    }
+  ],
+  "awake_groups": {
+    "probe": [
+      {
+        "cell": "link-awake-be1-01",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "best_effort",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; be1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5991,
+            "received": 5653,
+            "lost": 338,
+            "loss_pct": 5.641796027374395,
+            "uplink_lost_est": 275,
+            "downlink_lost_est": 63,
+            "max_burst": 7,
+            "max_stall_ms": 772.090635,
+            "pi_arrival_gap_max_ms": 401.454376,
+            "rtt_ms": {
+              "min": 8.797455,
+              "p50": 20.315679,
+              "p95": 52.19414159999998,
+              "p99": 100.55226803999999,
+              "max": 705.088691,
+              "mean": 24.905723445781003,
+              "stdev": 18.203266619956207
+            },
+            "one_way_est_ms": {
+              "p50": 10.1578395,
+              "p95": 26.09707079999999
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 59
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 2
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.0128675,
+              "p99": 69.93646507999999,
+              "max": 153.800873
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              52.19414159999998,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              100.55226803999999,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              5.641796027374395,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              7,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              772.090635,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000145,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1469952,
+              "p95": 1471632,
+              "p99": 1471856,
+              "max": 1471856
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271383040,
+              "p95": 23271383040,
+              "p99": 23271383040,
+              "max": 23271387136
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.147,
+              "p95": 0.264,
+              "p99": 0.273,
+              "max": 0.278
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.03,
+                "p95": 5.025,
+                "p99": 5.542,
+                "max": 6.582
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 10.0,
+                "p99": 10.101,
+                "max": 12.0
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 9.0,
+                "p99": 9.901,
+                "max": 12.0
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 9.0,
+                "p99": 10.0,
+                "max": 14.0
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 2.97,
+                "p95": 8.0,
+                "p99": 9.0,
+                "max": 10.0
+              }
+            }
+          },
+          "min_available_mib": 1435.09375,
+          "min_disk_gib": 21.67316436767578,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.756558959,
+          "wait_elapsed_wall_s": 322.7570059299469,
+          "max_wall_monotonic_divergence_s": 0.0006682084957674306
+        }
+      },
+      {
+        "cell": "link-awake-be1-02",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "best_effort",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; be1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5998,
+            "received": 5706,
+            "lost": 292,
+            "loss_pct": 4.868289429809937,
+            "uplink_lost_est": 257,
+            "downlink_lost_est": 35,
+            "max_burst": 5,
+            "max_stall_ms": 395.342208,
+            "pi_arrival_gap_max_ms": 168.0757,
+            "rtt_ms": {
+              "min": 8.92832,
+              "p50": 19.005285,
+              "p95": 46.465008250000004,
+              "p99": 97.59868034999897,
+              "max": 178.952621,
+              "mean": 22.703815502804066,
+              "stdev": 13.696365172190426
+            },
+            "one_way_est_ms": {
+              "p50": 9.5026425,
+              "p95": 23.232504125000002
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 49
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 0
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.013459,
+              "p99": 67.52862771999999,
+              "max": 148.588699
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              46.465008250000004,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              97.59868034999897,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              4.868289429809937,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              5,
+              5,
+              true
+            ],
+            "max_stall_ms": [
+              395.342208,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000158,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1466020,
+              "p95": 1467424,
+              "p99": 1467720,
+              "max": 1467720
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271284736,
+              "p95": 23271284736,
+              "p99": 23271284736,
+              "max": 23271288832
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.146,
+              "p95": 0.242,
+              "p99": 0.247,
+              "max": 0.357
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.03,
+                "p95": 4.798,
+                "p99": 5.779,
+                "max": 6.091
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 9.091,
+                "p99": 10.0,
+                "max": 10.204
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.091,
+                "max": 9.804
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.0,
+                "p99": 9.0,
+                "max": 10.0
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 9.901
+              }
+            }
+          },
+          "min_available_mib": 1428.18359375,
+          "min_disk_gib": 21.673072814941406,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.6117890830001,
+          "wait_elapsed_wall_s": 322.6122200489044,
+          "max_wall_monotonic_divergence_s": 0.0006620989609018579
+        }
+      },
+      {
+        "cell": "link-awake-be1-03",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "best_effort",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; be1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5996,
+            "received": 5727,
+            "lost": 269,
+            "loss_pct": 4.486324216144096,
+            "uplink_lost_est": 248,
+            "downlink_lost_est": 21,
+            "max_burst": 2,
+            "max_stall_ms": 183.716042,
+            "pi_arrival_gap_max_ms": 168.860854,
+            "rtt_ms": {
+              "min": 8.40001,
+              "p50": 18.615625,
+              "p95": 45.1510349,
+              "p99": 95.64426587999998,
+              "max": 180.207166,
+              "mean": 22.541175226994934,
+              "stdev": 13.11624052885841
+            },
+            "one_way_est_ms": {
+              "p50": 9.3078125,
+              "p95": 22.57551745
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 46
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 0
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 49.985708,
+              "p99": 67.2953346400001,
+              "max": 114.318888
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              45.1510349,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              95.64426587999998,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              4.486324216144096,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              2,
+              5,
+              true
+            ],
+            "max_stall_ms": [
+              183.716042,
+              250.0,
+              true
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000225,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1460004,
+              "p95": 1460704,
+              "p99": 1460940,
+              "max": 1460956
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271231488,
+              "p95": 23271231488,
+              "p99": 23271231488,
+              "max": 23271235584
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.172,
+              "p95": 0.209,
+              "p99": 0.225,
+              "max": 0.253
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 5.29,
+                "p99": 5.556,
+                "max": 6.566
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 9.091,
+                "p99": 10.0,
+                "max": 10.891
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.091,
+                "max": 10.0
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 11.0
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 10.204
+              }
+            }
+          },
+          "min_available_mib": 1421.6953125,
+          "min_disk_gib": 21.673019409179688,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.58204720799995,
+          "wait_elapsed_wall_s": 322.5826199054718,
+          "max_wall_monotonic_divergence_s": 0.0008773495555942645
+        }
+      },
+      {
+        "cell": "link-awake-r1-01",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5992,
+            "received": 5653,
+            "lost": 339,
+            "loss_pct": 5.657543391188251,
+            "uplink_lost_est": 264,
+            "downlink_lost_est": 75,
+            "max_burst": 12,
+            "max_stall_ms": 863.552637,
+            "pi_arrival_gap_max_ms": 251.285693,
+            "rtt_ms": {
+              "min": 7.697403,
+              "p50": 17.992138,
+              "p95": 49.50778499999999,
+              "p99": 104.55153647999995,
+              "max": 840.031198,
+              "mean": 23.016532507164335,
+              "stdev": 22.872152366763817
+            },
+            "one_way_est_ms": {
+              "p50": 8.996069,
+              "p95": 24.753892499999996
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 71
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 5
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 49.992651,
+              "p99": 66.04483600000003,
+              "max": 249.304499
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              49.50778499999999,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              104.55153647999995,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              5.657543391188251,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              12,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              863.552637,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000146,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1461536,
+              "p95": 1461644,
+              "p99": 1461808,
+              "max": 1461808
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.076,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271399424,
+              "p95": 23271399424,
+              "p99": 23271399424,
+              "max": 23271403520
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.147,
+              "p95": 0.177,
+              "p99": 0.183,
+              "max": 0.245
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 3.797,
+                "p95": 4.293,
+                "p99": 4.798,
+                "max": 5.823
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 10.0,
+                "p99": 10.101,
+                "max": 11.111
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 9.091
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 9.901
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 2.041,
+                "p95": 7.071,
+                "p99": 9.0,
+                "max": 10.0
+              }
+            }
+          },
+          "min_available_mib": 1422.18359375,
+          "min_disk_gib": 21.673179626464844,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.654768833,
+          "wait_elapsed_wall_s": 322.6551911830902,
+          "max_wall_monotonic_divergence_s": 0.0004855058977000226
+        }
+      },
+      {
+        "cell": "link-awake-r1-02",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5999,
+            "received": 5683,
+            "lost": 316,
+            "loss_pct": 5.2675445907651275,
+            "uplink_lost_est": 250,
+            "downlink_lost_est": 66,
+            "max_burst": 6,
+            "max_stall_ms": 474.450374,
+            "pi_arrival_gap_max_ms": 181.0518,
+            "rtt_ms": {
+              "min": 8.345091,
+              "p50": 18.819883,
+              "p95": 48.14721659999999,
+              "p99": 102.21552486000002,
+              "max": 296.017564,
+              "mean": 23.140284630652825,
+              "stdev": 15.38866810285904
+            },
+            "one_way_est_ms": {
+              "p50": 9.4099415,
+              "p95": 24.073608299999997
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 62
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 3
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.0402725,
+              "p99": 67.32732160999997,
+              "max": 99.299891
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              48.14721659999999,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              102.21552486000002,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              5.2675445907651275,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              6,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              474.450374,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000178,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1465804,
+              "p95": 1467220,
+              "p99": 1467716,
+              "max": 1467720
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271305216,
+              "p95": 23271305216,
+              "p99": 23271309312,
+              "max": 23271313408
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.147,
+              "p95": 0.18,
+              "p99": 0.186,
+              "max": 0.22
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.02,
+                "p95": 4.774,
+                "p99": 5.57,
+                "max": 6.566
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 3.061,
+                "p95": 9.091,
+                "p99": 10.0,
+                "max": 10.101
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.0,
+                "p99": 9.0,
+                "max": 9.0
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 9.091
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 10.891
+              }
+            }
+          },
+          "min_available_mib": 1430.73828125,
+          "min_disk_gib": 21.673091888427734,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.5717011669999,
+          "wait_elapsed_wall_s": 322.57213377952576,
+          "max_wall_monotonic_divergence_s": 0.0028255832974082296
+        }
+      },
+      {
+        "cell": "link-awake-r1-03",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5996,
+            "received": 5678,
+            "lost": 318,
+            "loss_pct": 5.303535690460307,
+            "uplink_lost_est": 257,
+            "downlink_lost_est": 61,
+            "max_burst": 25,
+            "max_stall_ms": 1468.796089,
+            "pi_arrival_gap_max_ms": 178.46438,
+            "rtt_ms": {
+              "min": 8.831192,
+              "p50": 18.3083015,
+              "p95": 45.665786,
+              "p99": 98.0239861599999,
+              "max": 1239.42662,
+              "mean": 22.374063742867207,
+              "stdev": 21.229107504112573
+            },
+            "one_way_est_ms": {
+              "p50": 9.15415075,
+              "p95": 22.832893
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 52
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 2
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.052293,
+              "p99": 66.24283252000001,
+              "max": 122.294716
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              45.665786,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              98.0239861599999,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              5.303535690460307,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              25,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              1468.796089,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000148,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1471120,
+              "p95": 1471840,
+              "p99": 1471840,
+              "max": 1471848
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271268352,
+              "p95": 23271268352,
+              "p99": 23271268352,
+              "max": 23271272448
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.149,
+              "p95": 0.178,
+              "p99": 0.221,
+              "max": 0.238
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.03,
+                "p95": 5.038,
+                "p99": 5.316,
+                "max": 5.808
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 9.184,
+                "p99": 10.101,
+                "max": 11.0
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.163,
+                "p99": 9.0,
+                "max": 9.0
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 10.0
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.911,
+                "p99": 9.091,
+                "max": 10.101
+              }
+            }
+          },
+          "min_available_mib": 1434.95703125,
+          "min_disk_gib": 21.673057556152344,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.60012933300004,
+          "wait_elapsed_wall_s": 322.60052466392517,
+          "max_wall_monotonic_divergence_s": 0.0005332832183739811
+        }
+      },
+      {
+        "cell": "link-awake-r10-01",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r10"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5998,
+            "received": 5994,
+            "lost": 4,
+            "loss_pct": 0.06668889629876626,
+            "uplink_lost_est": 0,
+            "downlink_lost_est": 4,
+            "max_burst": 4,
+            "max_stall_ms": 630.731626,
+            "pi_arrival_gap_max_ms": 315.634684,
+            "rtt_ms": {
+              "min": 8.530343,
+              "p50": 19.34203,
+              "p95": 85.72884985000007,
+              "p99": 129.54987658,
+              "max": 661.678053,
+              "mean": 29.45544356906907,
+              "stdev": 38.48784788763587
+            },
+            "one_way_est_ms": {
+              "p50": 9.671015,
+              "p95": 42.86442492500004
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 195
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 32
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.008492,
+              "p99": 64.72745591999998,
+              "max": 103.179686
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              85.72884985000007,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              129.54987658,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              0.06668889629876626,
+              1.0,
+              true
+            ],
+            "max_burst": [
+              4,
+              5,
+              true
+            ],
+            "max_stall_ms": [
+              630.731626,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.00017,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1460572,
+              "p95": 1462588,
+              "p99": 1462832,
+              "max": 1462836
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.076,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271280640,
+              "p95": 23271366656,
+              "p99": 23271366656,
+              "max": 23271370752
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.147,
+              "p95": 0.181,
+              "p99": 0.22,
+              "max": 0.264
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.051,
+                "p95": 5.063,
+                "p99": 5.57,
+                "max": 23.919
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 10.0,
+                "p99": 10.101,
+                "max": 17.347
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 9.0,
+                "p99": 9.901,
+                "max": 19.588
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.911,
+                "p99": 10.0,
+                "max": 21.429
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 35.354
+              }
+            }
+          },
+          "min_available_mib": 1418.53125,
+          "min_disk_gib": 21.67306900024414,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 322.68438845800006,
+          "wait_elapsed_wall_s": 322.6846573352814,
+          "max_wall_monotonic_divergence_s": 0.0012959244994590335
+        }
+      },
+      {
+        "cell": "link-awake-r10-02",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r10"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5999,
+            "received": 5911,
+            "lost": 88,
+            "loss_pct": 1.466911151858643,
+            "uplink_lost_est": 53,
+            "downlink_lost_est": 35,
+            "max_burst": 20,
+            "max_stall_ms": 3540.700109,
+            "pi_arrival_gap_max_ms": 1553.266334,
+            "rtt_ms": {
+              "min": 8.769148,
+              "p50": 19.612494,
+              "p95": 103.211005,
+              "p99": 606.0797623999975,
+              "max": 3526.744151,
+              "mean": 49.897445897986806,
+              "stdev": 196.62461199314637
+            },
+            "one_way_est_ms": {
+              "p50": 9.806247,
+              "p95": 51.6055025
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 327
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 130
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 49.9961015,
+              "p99": 67.94155726999996,
+              "max": 98.974378
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              103.211005,
+              100.0,
+              false
+            ],
+            "rtt_p99_ms": [
+              606.0797623999975,
+              250.0,
+              false
+            ],
+            "loss_pct": [
+              1.466911151858643,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              20,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              3540.700109,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.000155,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1466184,
+              "p95": 1469184,
+              "p99": 1469656,
+              "max": 1469656
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 35.537,
+              "max": 35.537
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271264256,
+              "p95": 23271325696,
+              "p99": 23271325696,
+              "max": 23271325696
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.136,
+              "p95": 0.181,
+              "p99": 0.246,
+              "max": 0.398
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.03,
+                "p95": 5.038,
+                "p99": 6.061,
+                "max": 17.766
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 10.101,
+                "p99": 10.204,
+                "max": 11.111
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.081,
+                "p99": 9.091,
+                "max": 21.212
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 2.041,
+                "p95": 7.071,
+                "p99": 9.901,
+                "max": 49.495
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 9.0,
+                "p99": 9.901,
+                "max": 11.111
+              }
+            }
+          },
+          "min_available_mib": 1429.13671875,
+          "min_disk_gib": 21.673053741455078,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 323.6509708750001,
+          "wait_elapsed_wall_s": 323.65138602256775,
+          "max_wall_monotonic_divergence_s": 0.0018001084446268578
+        }
+      },
+      {
+        "cell": "link-awake-r10-03",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "resources": 0,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "reliable",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; r10"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5999,
+            "received": 5999,
+            "lost": 0,
+            "loss_pct": 0.0,
+            "uplink_lost_est": 0,
+            "downlink_lost_est": 0,
+            "max_burst": 0,
+            "max_stall_ms": 629.430929,
+            "pi_arrival_gap_max_ms": 262.975555,
+            "rtt_ms": {
+              "min": 8.755605,
+              "p50": 18.367366,
+              "p95": 75.680037,
+              "p99": 109.05179442000006,
+              "max": 714.237301,
+              "mean": 25.90414152575429,
+              "stdev": 28.046375133320574
+            },
+            "one_way_est_ms": {
+              "p50": 9.183683,
+              "p95": 37.8400185
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 130
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 10
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.0325225,
+              "p99": 66.22326237999997,
+              "max": 113.798036
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              75.680037,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              109.05179442000006,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              0.0,
+              1.0,
+              true
+            ],
+            "max_burst": [
+              0,
+              5,
+              true
+            ],
+            "max_stall_ms": [
+              629.430929,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 313,
+          "duration_s": 313.00015,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 313,
+              "p50": 1467656,
+              "p95": 1468568,
+              "p99": 1468576,
+              "max": 1468800
+            },
+            "cpu_c": {
+              "n": 313,
+              "p50": 34.563,
+              "p95": 35.05,
+              "p99": 35.537,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 313,
+              "p50": 23271251968,
+              "p95": 23271251968,
+              "p99": 23271251968,
+              "max": 23271256064
+            },
+            "sample_delay_ms": {
+              "n": 313,
+              "p50": 0.146,
+              "p95": 0.183,
+              "p99": 0.244,
+              "max": 0.258
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 5.303,
+                "p99": 5.808,
+                "max": 8.101
+              },
+              "cpu0": {
+                "n": 313,
+                "p50": 4.04,
+                "p95": 10.101,
+                "p99": 11.0,
+                "max": 11.881
+              },
+              "cpu1": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 9.0,
+                "p99": 9.901,
+                "max": 13.0
+              },
+              "cpu2": {
+                "n": 313,
+                "p50": 3.0,
+                "p95": 8.081,
+                "p99": 9.0,
+                "max": 9.091
+              },
+              "cpu3": {
+                "n": 313,
+                "p50": 3.03,
+                "p95": 8.911,
+                "p99": 9.0,
+                "max": 10.0
+              }
+            }
+          },
+          "min_available_mib": 1431.6171875,
+          "min_disk_gib": 21.67303466796875,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 323.53401974999997,
+          "wait_elapsed_wall_s": 323.536251783371,
+          "max_wall_monotonic_divergence_s": 0.002360633559874259
+        }
+      }
+    ],
+    "fixture": [
+      {
+        "cell": "fixture-awake-be1-01",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5795,
+          "valid": 5697,
+          "outcomes": {
+            "valid": 5697,
+            "clock": 98
+          },
+          "max_gap_ms": 936.869645,
+          "gap_ms": {
+            "n": 5697,
+            "p50": 50.057635,
+            "p95": 96.678401,
+            "p99": 133.399811,
+            "max": 936.869645
+          },
+          "age_upper_ms": {
+            "n": 5697,
+            "p50": 20.360972,
+            "p95": 66.875285,
+            "p99": 96.567604,
+            "max": 179.884813
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.001038,
+            "p95": 10.640843,
+            "p99": 12.073838,
+            "max": 13.613386
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 588,
+            "p50": 8.9723935,
+            "p95": 27.3323695,
+            "p99": 46.789007,
+            "max": 49.811733
+          }
+        },
+        "first_retired_s": 33.643654119,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 6593,
+          "p50": 50.043366,
+          "p95": 58.109364,
+          "p99": 66.267312,
+          "max": 154.84
+        },
+        "pi_stdout_bytes": 3555205,
+        "pi_stdout_bytes_per_s": 11468.256789115287,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000159,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1460880,
+              "p95": 1462188,
+              "p99": 1462484,
+              "max": 1496784
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.998
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271268352,
+              "p95": 23271268352,
+              "p99": 23271268352,
+              "max": 23271268352
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.125,
+              "p95": 0.18,
+              "p99": 0.234,
+              "max": 1.783
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 11.99,
+                "p95": 12.977,
+                "p99": 13.776,
+                "max": 25.126
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 24.0,
+                "p99": 35.714,
+                "max": 99.0
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 5.0,
+                "p95": 35.714,
+                "p99": 36.0,
+                "max": 36.364
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.0,
+                "p95": 35.354,
+                "p99": 36.0,
+                "max": 36.364
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 10.204,
+                "p95": 36.0,
+                "p99": 36.634,
+                "max": 36.735
+              }
+            }
+          },
+          "min_available_mib": 1425.4609375,
+          "min_disk_gib": 21.673057556152344,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.6771788749999,
+          "wait_elapsed_wall_s": 340.67778301239014,
+          "max_wall_monotonic_divergence_s": 0.0014234779816320042
+        }
+      },
+      {
+        "cell": "fixture-awake-be1-02",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5777,
+          "valid": 5663,
+          "outcomes": {
+            "valid": 5663,
+            "clock": 114
+          },
+          "max_gap_ms": 1202.740949,
+          "gap_ms": {
+            "n": 5663,
+            "p50": 50.09643,
+            "p95": 94.848523,
+            "p99": 134.32561,
+            "max": 1202.740949
+          },
+          "age_upper_ms": {
+            "n": 5663,
+            "p50": 17.160791,
+            "p95": 65.78871,
+            "p99": 95.188407,
+            "max": 220.330865
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 9.999779,
+            "p95": 10.702878,
+            "p99": 12.100059,
+            "max": 14.005212
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 583,
+            "p50": 6.786765,
+            "p95": 31.3758145,
+            "p99": 48.0892535,
+            "max": 49.844173
+          }
+        },
+        "first_retired_s": 8.503997851,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6594,
+          "p50": 50.031478,
+          "p95": 59.427896,
+          "p99": 67.821944,
+          "max": 180.647926
+        },
+        "pi_stdout_bytes": 3549979,
+        "pi_stdout_bytes_per_s": 11451.413606675069,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000161,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1469256,
+              "p95": 1471264,
+              "p99": 1471756,
+              "max": 1501832
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.024,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271165952,
+              "p95": 23271165952,
+              "p99": 23271165952,
+              "max": 23271165952
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.122,
+              "p95": 0.169,
+              "p99": 0.198,
+              "max": 0.203
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 12.69,
+                "p95": 13.671,
+                "p99": 14.43,
+                "max": 25.5
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 7.071,
+                "p95": 20.833,
+                "p99": 34.375,
+                "max": 34.737
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 8.0,
+                "p95": 33.333,
+                "p99": 34.021,
+                "max": 34.375
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 8.0,
+                "p95": 32.99,
+                "p99": 34.021,
+                "max": 99.0
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 8.824,
+                "p95": 32.99,
+                "p99": 33.333,
+                "max": 34.021
+              }
+            }
+          },
+          "min_available_mib": 1432.87890625,
+          "min_disk_gib": 21.672954559326172,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.730419666,
+          "wait_elapsed_wall_s": 340.73363494873047,
+          "max_wall_monotonic_divergence_s": 0.003217755905325248
+        }
+      },
+      {
+        "cell": "fixture-awake-be1-03",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5787,
+          "valid": 5631,
+          "outcomes": {
+            "valid": 5631,
+            "clock": 156
+          },
+          "max_gap_ms": 3395.225445,
+          "gap_ms": {
+            "n": 5631,
+            "p50": 50.01582,
+            "p95": 93.598099,
+            "p99": 132.296459,
+            "max": 3395.225445
+          },
+          "age_upper_ms": {
+            "n": 5631,
+            "p50": 19.141718,
+            "p95": 67.757303,
+            "p99": 95.304414,
+            "max": 178.118531
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.000946,
+            "p95": 10.551752,
+            "p99": 12.08267,
+            "max": 13.424148
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 577,
+            "p50": 7.6412055,
+            "p95": 28.792136,
+            "p99": 45.92501,
+            "max": 49.9825755
+          }
+        },
+        "first_retired_s": 1.613561428,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6596,
+          "p50": 50.041201,
+          "p95": 55.102666,
+          "p99": 63.57088,
+          "max": 134.947637
+        },
+        "pi_stdout_bytes": 3550747,
+        "pi_stdout_bytes_per_s": 11453.890140274118,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000154,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1457248,
+              "p95": 1458660,
+              "p99": 1458912,
+              "max": 1498500
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.024,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271084032,
+              "p95": 23271084032,
+              "p99": 23271084032,
+              "max": 23271084032
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.12,
+              "p95": 0.164,
+              "p99": 0.191,
+              "max": 0.196
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 11.959,
+                "p95": 12.788,
+                "p99": 14.066,
+                "max": 25.25
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 19.588,
+                "p99": 35.714,
+                "max": 38.0
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 4.124,
+                "p95": 35.354,
+                "p99": 36.0,
+                "max": 53.535
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 36.0,
+                "p99": 36.364,
+                "max": 51.546
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 7.071,
+                "p95": 35.714,
+                "p99": 36.364,
+                "max": 37.0
+              }
+            }
+          },
+          "min_available_mib": 1419.5859375,
+          "min_disk_gib": 21.672882080078125,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.80704625,
+          "wait_elapsed_wall_s": 340.8079288005829,
+          "max_wall_monotonic_divergence_s": 0.0008824276283121435
+        }
+      },
+      {
+        "cell": "fixture-awake-r1-01",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5762,
+          "valid": 5640,
+          "outcomes": {
+            "valid": 5640,
+            "clock": 122
+          },
+          "max_gap_ms": 1294.076974,
+          "gap_ms": {
+            "n": 5640,
+            "p50": 50.023561,
+            "p95": 94.21307,
+            "p99": 133.871599,
+            "max": 1294.076974
+          },
+          "age_upper_ms": {
+            "n": 5640,
+            "p50": 18.51874,
+            "p95": 66.229891,
+            "p99": 96.101281,
+            "max": 122.945942
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.00202,
+            "p95": 10.500679,
+            "p99": 12.035579,
+            "max": 13.487888
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 579,
+            "p50": 7.6368785,
+            "p95": 31.4390035,
+            "p99": 47.0809915,
+            "max": 49.8070545
+          }
+        },
+        "first_retired_s": 2.613220627,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6598,
+          "p50": 50.014834,
+          "p95": 55.664745,
+          "p99": 64.812698,
+          "max": 166.450756
+        },
+        "pi_stdout_bytes": 3548060,
+        "pi_stdout_bytes_per_s": 11445.222607290207,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000158,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1460852,
+              "p95": 1461104,
+              "p99": 1461120,
+              "max": 1495092
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271297024,
+              "p95": 23271297024,
+              "p99": 23271297024,
+              "max": 23271297024
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.12,
+              "p95": 0.158,
+              "p99": 0.196,
+              "max": 0.207
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 12.214,
+                "p95": 13.198,
+                "p99": 13.995,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 23.711,
+                "p99": 38.614,
+                "max": 39.0
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 4.082,
+                "p95": 36.634,
+                "p99": 37.255,
+                "max": 54.0
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.0,
+                "p95": 36.893,
+                "p99": 37.624,
+                "max": 60.784
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 12.0,
+                "p95": 37.255,
+                "p99": 37.255,
+                "max": 38.235
+              }
+            }
+          },
+          "min_available_mib": 1425.66796875,
+          "min_disk_gib": 21.673080444335938,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.7076435,
+          "wait_elapsed_wall_s": 340.7082521915436,
+          "max_wall_monotonic_divergence_s": 0.0006143727417224909
+        }
+      },
+      {
+        "cell": "fixture-awake-r1-02",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5779,
+          "valid": 5685,
+          "outcomes": {
+            "valid": 5685,
+            "clock": 94
+          },
+          "max_gap_ms": 750.881056,
+          "gap_ms": {
+            "n": 5685,
+            "p50": 50.041468,
+            "p95": 98.71394,
+            "p99": 132.139146,
+            "max": 750.881056
+          },
+          "age_upper_ms": {
+            "n": 5685,
+            "p50": 19.399164,
+            "p95": 66.552991,
+            "p99": 96.155145,
+            "max": 165.858605
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.000112,
+            "p95": 10.659471,
+            "p99": 12.140151,
+            "max": 13.488777
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 587,
+            "p50": 8.6968575,
+            "p95": 30.788743,
+            "p99": 48.2978605,
+            "max": 49.7007185
+          }
+        },
+        "first_retired_s": 7.203274115,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6596,
+          "p50": 50.025215,
+          "p95": 56.398761,
+          "p99": 63.30131,
+          "max": 134.445774
+        },
+        "pi_stdout_bytes": 3550688,
+        "pi_stdout_bytes_per_s": 11453.700910495532,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000156,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1460200,
+              "p95": 1460704,
+              "p99": 1460704,
+              "max": 1491652
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271190528,
+              "p95": 23271190528,
+              "p99": 23271190528,
+              "max": 23271190528
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.12,
+              "p95": 0.179,
+              "p99": 0.2,
+              "max": 0.206
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 12.5,
+                "p95": 13.671,
+                "p99": 14.177,
+                "max": 25.25
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 26.471,
+                "p99": 37.255,
+                "max": 40.196
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 37.255,
+                "p99": 38.235,
+                "max": 38.835
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.051,
+                "p95": 37.255,
+                "p99": 37.624,
+                "max": 37.864
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 8.081,
+                "p95": 37.255,
+                "p99": 38.235,
+                "max": 99.01
+              }
+            }
+          },
+          "min_available_mib": 1420.7734375,
+          "min_disk_gib": 21.672985076904297,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.618361542,
+          "wait_elapsed_wall_s": 340.61903190612793,
+          "max_wall_monotonic_divergence_s": 0.0008452154843325843
+        }
+      },
+      {
+        "cell": "fixture-awake-r1-03",
+        "qos": "r1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5792,
+          "valid": 5642,
+          "outcomes": {
+            "valid": 5642,
+            "clock": 150
+          },
+          "max_gap_ms": 2264.159366,
+          "gap_ms": {
+            "n": 5642,
+            "p50": 50.065523,
+            "p95": 94.240125,
+            "p99": 131.544713,
+            "max": 2264.159366
+          },
+          "age_upper_ms": {
+            "n": 5642,
+            "p50": 17.380219,
+            "p95": 62.395271,
+            "p99": 93.965118,
+            "max": 173.147531
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.002223,
+            "p95": 10.615695,
+            "p99": 12.170965,
+            "max": 13.426204
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 578,
+            "p50": 7.2636815,
+            "p95": 28.541781,
+            "p99": 46.465115,
+            "max": 49.302173
+          }
+        },
+        "first_retired_s": 4.614043258,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6586,
+          "p50": 50.023235,
+          "p95": 56.873759,
+          "p99": 65.915842,
+          "max": 459.369239
+        },
+        "pi_stdout_bytes": 3552143,
+        "pi_stdout_bytes_per_s": 11458.390525477327,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000202,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1464028,
+              "p95": 1465028,
+              "p99": 1465028,
+              "max": 1494224
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.024,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271133184,
+              "p95": 23271133184,
+              "p99": 23271133184,
+              "max": 23271133184
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.162,
+              "p95": 0.198,
+              "p99": 0.219,
+              "max": 0.302
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 12.245,
+                "p95": 13.232,
+                "p99": 14.504,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 30.0,
+                "p99": 38.384,
+                "max": 63.366
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 5.0,
+                "p95": 36.634,
+                "p99": 37.255,
+                "max": 37.624
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.051,
+                "p95": 36.634,
+                "p99": 37.255,
+                "max": 55.556
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 5.051,
+                "p95": 36.634,
+                "p99": 37.255,
+                "max": 37.255
+              }
+            }
+          },
+          "min_available_mib": 1429.0390625,
+          "min_disk_gib": 21.672927856445312,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.62080429100024,
+          "wait_elapsed_wall_s": 340.62168884277344,
+          "max_wall_monotonic_divergence_s": 0.0008879937668098137
+        }
+      },
+      {
+        "cell": "fixture-awake-r10-01",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5983,
+          "valid": 5821,
+          "outcomes": {
+            "valid": 5821,
+            "clock": 162
+          },
+          "max_gap_ms": 2801.483771,
+          "gap_ms": {
+            "n": 5821,
+            "p50": 49.985414,
+            "p95": 94.879115,
+            "p99": 131.644266,
+            "max": 2801.483771
+          },
+          "age_upper_ms": {
+            "n": 5821,
+            "p50": 20.371343,
+            "p95": 84.013665,
+            "p99": 104.254588,
+            "max": 153.12326
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 9.999038,
+            "p95": 10.603639,
+            "p99": 12.008931,
+            "max": 13.887066
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 581,
+            "p50": 8.3555465,
+            "p95": 32.391819,
+            "p99": 48.1751295,
+            "max": 49.918696
+          }
+        },
+        "first_retired_s": 14.883224269,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 6598,
+          "p50": 50.067779,
+          "p95": 58.393547,
+          "p99": 67.011097,
+          "max": 113.09863
+        },
+        "pi_stdout_bytes": 3583233,
+        "pi_stdout_bytes_per_s": 11558.676862785349,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000159,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1466352,
+              "p95": 1467904,
+              "p99": 1468324,
+              "max": 1498292
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271239680,
+              "p95": 23271243776,
+              "p99": 23271243776,
+              "max": 23271243776
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.119,
+              "p95": 0.141,
+              "p99": 0.191,
+              "max": 0.321
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 12.214,
+                "p95": 13.01,
+                "p99": 14.758,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 14.0,
+                "p99": 35.0,
+                "max": 63.366
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 36.634,
+                "p99": 37.624,
+                "max": 37.864
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 4.082,
+                "p95": 36.893,
+                "p99": 37.624,
+                "max": 54.545
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 6.122,
+                "p95": 36.634,
+                "p99": 37.255,
+                "max": 37.624
+              }
+            }
+          },
+          "min_available_mib": 1430.66015625,
+          "min_disk_gib": 21.673030853271484,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.6198058330001,
+          "wait_elapsed_wall_s": 340.62114000320435,
+          "max_wall_monotonic_divergence_s": 0.0013546766283525358
+        }
+      },
+      {
+        "cell": "fixture-awake-r10-02",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5956,
+          "valid": 5792,
+          "outcomes": {
+            "valid": 5792,
+            "clock": 164
+          },
+          "max_gap_ms": 3633.076751,
+          "gap_ms": {
+            "n": 5792,
+            "p50": 49.873582,
+            "p95": 97.659329,
+            "p99": 132.685656,
+            "max": 3633.076751
+          },
+          "age_upper_ms": {
+            "n": 5792,
+            "p50": 17.432185,
+            "p95": 82.346546,
+            "p99": 104.180232,
+            "max": 156.853704
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.001075,
+            "p95": 10.494512,
+            "p99": 11.918451,
+            "max": 13.892103
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 578,
+            "p50": 6.7826625,
+            "p95": 31.665096,
+            "p99": 46.7895965,
+            "max": 49.503294
+          }
+        },
+        "first_retired_s": 1.614176696,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6601,
+          "p50": 50.018735,
+          "p95": 56.34394,
+          "p99": 63.900512,
+          "max": 88.365996
+        },
+        "pi_stdout_bytes": 3578611,
+        "pi_stdout_bytes_per_s": 11543.777387973812,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.000161,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1463892,
+              "p95": 1464648,
+              "p99": 1464900,
+              "max": 1497160
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271215104,
+              "p95": 23271215104,
+              "p99": 23271215104,
+              "max": 23271215104
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.128,
+              "p95": 0.17,
+              "p99": 0.209,
+              "max": 0.238
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 11.99,
+                "p95": 12.532,
+                "p99": 13.01,
+                "max": 25.377
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 20.202,
+                "p99": 35.714,
+                "max": 51.485
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 5.051,
+                "p95": 36.0,
+                "p99": 36.634,
+                "max": 58.586
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 5.102,
+                "p95": 36.0,
+                "p99": 36.364,
+                "max": 37.0
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 5.155,
+                "p95": 36.0,
+                "p99": 36.364,
+                "max": 37.0
+              }
+            }
+          },
+          "min_available_mib": 1427.4609375,
+          "min_disk_gib": 21.673004150390625,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.6317428750001,
+          "wait_elapsed_wall_s": 340.63241481781006,
+          "max_wall_monotonic_divergence_s": 0.0006706167450829525
+        }
+      },
+      {
+        "cell": "fixture-awake-r10-03",
+        "qos": "r10",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5997,
+          "valid": 5787,
+          "outcomes": {
+            "valid": 5787,
+            "clock": 207,
+            "age": 3
+          },
+          "max_gap_ms": 1950.4041129999905,
+          "gap_ms": {
+            "n": 5787,
+            "p50": 49.977285,
+            "p95": 91.631132,
+            "p99": 133.772713,
+            "max": 1950.372299
+          },
+          "age_upper_ms": {
+            "n": 5787,
+            "p50": 18.815008,
+            "p95": 79.499693,
+            "p99": 100.471683,
+            "max": 219.623666
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 10.000964,
+            "p95": 10.619213,
+            "p99": 12.142762,
+            "max": 13.681403
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 577,
+            "p50": 7.6148425,
+            "p95": 27.078463,
+            "p99": 45.9309655,
+            "max": 49.463023
+          }
+        },
+        "first_retired_s": 37.446000938,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 6600,
+          "p50": 50.005909,
+          "p95": 56.110845,
+          "p99": 63.0771,
+          "max": 96.13826
+        },
+        "pi_stdout_bytes": 3585515,
+        "pi_stdout_bytes_per_s": 11566.039621708023,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 312,
+          "duration_s": 312.00016,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 312,
+              "p50": 1460504,
+              "p95": 1471360,
+              "p99": 1471856,
+              "max": 1499864
+            },
+            "cpu_c": {
+              "n": 312,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 312,
+              "p50": 23271108608,
+              "p95": 23271108608,
+              "p99": 23271108608,
+              "max": 23271108608
+            },
+            "sample_delay_ms": {
+              "n": 312,
+              "p50": 0.126,
+              "p95": 0.185,
+              "p99": 0.21,
+              "max": 0.22
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 312,
+                "p50": 13.317,
+                "p95": 14.358,
+                "p99": 15.288,
+                "max": 25.564
+              },
+              "cpu0": {
+                "n": 312,
+                "p50": 8.0,
+                "p95": 25.0,
+                "p99": 36.735,
+                "max": 37.755
+              },
+              "cpu1": {
+                "n": 312,
+                "p50": 9.709,
+                "p95": 34.694,
+                "p99": 35.714,
+                "max": 35.714
+              },
+              "cpu2": {
+                "n": 312,
+                "p50": 9.709,
+                "p95": 34.694,
+                "p99": 35.714,
+                "max": 99.0
+              },
+              "cpu3": {
+                "n": 312,
+                "p50": 9.184,
+                "p95": 34.021,
+                "p99": 35.052,
+                "max": 35.714
+              }
+            }
+          },
+          "min_available_mib": 1423.05078125,
+          "min_disk_gib": 21.67290496826172,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.5930254169998,
+          "wait_elapsed_wall_s": 340.59390687942505,
+          "max_wall_monotonic_divergence_s": 0.0010331125795346452
+        }
+      }
+    ],
+    "observer": [
+      {
+        "cell": "observer-fixture-be1-no-monitor",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "edge": 0,
+          "pi": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 300.0,
+          "arrivals": 5792,
+          "valid": 5685,
+          "outcomes": {
+            "valid": 5685,
+            "clock": 107
+          },
+          "max_gap_ms": 1596.236178,
+          "gap_ms": {
+            "n": 5685,
+            "p50": 50.024283,
+            "p95": 92.351398,
+            "p99": 134.330851,
+            "max": 1596.236178
+          },
+          "age_upper_ms": {
+            "n": 5685,
+            "p50": 16.753375,
+            "p95": 62.125734,
+            "p99": 90.566659,
+            "max": 122.0983
+          },
+          "control_tick_gap_ms": {
+            "n": 30000,
+            "p50": 9.996946,
+            "p95": 10.427309,
+            "p99": 11.392645,
+            "max": 13.498314
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 584,
+            "p50": 7.134103,
+            "p95": 26.3335635,
+            "p99": 43.9026805,
+            "max": 49.0523595
+          }
+        },
+        "first_retired_s": 5.773266205,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 6598,
+          "p50": 50.007626,
+          "p95": 55.231334,
+          "p99": 63.965729,
+          "max": 110.980395
+        },
+        "pi_stdout_bytes": 3551056,
+        "pi_stdout_bytes_per_s": 11454.885786214585,
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 340.63352545899994,
+          "wait_elapsed_wall_s": 340.6350829601288,
+          "max_wall_monotonic_divergence_s": 0.006441038451782788
+        }
+      },
+      {
+        "cell": "observer-link-be1-no-monitor",
+        "qos": "be1",
+        "duration_s": 300,
+        "codes": {
+          "echo": 124,
+          "ping": 1
+        },
+        "probe": {
+          "meta": {
+            "reliability": "best_effort",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 300.0,
+            "label": "E2 current radio settings; probe only; be1"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 5996,
+            "received": 5734,
+            "lost": 262,
+            "loss_pct": 4.369579719813209,
+            "uplink_lost_est": 238,
+            "downlink_lost_est": 24,
+            "max_burst": 2,
+            "max_stall_ms": 181.119483,
+            "pi_arrival_gap_max_ms": 173.700422,
+            "rtt_ms": {
+              "min": 8.766874,
+              "p50": 17.5952675,
+              "p95": 44.89418190000001,
+              "p99": 96.98365039000001,
+              "max": 152.275097,
+              "mean": 21.50721833728636,
+              "stdev": 12.990893419517395
+            },
+            "one_way_est_ms": {
+              "p50": 8.79763375,
+              "p95": 22.447090950000003
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 48
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 0
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 50.014677,
+              "p99": 63.628896700000126,
+              "max": 167.614372
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              44.89418190000001,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              96.98365039000001,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              4.369579719813209,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              2,
+              5,
+              true
+            ],
+            "max_stall_ms": [
+              181.119483,
+              250.0,
+              true
+            ],
+            "pass": false
+          }
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 323.384781666,
+          "wait_elapsed_wall_s": 323.3856158256531,
+          "max_wall_monotonic_divergence_s": 0.0008767159732769869
+        }
+      }
+    ],
+    "pause": [
+      {
+        "cell": "pause-be1-01",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 757,
+          "valid": 729,
+          "outcomes": {
+            "valid": 729,
+            "clock": 28
+          },
+          "max_gap_ms": 550.0869709999989,
+          "gap_ms": {
+            "n": 729,
+            "p50": 50.226113,
+            "p95": 91.883072,
+            "p99": 137.649222,
+            "max": 550.085971
+          },
+          "age_upper_ms": {
+            "n": 729,
+            "p50": 18.861241,
+            "p95": 56.881613,
+            "p99": 88.031776,
+            "max": 101.051465
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.998186,
+            "p95": 10.646565,
+            "p99": 12.215187,
+            "max": 13.105209
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 76,
+            "p50": 7.3530105,
+            "p95": 23.8522615,
+            "p99": 43.23172,
+            "max": 43.23172
+          }
+        },
+        "first_retired_s": 26.46319657,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.017363,
+          "p95": 56.47518,
+          "p99": 65.874481,
+          "max": 549.592044
+        },
+        "pi_stdout_bytes": 566699,
+        "pi_stdout_bytes_per_s": 11333.20581397768,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": true,
+          "terminal_retirement_observed": true,
+          "restored_diagnostic_arrivals": 415,
+          "observed_send_gap_ms": 549.592044,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": false
+        },
+        "retirement_log_after_last_valid_ms": 157.0068280000001,
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000162,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1462696,
+              "p95": 1462936,
+              "p99": 1500552,
+              "max": 1500552
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 35.05,
+              "p95": 36.024,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23271075840,
+              "p95": 23271075840,
+              "p99": 23271075840,
+              "max": 23271075840
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.122,
+              "p95": 0.162,
+              "p99": 0.21,
+              "max": 0.21
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 13.534,
+                "p95": 14.536,
+                "p99": 25.313,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.071,
+                "p95": 16.162,
+                "p99": 19.192,
+                "max": 19.192
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 16.162,
+                "p95": 30.392,
+                "p99": 36.538,
+                "max": 36.538
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 16.0,
+                "p95": 37.5,
+                "p99": 57.426,
+                "max": 57.426
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 9.901,
+                "p95": 24.51,
+                "p99": 54.0,
+                "max": 54.0
+              }
+            }
+          },
+          "min_available_mib": 1427.6953125,
+          "min_disk_gib": 21.67287826538086,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.341308083,
+          "wait_elapsed_wall_s": 80.34153509140015,
+          "max_wall_monotonic_divergence_s": 0.00022902021044046705
+        }
+      },
+      {
+        "cell": "pause-be1-02",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 752,
+          "valid": 692,
+          "outcomes": {
+            "valid": 692,
+            "clock": 60
+          },
+          "max_gap_ms": 2223.3100229999964,
+          "gap_ms": {
+            "n": 692,
+            "p50": 50.195002,
+            "p95": 97.930824,
+            "p99": 141.188441,
+            "max": 2223.309098
+          },
+          "age_upper_ms": {
+            "n": 692,
+            "p50": 19.401353,
+            "p95": 66.198214,
+            "p99": 93.118761,
+            "max": 122.675547
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.999594,
+            "p95": 10.501252,
+            "p99": 11.886229,
+            "max": 13.221318
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 71,
+            "p50": 7.118402,
+            "p95": 29.6646485,
+            "p99": 44.0022125,
+            "max": 44.0022125
+          }
+        },
+        "first_retired_s": 8.61308336,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1390,
+          "p50": 50.117131,
+          "p95": 57.606324,
+          "p99": 65.996209,
+          "max": 551.674998
+        },
+        "pi_stdout_bytes": 563611,
+        "pi_stdout_bytes_per_s": 11271.441959638416,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 371,
+          "observed_send_gap_ms": 551.674998,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000158,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1461396,
+              "p95": 1461892,
+              "p99": 1499384,
+              "max": 1499384
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23271051264,
+              "p95": 23271051264,
+              "p99": 23271051264,
+              "max": 23271051264
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.124,
+              "p95": 0.158,
+              "p99": 0.18,
+              "max": 0.18
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 13.065,
+                "p95": 14.394,
+                "p99": 25.313,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.071,
+                "p95": 19.388,
+                "p99": 25.49,
+                "max": 25.49
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 13.0,
+                "p95": 34.343,
+                "p99": 36.0,
+                "max": 36.0
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 11.0,
+                "p95": 35.354,
+                "p99": 67.677,
+                "max": 67.677
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 7.921,
+                "p95": 35.354,
+                "p99": 36.364,
+                "max": 36.364
+              }
+            }
+          },
+          "min_available_mib": 1424.6875,
+          "min_disk_gib": 21.672855377197266,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.371881375,
+          "wait_elapsed_wall_s": 80.37210392951965,
+          "max_wall_monotonic_divergence_s": 0.00022761722583197752
+        }
+      },
+      {
+        "cell": "pause-be1-03",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 777,
+          "valid": 760,
+          "outcomes": {
+            "valid": 760,
+            "clock": 17
+          },
+          "max_gap_ms": 555.642842,
+          "gap_ms": {
+            "n": 760,
+            "p50": 50.027673,
+            "p95": 93.746116,
+            "p99": 137.132638,
+            "max": 555.642842
+          },
+          "age_upper_ms": {
+            "n": 760,
+            "p50": 24.401775,
+            "p95": 76.165153,
+            "p99": 98.685997,
+            "max": 121.20693
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 10.001205,
+            "p95": 10.63538,
+            "p99": 12.217094,
+            "max": 13.171523
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 78,
+            "p50": 11.5490595,
+            "p95": 24.0194175,
+            "p99": 44.003424,
+            "max": 44.003424
+          }
+        },
+        "first_retired_s": 9.113176658,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.000216,
+          "p95": 61.758306,
+          "p99": 70.22896,
+          "max": 549.31597
+        },
+        "pi_stdout_bytes": 569149,
+        "pi_stdout_bytes_per_s": 11382.236037702774,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 440,
+          "observed_send_gap_ms": 549.31597,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.00016,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1471300,
+              "p95": 1471548,
+              "p99": 1501596,
+              "max": 1501596
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23271026688,
+              "p95": 23271026688,
+              "p99": 23271026688,
+              "max": 23271026688
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.126,
+              "p95": 0.192,
+              "p99": 0.261,
+              "max": 0.261
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.69,
+                "p95": 13.671,
+                "p99": 25.313,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.071,
+                "p95": 28.866,
+                "p99": 32.632,
+                "max": 32.632
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 8.081,
+                "p95": 34.021,
+                "p99": 34.021,
+                "max": 34.021
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 8.824,
+                "p95": 34.021,
+                "p99": 52.0,
+                "max": 52.0
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 10.68,
+                "p95": 34.375,
+                "p99": 59.184,
+                "max": 59.184
+              }
+            }
+          },
+          "min_available_mib": 1436.57421875,
+          "min_disk_gib": 21.672832489013672,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.44586608399999,
+          "wait_elapsed_wall_s": 80.4460940361023,
+          "max_wall_monotonic_divergence_s": 0.0002260852203335162
+        }
+      },
+      {
+        "cell": "pause-be1-04",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 772,
+          "valid": 764,
+          "outcomes": {
+            "valid": 764,
+            "clock": 8
+          },
+          "max_gap_ms": 461.289607,
+          "gap_ms": {
+            "n": 764,
+            "p50": 50.04569,
+            "p95": 92.423007,
+            "p99": 131.503805,
+            "max": 461.289607
+          },
+          "age_upper_ms": {
+            "n": 764,
+            "p50": 17.002664,
+            "p95": 69.940819,
+            "p99": 94.540216,
+            "max": 103.742734
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 10.002687,
+            "p95": 10.377365,
+            "p99": 12.076022,
+            "max": 12.924805
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 79,
+            "p50": 7.085308,
+            "p95": 26.69282,
+            "p99": 46.1263725,
+            "max": 46.1263725
+          }
+        },
+        "first_retired_s": 1.16470282,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.067409,
+          "p95": 57.025424,
+          "p99": 66.495516,
+          "max": 550.510005
+        },
+        "pi_stdout_bytes": 563850,
+        "pi_stdout_bytes_per_s": 11276.200189945679,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 456,
+          "observed_send_gap_ms": 550.510005,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.00015,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1457856,
+              "p95": 1458108,
+              "p99": 1495300,
+              "max": 1495300
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23271006208,
+              "p95": 23271006208,
+              "p99": 23271006208,
+              "max": 23271006208
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.124,
+              "p95": 0.181,
+              "p99": 0.214,
+              "max": 0.214
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.214,
+                "p95": 13.52,
+                "p99": 25.126,
+                "max": 25.126
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 5.155,
+                "p95": 16.327,
+                "p99": 38.384,
+                "max": 38.384
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 4.082,
+                "p95": 30.303,
+                "p99": 36.0,
+                "max": 36.0
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 4.124,
+                "p95": 36.0,
+                "p99": 36.634,
+                "max": 36.634
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 21.429,
+                "p95": 37.0,
+                "p99": 99.0,
+                "max": 99.0
+              }
+            }
+          },
+          "min_available_mib": 1421.7265625,
+          "min_disk_gib": 21.672813415527344,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.45416699999998,
+          "wait_elapsed_wall_s": 80.45439529418945,
+          "max_wall_monotonic_divergence_s": 0.00022384564169897203
+        }
+      },
+      {
+        "cell": "pause-be1-05",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 754,
+          "valid": 746,
+          "outcomes": {
+            "valid": 746,
+            "clock": 8
+          },
+          "max_gap_ms": 548.9905630000003,
+          "gap_ms": {
+            "n": 746,
+            "p50": 50.055691,
+            "p95": 97.81127,
+            "p99": 133.583975,
+            "max": 548.989748
+          },
+          "age_upper_ms": {
+            "n": 746,
+            "p50": 16.539363,
+            "p95": 54.453571,
+            "p99": 95.581914,
+            "max": 117.927474
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 10.001409,
+            "p95": 10.650953,
+            "p99": 12.385925,
+            "max": 13.446351
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 79,
+            "p50": 6.875636,
+            "p95": 28.2414675,
+            "p99": 47.966385,
+            "max": 47.966385
+          }
+        },
+        "first_retired_s": 8.113550645,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1390,
+          "p50": 50.011535,
+          "p95": 58.037498,
+          "p99": 65.974312,
+          "max": 549.34349
+        },
+        "pi_stdout_bytes": 565093,
+        "pi_stdout_bytes_per_s": 11301.040832076184,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 446,
+          "observed_send_gap_ms": 549.34349,
+          "last_sent_seq": 598,
+          "first_restored_seq": 599,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000147,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1458092,
+              "p95": 1458624,
+              "p99": 1486856,
+              "max": 1486856
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270981632,
+              "p95": 23270981632,
+              "p99": 23270981632,
+              "max": 23270981632
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.124,
+              "p95": 0.147,
+              "p99": 0.185,
+              "max": 0.185
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 11.899,
+                "p95": 12.532,
+                "p99": 25.5,
+                "max": 25.5
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 5.051,
+                "p95": 20.0,
+                "p99": 23.0,
+                "max": 23.0
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 4.082,
+                "p95": 36.634,
+                "p99": 98.99,
+                "max": 98.99
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 3.96,
+                "p95": 32.0,
+                "p99": 36.0,
+                "max": 36.0
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 15.152,
+                "p95": 36.364,
+                "p99": 37.0,
+                "max": 37.0
+              }
+            }
+          },
+          "min_available_mib": 1422.875,
+          "min_disk_gib": 21.67279052734375,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.38447566699995,
+          "wait_elapsed_wall_s": 80.3847029209137,
+          "max_wall_monotonic_divergence_s": 0.0002294017639314916
+        }
+      },
+      {
+        "cell": "pause-be1-06",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 770,
+          "valid": 765,
+          "outcomes": {
+            "valid": 765,
+            "clock": 5
+          },
+          "max_gap_ms": 542.9282929999993,
+          "gap_ms": {
+            "n": 765,
+            "p50": 49.959692,
+            "p95": 94.700174,
+            "p99": 137.996976,
+            "max": 542.915645
+          },
+          "age_upper_ms": {
+            "n": 765,
+            "p50": 18.303875,
+            "p95": 70.648154,
+            "p99": 100.76004,
+            "max": 129.618694
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.999168,
+            "p95": 10.414068,
+            "p99": 11.614104,
+            "max": 13.327409
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 79,
+            "p50": 8.249216,
+            "p95": 29.0123985,
+            "p99": 48.9648685,
+            "max": 48.9648685
+          }
+        },
+        "first_retired_s": 8.123338372,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.056114,
+          "p95": 55.414837,
+          "p99": 61.391763,
+          "max": 550.183788
+        },
+        "pi_stdout_bytes": 568218,
+        "pi_stdout_bytes_per_s": 11363.526240125391,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 447,
+          "observed_send_gap_ms": 550.183788,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000146,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1456968,
+              "p95": 1457472,
+              "p99": 1494304,
+              "max": 1494304
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 35.05,
+              "p95": 35.537,
+              "p99": 36.998,
+              "max": 36.998
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270952960,
+              "p95": 23270952960,
+              "p99": 23270952960,
+              "max": 23270952960
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.126,
+              "p95": 0.148,
+              "p99": 0.189,
+              "max": 0.189
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.879,
+                "p95": 15.267,
+                "p99": 25.5,
+                "max": 25.5
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.0,
+                "p95": 16.0,
+                "p99": 23.0,
+                "max": 23.0
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 8.911,
+                "p95": 34.343,
+                "p99": 99.01,
+                "max": 99.01
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 7.921,
+                "p95": 32.99,
+                "p99": 34.021,
+                "max": 34.021
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 10.204,
+                "p95": 34.021,
+                "p99": 34.375,
+                "max": 34.375
+              }
+            }
+          },
+          "min_available_mib": 1420.42578125,
+          "min_disk_gib": 21.67276382446289,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.37087816599995,
+          "wait_elapsed_wall_s": 80.37110090255737,
+          "max_wall_monotonic_divergence_s": 0.001567284408906744
+        }
+      },
+      {
+        "cell": "pause-be1-07",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 777,
+          "valid": 777,
+          "outcomes": {
+            "valid": 777
+          },
+          "max_gap_ms": 557.69153,
+          "gap_ms": {
+            "n": 777,
+            "p50": 50.014284,
+            "p95": 83.957166,
+            "p99": 126.75781,
+            "max": 557.69153
+          },
+          "age_upper_ms": {
+            "n": 777,
+            "p50": 18.013947,
+            "p95": 80.949541,
+            "p99": 99.309924,
+            "max": 128.457475
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.996724,
+            "p95": 10.564584,
+            "p99": 12.11504,
+            "max": 13.087691
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 80,
+            "p50": 6.9791335,
+            "p95": 27.48068,
+            "p99": 48.6870815,
+            "max": 48.6870815
+          }
+        },
+        "first_retired_s": 26.34324387,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.045585,
+          "p95": 55.967355,
+          "p99": 61.035986,
+          "max": 559.881778
+        },
+        "pi_stdout_bytes": 569136,
+        "pi_stdout_bytes_per_s": 11381.861844721778,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": true,
+          "terminal_retirement_observed": true,
+          "restored_diagnostic_arrivals": 459,
+          "observed_send_gap_ms": 559.881778,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": false
+        },
+        "retirement_log_after_last_valid_ms": 155.40805799999902,
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000158,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1465976,
+              "p95": 1466224,
+              "p99": 1504016,
+              "max": 1504016
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270932480,
+              "p95": 23270932480,
+              "p99": 23270932480,
+              "max": 23270932480
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.122,
+              "p95": 0.196,
+              "p99": 0.208,
+              "max": 0.208
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 13.35,
+                "p95": 14.824,
+                "p99": 25.5,
+                "max": 25.5
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 6.122,
+                "p95": 23.0,
+                "p99": 30.392,
+                "max": 30.392
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 13.0,
+                "p95": 37.864,
+                "p99": 54.455,
+                "max": 54.455
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 17.0,
+                "p95": 35.922,
+                "p99": 48.515,
+                "max": 48.515
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 9.091,
+                "p95": 30.392,
+                "p99": 36.275,
+                "max": 36.275
+              }
+            }
+          },
+          "min_available_mib": 1429.29296875,
+          "min_disk_gib": 21.672740936279297,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.40627674999996,
+          "wait_elapsed_wall_s": 80.40649199485779,
+          "max_wall_monotonic_divergence_s": 0.00023950250249527016
+        }
+      },
+      {
+        "cell": "pause-be1-08",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 762,
+          "valid": 738,
+          "outcomes": {
+            "valid": 738,
+            "clock": 24
+          },
+          "max_gap_ms": 522.0216019999988,
+          "gap_ms": {
+            "n": 738,
+            "p50": 50.280964,
+            "p95": 99.289542,
+            "p99": 141.59375,
+            "max": 521.995159
+          },
+          "age_upper_ms": {
+            "n": 738,
+            "p50": 16.567456,
+            "p95": 60.124876,
+            "p99": 88.568599,
+            "max": 104.130391
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.998872,
+            "p95": 10.320032,
+            "p99": 11.369238,
+            "max": 12.802214
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 77,
+            "p50": 6.643281,
+            "p95": 25.394295,
+            "p99": 43.812078,
+            "max": 43.812078
+          }
+        },
+        "first_retired_s": 13.633354377,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.093827,
+          "p95": 56.727488,
+          "p99": 63.583035,
+          "max": 549.72533
+        },
+        "pi_stdout_bytes": 567115,
+        "pi_stdout_bytes_per_s": 11341.503400701233,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 442,
+          "observed_send_gap_ms": 549.72533,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000159,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1456000,
+              "p95": 1456324,
+              "p99": 1492620,
+              "max": 1492620
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.511,
+              "max": 36.511
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270903808,
+              "p95": 23270903808,
+              "p99": 23270903808,
+              "max": 23270903808
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.119,
+              "p95": 0.195,
+              "p99": 0.321,
+              "max": 0.321
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.276,
+                "p95": 14.031,
+                "p99": 25.377,
+                "max": 25.377
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.143,
+                "p95": 25.51,
+                "p99": 30.208,
+                "max": 30.208
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 8.0,
+                "p95": 33.684,
+                "p99": 45.455,
+                "max": 45.455
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 6.0,
+                "p95": 32.99,
+                "p99": 34.021,
+                "max": 34.021
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 14.286,
+                "p95": 32.99,
+                "p99": 54.0,
+                "max": 54.0
+              }
+            }
+          },
+          "min_available_mib": 1415.24609375,
+          "min_disk_gib": 21.672718048095703,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.31406004199994,
+          "wait_elapsed_wall_s": 80.3142831325531,
+          "max_wall_monotonic_divergence_s": 0.00022828702526567213
+        }
+      },
+      {
+        "cell": "pause-be1-09",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 766,
+          "valid": 757,
+          "outcomes": {
+            "valid": 757,
+            "clock": 9
+          },
+          "max_gap_ms": 547.184556,
+          "gap_ms": {
+            "n": 757,
+            "p50": 49.994543,
+            "p95": 90.302265,
+            "p99": 132.223386,
+            "max": 547.184556
+          },
+          "age_upper_ms": {
+            "n": 757,
+            "p50": 16.950005,
+            "p95": 56.921663,
+            "p99": 98.838406,
+            "max": 100.702189
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 9.999982,
+            "p95": 10.734137,
+            "p99": 12.297075,
+            "max": 12.998619
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 79,
+            "p50": 7.871733,
+            "p95": 19.601703,
+            "p99": 48.261021,
+            "max": 48.261021
+          }
+        },
+        "first_retired_s": 6.523576845,
+        "retired_before_measurement": true,
+        "edge_send_gap_ms": {
+          "n": 1391,
+          "p50": 50.012027,
+          "p95": 55.150992,
+          "p99": 59.412813,
+          "max": 546.277925
+        },
+        "pi_stdout_bytes": 567398,
+        "pi_stdout_bytes_per_s": 11347.135772198404,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 451,
+          "observed_send_gap_ms": 546.277925,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000158,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1462832,
+              "p95": 1463456,
+              "p99": 1499648,
+              "max": 1499648
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270879232,
+              "p95": 23270879232,
+              "p99": 23270879232,
+              "max": 23270879232
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.128,
+              "p95": 0.158,
+              "p99": 0.16,
+              "max": 0.16
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.911,
+                "p95": 14.721,
+                "p99": 25.5,
+                "max": 25.5
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 7.071,
+                "p95": 13.684,
+                "p99": 19.388,
+                "max": 19.388
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 7.071,
+                "p95": 32.653,
+                "p99": 33.333,
+                "max": 33.333
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 13.265,
+                "p95": 34.694,
+                "p99": 35.354,
+                "max": 35.354
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 8.911,
+                "p95": 35.354,
+                "p99": 99.0,
+                "max": 99.0
+              }
+            }
+          },
+          "min_available_mib": 1428.26953125,
+          "min_disk_gib": 21.67269515991211,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.342476917,
+          "wait_elapsed_wall_s": 80.34270000457764,
+          "max_wall_monotonic_divergence_s": 0.0002209065778515651
+        }
+      },
+      {
+        "cell": "pause-be1-10",
+        "qos": "be1",
+        "duration_s": 40,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 40.0,
+          "arrivals": 771,
+          "valid": 723,
+          "outcomes": {
+            "valid": 723,
+            "clock": 48
+          },
+          "max_gap_ms": 889.109583,
+          "gap_ms": {
+            "n": 723,
+            "p50": 50.070505,
+            "p95": 106.124262,
+            "p99": 144.519775,
+            "max": 889.109583
+          },
+          "age_upper_ms": {
+            "n": 723,
+            "p50": 15.723803,
+            "p95": 75.963724,
+            "p99": 91.016808,
+            "max": 149.981131
+          },
+          "control_tick_gap_ms": {
+            "n": 4000,
+            "p50": 10.002667,
+            "p95": 10.271941,
+            "p99": 11.263165,
+            "max": 12.935694
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 74,
+            "p50": 6.867249,
+            "p95": 39.100825,
+            "p99": 43.047705,
+            "max": 43.047705
+          }
+        },
+        "first_retired_s": 12.624520183,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 1390,
+          "p50": 49.979603,
+          "p95": 53.789896,
+          "p99": 60.356205,
+          "max": 550.793065
+        },
+        "pi_stdout_bytes": 567632,
+        "pi_stdout_bytes_per_s": 11351.78408319934,
+        "fault_diagnostic": {
+          "observed_send_interruption": true,
+          "eligible": false,
+          "terminal_retirement_observed": false,
+          "restored_diagnostic_arrivals": 429,
+          "observed_send_gap_ms": 550.793065,
+          "last_sent_seq": 599,
+          "first_restored_seq": 600,
+          "retired_before_injection": true
+        },
+        "all_post_restore_arrivals_retired": true,
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 52,
+          "duration_s": 52.000144,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 52,
+              "p50": 1462836,
+              "p95": 1463836,
+              "p99": 1490676,
+              "max": 1490676
+            },
+            "cpu_c": {
+              "n": 52,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.024
+            },
+            "disk_free_bytes": {
+              "n": 52,
+              "p50": 23270858752,
+              "p95": 23270858752,
+              "p99": 23270858752,
+              "max": 23270858752
+            },
+            "sample_delay_ms": {
+              "n": 52,
+              "p50": 0.128,
+              "p95": 0.202,
+              "p99": 0.219,
+              "max": 0.219
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 52,
+                "p50": 12.02,
+                "p95": 15.561,
+                "p99": 25.313,
+                "max": 25.313
+              },
+              "cpu0": {
+                "n": 52,
+                "p50": 4.167,
+                "p95": 22.917,
+                "p99": 52.475,
+                "max": 52.475
+              },
+              "cpu1": {
+                "n": 52,
+                "p50": 6.186,
+                "p95": 36.634,
+                "p99": 36.634,
+                "max": 36.634
+              },
+              "cpu2": {
+                "n": 52,
+                "p50": 4.082,
+                "p95": 36.0,
+                "p99": 36.364,
+                "max": 36.364
+              },
+              "cpu3": {
+                "n": 52,
+                "p50": 4.04,
+                "p95": 37.0,
+                "p99": 53.535,
+                "max": 53.535
+              }
+            }
+          },
+          "min_available_mib": 1428.3203125,
+          "min_disk_gib": 21.672672271728516,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 80.32813891600006,
+          "wait_elapsed_wall_s": 80.3283588886261,
+          "max_wall_monotonic_divergence_s": 0.0002182534484518328
+        }
+      }
+    ],
+    "soak": [
+      {
+        "cell": "surrogate-combined-soak-be1",
+        "qos": "be1",
+        "duration_s": 3600,
+        "codes": {
+          "edge": 0,
+          "pi": 0,
+          "resources": 0,
+          "echo": 124,
+          "ping": 1
+        },
+        "permit": {
+          "status": "FAIL",
+          "duration_s": 3600.0,
+          "arrivals": 70112,
+          "valid": 69143,
+          "outcomes": {
+            "valid": 69143,
+            "clock": 968,
+            "age": 1
+          },
+          "max_gap_ms": 1750.5882540000357,
+          "gap_ms": {
+            "n": 69143,
+            "p50": 49.981951,
+            "p95": 90.861404,
+            "p99": 131.816449,
+            "max": 1750.555125
+          },
+          "age_upper_ms": {
+            "n": 69143,
+            "p50": 17.135512,
+            "p95": 66.085103,
+            "p99": 95.508022,
+            "max": 172.5601
+          },
+          "control_tick_gap_ms": {
+            "n": 360000,
+            "p50": 10.002519,
+            "p95": 10.540826,
+            "p99": 11.946432,
+            "max": 14.396799
+          },
+          "retired_during_run": true,
+          "mapping_error_ms": {
+            "n": 7084,
+            "p50": 7.1386095,
+            "p95": 27.9434805,
+            "p99": 46.0178065,
+            "max": 49.965474
+          }
+        },
+        "first_retired_s": 31.624362293,
+        "retired_before_measurement": false,
+        "edge_send_gap_ms": {
+          "n": 72591,
+          "p50": 49.98148,
+          "p95": 54.144493,
+          "p99": 59.935369,
+          "max": 158.402811
+        },
+        "pi_stdout_bytes": 41994021,
+        "pi_stdout_bytes_per_s": 11632.67738077426,
+        "combined_probe": {
+          "meta": {
+            "reliability": "best_effort",
+            "payload_bytes": 40,
+            "warmup_s": 10.0,
+            "duration_s": 3600.0,
+            "label": "E2 surrogate combined soak; no typed graph/serial stub/inference/AV"
+          },
+          "summary": {
+            "rate_hz": 20.0,
+            "sent": 71990,
+            "received": 69175,
+            "lost": 2815,
+            "loss_pct": 3.9102653146270314,
+            "uplink_lost_est": 2297,
+            "downlink_lost_est": 518,
+            "max_burst": 21,
+            "max_stall_ms": 1230.692652,
+            "pi_arrival_gap_max_ms": 333.922733,
+            "rtt_ms": {
+              "min": 7.038608,
+              "p50": 14.494667,
+              "p95": 43.43000570000002,
+              "p99": 95.15146283999957,
+              "max": 1584.886829,
+              "mean": 18.2168180325262,
+              "stdev": 16.749728780241565
+            },
+            "one_way_est_ms": {
+              "p50": 7.2473335,
+              "p95": 21.71500285000001
+            },
+            "late": {
+              "threshold_ms": 100.0,
+              "count": 537
+            },
+            "stale": {
+              "threshold_ms": 250.0,
+              "count": 6
+            },
+            "send_interval_ms": {
+              "target": 50.0,
+              "p50": 49.990578,
+              "p99": 58.88251207999997,
+              "max": 149.163724
+            }
+          },
+          "verdict": {
+            "rtt_p95_ms": [
+              43.43000570000002,
+              100.0,
+              true
+            ],
+            "rtt_p99_ms": [
+              95.15146283999957,
+              250.0,
+              true
+            ],
+            "loss_pct": [
+              3.9102653146270314,
+              1.0,
+              false
+            ],
+            "max_burst": [
+              21,
+              5,
+              false
+            ],
+            "max_stall_ms": [
+              1230.692652,
+              250.0,
+              false
+            ],
+            "pass": false
+          }
+        },
+        "resources": {
+          "status": "DESCRIPTIVE_ONLY",
+          "samples": 3612,
+          "duration_s": 3612.00015,
+          "metrics": {
+            "mem_available_kib": {
+              "n": 3612,
+              "p50": 1430744,
+              "p95": 1435888,
+              "p99": 1439232,
+              "max": 1461104
+            },
+            "cpu_c": {
+              "n": 3612,
+              "p50": 34.563,
+              "p95": 35.537,
+              "p99": 36.024,
+              "max": 36.998
+            },
+            "disk_free_bytes": {
+              "n": 3612,
+              "p50": 23270858752,
+              "p95": 23270879232,
+              "p99": 23270879232,
+              "max": 23270883328
+            },
+            "sample_delay_ms": {
+              "n": 3612,
+              "p50": 0.122,
+              "p95": 0.159,
+              "p99": 0.211,
+              "max": 1.715
+            },
+            "cpu_pct": {
+              "cpu": {
+                "n": 3612,
+                "p50": 14.758,
+                "p95": 15.561,
+                "p99": 16.285,
+                "max": 50.5
+              },
+              "cpu0": {
+                "n": 3612,
+                "p50": 11.224,
+                "p95": 25.263,
+                "p99": 32.292,
+                "max": 98.99
+              },
+              "cpu1": {
+                "n": 3612,
+                "p50": 11.765,
+                "p95": 31.915,
+                "p99": 33.684,
+                "max": 55.556
+              },
+              "cpu2": {
+                "n": 3612,
+                "p50": 12.121,
+                "p95": 32.632,
+                "p99": 33.684,
+                "max": 35.417
+              },
+              "cpu3": {
+                "n": 3612,
+                "p50": 12.245,
+                "p95": 31.915,
+                "p99": 33.684,
+                "max": 68.687
+              }
+            }
+          },
+          "min_available_mib": 1385.7109375,
+          "min_disk_gib": 21.672645568847656,
+          "swap_in_delta": 0,
+          "swap_out_delta": 0,
+          "oom_kill_delta": 0,
+          "all_firmware_flags_observed": true,
+          "nonzero_flag_samples": 0,
+          "boot_changed": false
+        },
+        "time_bounds": {
+          "wait_elapsed_monotonic_s": 3635.7093878749997,
+          "wait_elapsed_wall_s": 3635.7244300842285,
+          "max_wall_monotonic_divergence_s": 0.015048309639496438
+        }
+      }
+    ]
+  },
+  "resource_aggregates": {
+    "probe": {
+      "cells": 9,
+      "samples": 2817,
+      "min_available_mib": 1418.53125,
+      "min_disk_gib": 21.673019409179688,
+      "max_aggregate_cpu_pct": 23.919,
+      "max_core_cpu_pct": 49.495,
+      "max_cpu_c": 36.024,
+      "max_sample_delay_ms": 0.398,
+      "swap_in_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swap_out_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oom_kill_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false
+    },
+    "fixture": {
+      "cells": 9,
+      "samples": 2808,
+      "min_available_mib": 1419.5859375,
+      "min_disk_gib": 21.672882080078125,
+      "max_aggregate_cpu_pct": 25.564,
+      "max_core_cpu_pct": 99.01,
+      "max_cpu_c": 36.998,
+      "max_sample_delay_ms": 1.783,
+      "swap_in_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swap_out_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oom_kill_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false
+    },
+    "observer": null,
+    "pause": {
+      "cells": 10,
+      "samples": 520,
+      "min_available_mib": 1415.24609375,
+      "min_disk_gib": 21.672672271728516,
+      "max_aggregate_cpu_pct": 25.5,
+      "max_core_cpu_pct": 99.01,
+      "max_cpu_c": 36.998,
+      "max_sample_delay_ms": 0.321,
+      "swap_in_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "swap_out_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "oom_kill_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false
+    },
+    "soak": {
+      "cells": 1,
+      "samples": 3612,
+      "min_available_mib": 1385.7109375,
+      "min_disk_gib": 21.672645568847656,
+      "max_aggregate_cpu_pct": 50.5,
+      "max_core_cpu_pct": 98.99,
+      "max_cpu_c": 36.998,
+      "max_sample_delay_ms": 1.715,
+      "swap_in_deltas": [
+        0
+      ],
+      "swap_out_deltas": [
+        0
+      ],
+      "oom_kill_deltas": [
+        0
+      ],
+      "all_firmware_flags_observed": true,
+      "nonzero_flag_samples": 0,
+      "boot_changed": false
+    }
+  },
+  "retained_history": "Earlier preparation, smokes, unasserted windows and interrupted R10 retain original status in the canonical report; not pooled with this awake series."
+}

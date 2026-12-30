@@ -1,6 +1,18 @@
 # H1 · Banco de medida, pieza 7
 
-Preparado el 20 de diciembre de 2026. **H1 pendiente de medidas físicas**, no aprobado. La tabla viva está en [head-h1-results.md](head-h1-results.md). Los requisitos siguen siendo los de [phases.md](../platform/phases.md#h1--the-eye-that-listens-iphone-7-bench). No se modifica el protocolo v1 ni su schema.
+> **Current — 24 dic 2026.** Procedimiento de medida reutilizable; no constituye una aceptación de la integración de Turtle Duo. Véase [la dirección vigente](../../README.md).
+
+## TL;DR
+
+H1 tools and earlier phone-bench observations exist; the physical H1 acceptance measurements and mounted Turtle Duo audiovisual qualification remain pending. A accepted in the isolated E1 motion-contract lab does not pass H1 or any physical gate.
+
+**Current traceability — reviewed 30 December 2026:** [Phase 3 / parked AV](../platform/turtle-duo-roadmap.md#phase-3--lean-pi-runtime-and-parked-accessible-av-e2-e3-early-e7), [E3/E4/E7 method and current targets](turtle-duo-inference-experiments.md#4-e3e4e7-av-camera-and-placement), [architecture §7](turtle-duo-distributed-architecture.md#7-accessible-audiovisual-behavior-and-charging) and [S13](../platform/turtle-duo-safety.md#verification-matrix) govern current integration. Links to the historical phase plan below identify the source of the original H1 method/thresholds, not an active purchase or implementation gate. No fallback purchase or charging/physical activity is released by this record.
+
+## Original H1 record — 20 December 2026, retained in Spanish
+
+The original procedure, measurements, pending rows and limitations below are preserved. “Current”, “next” and environment/device statements refer to that record's date; obtain an authorized current setup before another run. This documentation review runs no new tests and changes no threshold or result.
+
+Preparado el 20 de diciembre de 2026. **H1 pendiente de medidas físicas**, no aprobado. La tabla viva está en [head-h1-results.md](head-h1-results.md). Los requisitos siguen siendo los de [phases.md](../platform/historical/phases.md#h1--the-eye-that-listens-iphone-7-bench). No se modifica el protocolo v1 ni su schema.
 
 ## Preparación
 

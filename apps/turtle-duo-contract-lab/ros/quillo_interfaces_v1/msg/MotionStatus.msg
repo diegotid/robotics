@@ -1,0 +1,24 @@
+# Proposed V1 contract; simulation only, not hardware release.
+uint8 NONE=0
+uint8 FORWARD_SEGMENT=1
+uint8 TURN_IN_PLACE=2
+SampleMeta meta
+MotionContext context
+SafetyMode state
+uint8 active_primitive
+uint32 elapsed_ms
+float32 traveled_m
+bool traveled_valid
+float32 turned_rad
+bool turned_valid
+uint16 last_permit_age_upper_ms
+uint16 last_serial_ack_age_ms
+bool stopped_confirmed
+Reason reason
+uint64 accepted
+uint64 stale
+uint64 order
+uint64 invalid
+uint64 expired
+uint64 clock_fault
+uint64 goal_rejected

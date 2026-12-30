@@ -1,8 +1,18 @@
 # The base navigates in simulation on the Mac (Dec 20th 2026)
 
+> **Evidence — 24 Dec 2026.** Dated original-base experiment. Short-outage recovery is historical evidence, not permission for Turtle Duo to resume motion automatically. See [the current project direction](../../README.md).
+
 [Index](README.md) · Previous: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md) · Next: [From the custom base to Turtle Duo](2026-12-24-turtle-duo-redesign.md)
 
 **Hardware:** none; MacBook Pro M1 Pro with a Colima VM of 4 vCPUs and 8 GiB · **Status:** done for the acceptance criterion, with the limits listed below; everything is synthetic and nothing was measured on a robot
+
+## TL;DR
+
+20 Dec synthetic original-base simulation demonstrated route navigation, obstacle stop and command-loss handling. Old short-outage resume behavior is not permitted in Turtle Duo.
+
+## Original dated record — preserved
+
+This entry records that milestone, including the next steps known then. It is not a live implementation or acceptance checklist; consult the [current Turtle Duo roadmap](../platform/turtle-duo-roadmap.md) for present gates and status. Original observations and media below are unchanged.
 
 ## Goal
 
@@ -43,7 +53,7 @@ On top of that I built, step by step:
 
 The CPU figures do not include voice, the language model or the transport, and they come from a Mac VM: they cannot be converted into Pi or Jetson cores. They support keeping variant T as the design candidate, conditional on the real link and the full host workload. They do not justify choosing M or E.
 
-The decision that came out of the outage tests: after a short outage the robot resumes the **same goal** if the gap was at most about 2 s and Nav2 has not aborted; otherwise it waits for a new goal. I updated the stop wording in the platform documents ([`custom-base.md`](../platform/custom-base.md), [`compute-topology.md`](../platform/compute-topology.md) and the acceptance criteria of the base) accordingly, and wrote the policy in [`command-freshness.md`](../platform/command-freshness.md).
+The decision that came out of the outage tests: after a short outage the robot resumes the **same goal** if the gap was at most about 2 s and Nav2 has not aborted; otherwise it waits for a new goal. I updated the stop wording in the platform documents ([`custom-base.md`](../platform/historical/custom-base.md), [`compute-topology.md`](../platform/historical/compute-topology.md) and the acceptance criteria of the base) accordingly, and wrote the policy in [`command-freshness.md`](../platform/historical/command-freshness.md).
 
 ## Problems
 
@@ -54,11 +64,11 @@ The decision that came out of the outage tests: after a short outage the robot r
 
 ## Next step
 
-Close the purchase gate of block A: measure the real home route ([`home-route-survey.md`](../platform/home-route-survey.md)), review the motor datasheets and calculate the torque for the tallest threshold. In parallel, look for the cause of the Wi-Fi stalls, since fixing the channel did not remove them: a long timestamped ping from the Pi to the router, and a wired host as a comparison. The watchdog and resume window have to be set against those stalls. The simulated values to replace on the robot are [listed here](../platform/phase1-to-phase2.md).
+Close the purchase gate of block A: measure the real home route ([`home-route-survey.md`](../platform/historical/home-route-survey.md)), review the motor datasheets and calculate the torque for the tallest threshold. In parallel, look for the cause of the Wi-Fi stalls, since fixing the channel did not remove them: a long timestamped ping from the Pi to the router, and a wired host as a comparison. The watchdog and resume window have to be set against those stalls. The simulated values to replace on the robot are [listed here](../platform/historical/phase1-to-phase2.md).
 
 ## References
 
 - [`apps/sim-env`](../../apps/sim-env/README.md): environment, commands and every result with its limits
-- [`command-freshness.md`](../platform/command-freshness.md): stale-command policy and its simulated results
-- [Simulation hand-over list](../platform/phase1-to-phase2.md): what is closed, what is deferred and what to measure on the robot
+- [`command-freshness.md`](../platform/historical/command-freshness.md): stale-command policy and its simulated results
+- [Simulation hand-over list](../platform/historical/phase1-to-phase2.md): what is closed, what is deferred and what to measure on the robot
 - [`wifi-network.md`](../platform/wifi-network.md): the measured link that was replayed

@@ -1,5 +1,11 @@
 # HeadCore
 
+> **Current — 24 Dec 2026.** Existing protocol component, not a Turtle Duo motion-safety controller. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+This Swift component encodes and decodes messages, synchronizes clocks and manages phone connections. It governs the audiovisual interaction, not the safety of robot movement.
+
 Swift package with the logic of the iPhone head app that does not touch the system: protocol codec, binary frame header, clock offset estimation and the session state machine. The specification is [`head-protocol.md`](../../../docs/software/head-protocol.md).
 
 | Rule | Value |
@@ -16,7 +22,9 @@ cd apps/head/HeadCore
 swift test
 ```
 
-Run it with the Xcode 27.2 toolchain on the MacBook Pro (the default) as a first check. Run it again with the toolchain that will build the app (Xcode 26.x) once the toolchain spike has chosen one:
+Use the explicitly authorized current toolchain for the iOS 15-compatible package; do not infer the current machine or default Xcode from this README. The [historical toolchain spike](../../../docs/software/toolchain-spike.md) records the app-build route selected then. This review has not rerun package tests.
+
+**Original pre-spike command example (historical, retained; not a current toolchain selection):**
 
 ```sh
 DEVELOPER_DIR=/Applications/Xcode-26.6.app/Contents/Developer swift test

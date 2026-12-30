@@ -1,5 +1,11 @@
 # HeadPerception
 
+> **Current — 24 Dec 2026.** Existing perception component; camera role and coverage remain open. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+HeadPerception isolates camera profiles, permission/state logic and face metadata from actual camera hardware; final camera roles and coverage are unverified.
+
 Pure Swift logic for the camera and face detection of the head app (piece 5). No AVFoundation and no UIKit: it runs under `swift test`. The app target (`HeadApp`) owns the camera and calls this package with plain values.
 
 ## What is here
@@ -23,5 +29,9 @@ Nothing here receives an image. The input is a list of boxes, an anonymous track
 ```sh
 swift test
 ```
+
+**Status review — 30 December 2026:** [HeadApp's 15 December record](../HeadApp/README.md#verified-and-not-verified) subsequently reports package tests and eyes-role ISP metadata on a real phone. Lower-role capture, snapshots, calibrated coverage and mounted acceptance remain pending. No new test is claimed.
+
+**Initial implementation note (retained):**
 
 Expected values in the tests were worked out by hand; the package has not been run yet on a machine with Swift. Anything that needs the camera is described in `apps/head/HeadApp/README.md`.

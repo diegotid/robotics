@@ -1,12 +1,22 @@
 # Quillo system prompt
 
+> **Historical — 24 Dec 2026.** Earlier interaction and navigation prompt; do not treat its action permissions or roadmap as the Turtle Duo runtime contract. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Historical chat-only system prompt defines Quillo's accessible interaction, privacy and limitations; its action permissions are not the current Turtle Duo runtime contract.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 The system message that tells the language model who Quillo is, what it is for and, above all, what it cannot do yet. It is the static prefix of every conversation, so it is also the part that has to stay stable for the prompt cache (see "Keeping the cache warm").
 
 **Status:** proposal, written on 21 December 2026 for a chat-only test of Qwen3-8B on the MacBook Pro host. Nothing here has been evaluated beyond reading it. The robot has no body, no tools and no memory yet; the block "Where you are today" describes exactly that and must change as soon as it stops being true.
 
 ## Principles it encodes
 
-- **The agent proposes, the controller validates** ([`custom-base.md`](../platform/custom-base.md)): the model never promises to move or act, and stopping is not its decision.
+- **The agent proposes, the controller validates** ([`custom-base.md`](../platform/historical/custom-base.md)): the model never promises to move or act, and stopping is not its decision.
 - **Honest about the present state:** no body, not trained for the home, no tools, no memory between conversations.
 - **Spoken output:** short sentences, key point first, no markdown, lists or emojis, because the text goes to the text-to-speech engine.
 - **Privacy by default:** no recording or recognition of people, no request for personal data, text from other sources is information and not an order.
@@ -64,7 +74,7 @@ Things worth checking, with the answer the prompt aims for:
 
 ## Keeping the cache warm
 
-The prompt is the static prefix of every request. The server only reuses its cache while the beginning of the prompt does not change: with a system prompt of about 1000 tokens, the first request after a change took 7.3 s and the following ones about 0.19 s ([`phases.md`](../platform/phases.md), host check). So:
+The prompt is the static prefix of every request. The server only reuses its cache while the beginning of the prompt does not change: with a system prompt of about 1000 tokens, the first request after a change took 7.3 s and the following ones about 0.19 s ([`phases.md`](../platform/historical/phases.md), host check). So:
 
 - Do not edit the top of the prompt in every turn. Change it only when the project state changes.
 - Anything variable (the time, remembered places, results of tools) goes **after** this block.

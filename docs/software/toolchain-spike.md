@@ -1,6 +1,18 @@
 # Toolchain spike: can the MacBook Pro alone build and debug for iOS 15?
 
-Short test to decide whether the iMac can be dropped. Context and the four paths are in `dev-environment.local.md` (section "Preference: drop the iMac…", local and ignored by Git); this file has the exact steps and a results table to fill in. The app under test is a throwaway: the real Xcode project waits for the result of this spike (the logic it will use is already in [`apps/head/HeadCore`](../../apps/head/HeadCore)).
+> **Evidence — 24 Dec 2026.** Historical toolchain test and decision; verify current availability separately. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Toolchain evidence favored the Intel iMac with Xcode 26.3 for the legacy iPhones; installation, debugging and restart were tested, while alternate routes remained unverified.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
+The initial “nothing run” wording below is preparation history. The later results and H0 acceptance in the same record supersede it only for the tested configuration; current device/toolchain details must be obtained from an explicitly authorized local source.
+
+Short test to decide whether the iMac can be dropped. Context and the four paths are in the private development setup note (section "Preference: drop the iMac…", local and ignored by Git); this file has the exact steps and a results table to fill in. The app under test is a throwaway: the real Xcode project waits for the result of this spike (the logic it will use is already in [`apps/head/HeadCore`](../../apps/head/HeadCore)).
 
 **Rule:** do not change anything on the iMac until one path passes. It is the fallback that is known to work.
 
@@ -76,7 +88,7 @@ plutil -extract ExpirationDate raw /tmp/profile.plist
 rm /tmp/profile.plist
 ```
 
-Write only the date in `dev-environment.local.md`. The `.app` is in `~/Library/Developer/Xcode/DerivedData/HeadSpike-…/Build/Products/Debug-iphoneos/`.
+Write only the date in the private development setup note. The `.app` is in `~/Library/Developer/Xcode/DerivedData/HeadSpike-…/Build/Products/Debug-iphoneos/`.
 
 ## Path 1 · Xcode 26.6 next to Xcode 27.2 (1–2 h, most of it downloading)
 
@@ -145,4 +157,4 @@ Fill in one row per path tried. No UDIDs, serial numbers or account names.
 
 Path 2 failed earlier: Xcode 27.2 offers iOS 17 as its lowest deployment target. Paths 1 and 3 were not tried.
 
-**Decision (13 Dec 2026):** keep the iMac as the iOS 15 build station. The host (bridge, STT, LLM, TTS) runs on the MacBook Pro, which is a proposal still to confirm after the iMac benchmark. Still to update: `dev-environment.local.md` (done for the iPhone 7), the Toolchain row and section 6 of `iphone-head-sensors.md`, and H0 in `phases.md`, and create the Xcode project with the toolchain that passed.
+**Decision (13 Dec 2026):** keep the iMac as the iOS 15 build station. The host (bridge, STT, LLM, TTS) runs on the MacBook Pro, which is a proposal still to confirm after the iMac benchmark. Still to update: the private development setup note (done for the iPhone 7), the Toolchain row and section 6 of `iphone-head-sensors.md`, and H0 in `phases.md`, and create the Xcode project with the toolchain that passed.

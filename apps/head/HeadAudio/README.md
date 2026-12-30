@@ -1,5 +1,11 @@
 # HeadAudio
 
+> **Current — 24 Dec 2026.** Existing audio component and tests; final mounted audio roles and performance remain open. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+Pure Swift audio logic implements framing, playback buffering, interruptions and timing probes; AVFoundation integration and mounted audio performance require separate verification.
+
 Swift package with the logic of the audio of the eyes phone that does not touch the system: the 20 ms framer of the microphone, the microphone and utterance state machines, the playback buffer with underrun accounting, the interruption policy, the catalog of local sounds and the latency probes. The specification is [`head-protocol.md`](../../../docs/software/head-protocol.md) (sections 4.4, 5, 6, 7 and 8). The code that talks to AVFoundation is in [`HeadApp`](../HeadApp) (`AudioHardware.swift`, `AudioController.swift`).
 
 | Rule | Value |
@@ -82,6 +88,8 @@ Left in place, with no audio kept (all in the phone clock, microseconds, logged 
 `tts.playout.started_at` is the planned start plus the output latency reported by the audio session. It is an estimate; piece 7 measures the real value and the offset between them. Seen on the iPhone 7 (20 December 2026): `ended_at - started_at` is always about 0.45 s longer than the audio sent (5 s tones: 5.44 to 5.51 s at 16, 24 and 48 kHz; a 15 s tone: 15.47 s, `underruns` 0), whatever the length. It is a fixed offset in the two timestamps, not a different playing speed. Holes in a 24 kHz stream (a tone sent in real time with a gap in the middle) showed what it is: a hole of 300 ms gave no `underruns` and no audible cut (twice), 600 and 1000 ms gave `underruns` 1 and a heard cut. With the 120 ms prebuffer the player should have run dry after about 160 ms, so it holds about 0.5 s of audio ahead of the sender. The sound therefore starts about 0.45 s after `started_at`, or the buffer in front of the player is larger than configured. Piece 7 must measure the real start and decide whether to correct `started_at` or to shrink that buffer.
 
 ## Verified and not verified
+
+**Evidence review — 30 December 2026:** [HeadApp's 19 December record](../HeadApp/README.md#verified-and-not-verified) reports 118 HeadAudio tests and selected physical phone observations. These retain their original scope; [H1](../../../docs/software/head-h1-results.md) acoustic/echo/thermal acceptance remains pending. Do not equate reported playout timestamps or the `mic_open` session flag with acoustic onset or physical microphone isolation.
 
 Verified by tests (when they run): the framer, the microphone and utterance machines, the coordinator with its roles, interruptions and safe state, the sound catalog and synthesizer, the engine policy, the log lines.
 

@@ -1,5 +1,15 @@
 # Microduck: local sound-play agent
 
+> **Historical — 24 Dec 2026.** Earlier platform alternative; not the current Quillo build. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Earlier Microduck concept prioritized accessible sound play, local intelligence and factory locomotion before navigation; it is not the chosen Quillo platform.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 Personal robotics project. Goal: create a small companion that speaks Spanish, makes sounds and music, moves around, and responds to a simple signal. The person playing does not have to speak, choose among several commands, or use a screen. The first thing is that they can trigger another response because they want to hear it, at their own pace.
 
 **Status:** initial design; no code yet. The prototype must be testable on a MacBook Pro M1 Pro without owning the Microduck. This document can be pushed to Git without adding personal data, private paths, or household data.

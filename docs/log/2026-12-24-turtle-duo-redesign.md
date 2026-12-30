@@ -1,8 +1,18 @@
 # From the custom base to Turtle Duo (Dec 24th 2026)
 
+> **Evidence — 24 Dec 2026.** Dated record of the approved concept; read it with the current README. Not detailed engineering or purchasing approval. See the [current Turtle Duo technical baseline](../platform/turtle-duo.md).
+
 [Index](README.md) · Previous: [The base navigates in simulation on the Mac](2026-12-20-base-simulation.md) · Next: none yet
 
 **Design:** Quillo Turtle Duo V1 · **Status:** visual concept approved; detailed engineering, physical tests and final cost not yet validated
+
+## TL;DR
+
+24 Dec redesign: the €500 accumulated cap drove a commercial chassis and fixed two-phone face, preserving accessible play, local safety, bounded movement and distributed Physical AI research.
+
+## Original dated record — preserved
+
+This entry records that milestone, including the next steps known then. It is not a live implementation or acceptance checklist; consult the [current Turtle Duo roadmap](../platform/turtle-duo-roadmap.md) for present gates and status. Original observations and media below are unchanged.
 
 ## Goal
 
@@ -58,6 +68,8 @@ Turtle offered a promising compromise: a standard metal chassis instead of a bes
 
 *The approved medium-fidelity visual concept, generated to explore the layout. It is not CAD, a photograph of hardware or proof that the pictured parts fit.*
 
+*Exact sensor count/placement, guards, OFF/ARM implementation, dimensions and wiring follow the current Rev A references and remain unqualified; the concept image is not engineering evidence.*
+
 The custom body is gone. In its place is the DFRobot Turtle ROB0005, a commercial two-tier aluminium chassis with a nominal diameter of 170 mm. The two driven side wheels remain visible, subject to safe clearances and guarding, and a ball caster supports the rear. Batteries and electronics sit low. The upper phone is positively retained in a rigid braced mount; the lower phone sits in a cradle attached to the deck. Both mounts are fixed in use, without powered joints.
 
 The face is slightly faceted: the lower screen initially leans back 30° from vertical and the upper one 15°. The aim is to give the two front cameras different views: the more upright upper phone looks relatively more towards the surroundings and floor, and the lower one more towards people. This is a geometric idea, not a measured camera result. The phone roles for audio and cameras are still to be tested.
@@ -109,5 +121,5 @@ The form changed substantially, but the reason for building Quillo has not. The 
 - [Two-phone face](2026-12-14-two-phone-face.md): the original working screen split
 - [Compute thermal and power check](2026-12-15-pi-case-power.md) and [ROS 2 link](2026-12-16-ros2-wifi-link.md): measured starting points
 - [The base navigates in simulation on the Mac](2026-12-20-base-simulation.md): earlier synthetic results and their limits
-- [Original custom base](../platform/custom-base.md), [two-phone head](../design/multi-screen-head.md) and [materials](../design/materials.md): earlier design references, not Turtle Duo specifications
+- [Original custom base](../platform/historical/custom-base.md), [two-phone head](../design/historical/multi-screen-head.md) and [materials](../design/historical/materials.md): earlier design references, not Turtle Duo specifications
 - [Original Blender render](../../renders/blender/robot_final.png) and [new concept](media/2026-12-24-turtle-duo.png)

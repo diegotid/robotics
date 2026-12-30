@@ -1,0 +1,14 @@
+part,mass_g,x_mm,y_mm,z_mm,evidence
+Kit incl stock holder,445,0,0,45,V mass conflicting; H centroid
+Pi bank,227,-4,0,84.5,V mass; H centre
+Pi with case,140,-40,0,120,H weigh
+4 AA closed pack,125,-48,0,32,H weigh; stock holder overlap conservative
+6s lower,143,23.225,0,129.055,V bare mass; H centre
+7 upper,138,-4.185,0,196.91,V bare mass; H centre
+Rail cradle shelf brace assembly,155,-25,0,120,H weigh; may increase
+ESP,20,-50,0,158,H weigh rear tray
+Driver encoder and gate,35,5,0,45,H weigh
+Four sonars,30,20,0,45,H weigh
+Bumper segments and switch mounts,90,0,0,40,H weigh
+Cutoff button wiring other,65,0,0,70,H weigh
+Anti-tip pads,35,0,0,23,H weigh

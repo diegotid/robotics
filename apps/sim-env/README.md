@@ -1,5 +1,15 @@
 # sim-env
 
+> **Evidence — 24 Dec 2026.** Environment spike and original-base simulation. Reproducible baseline, not validation of Turtle Duo. See [the Turtle Duo roadmap](../../docs/platform/turtle-duo-roadmap.md) and [contracts](../../docs/software/turtle-duo-ros2-contracts.md); old option B is not current.
+
+## TL;DR
+
+Gazebo and ROS 2 ran on an ARM Mac without a graphical interface, including simulated laser ranging. This demonstrated simulation feasibility, not the operation of a physical Turtle Duo.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../../docs/platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 Environment spike for phase 1 ([`phases.md`](../../docs/platform/phases.md)): does a ROS 2 Jazzy simulation stack run in an arm64 container on the Mac? It does **not** contain the URDF, the phase 1 world or any Nav2 configuration; those come after this spike. Everything under `worlds/` and `mujoco/` is a throwaway test asset with a known geometry (a wall 3.0 m ahead, a wall 2.0 m to the left) so a simulated lidar can be checked against ground truth.
 
 **Status:** built and run on an M1 Pro MacBook under Colima (17 to 18 December 2026). Results are in the table below; each one comes from the command in its row. One machine, one run per item (the real-time factor has three 20 s samples).

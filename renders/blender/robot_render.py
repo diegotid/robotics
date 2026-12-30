@@ -1,6 +1,11 @@
 """
 High-fidelity render of the DIY home robot, proposal "B · Neck and head".
 
+Historical custom-base visual archive, superseded by Turtle Duo V1.
+This generator does not produce the current chassis, fixed mounts or safety design.
+PNG source-file stamps are removed without changing pixels; review any saved
+.blend metadata separately before an explicitly authorized publication.
+
 Usage (from the renders/blender folder):
     /Applications/Blender.app/Contents/MacOS/Blender -b -P robot_render.py
     ... -- --preview-only       quick pass only, 480x320 / 32 samples
@@ -1591,6 +1596,30 @@ def setup_render(scene):
         pass
 
 
+def remove_png_file_stamp(path):
+    """Remove Blender's source-path text metadata; preserve every image/color chunk."""
+    with open(path, "rb") as stream:
+        raw = stream.read()
+    if raw[:8] != b"\x89PNG\r\n\x1a\n":
+        raise ValueError("Expected a PNG render")
+    kept = [raw[:8]]
+    cursor = 8
+    while cursor < len(raw):
+        length = int.from_bytes(raw[cursor:cursor + 4], "big")
+        end = cursor + length + 12
+        if end > len(raw):
+            raise ValueError("Truncated PNG render")
+        kind = raw[cursor + 4:cursor + 8]
+        payload = raw[cursor + 8:cursor + 8 + length]
+        if not (kind == b"tEXt" and payload.split(b"\0", 1)[0] == b"File"):
+            kept.append(raw[cursor:end])
+        cursor = end
+    sanitized = b"".join(kept)
+    if sanitized != raw:
+        with open(path, "wb") as stream:
+            stream.write(sanitized)
+
+
 def render_to(path, w, h, samples):
     sc = bpy.context.scene
     sc.render.resolution_x, sc.render.resolution_y = w, h
@@ -1599,6 +1628,7 @@ def render_to(path, w, h, samples):
     sc.render.filepath = path
     print("\n>>> render %dx%d, %d samples -> %s" % (w, h, samples, path))
     bpy.ops.render.render(write_still=True)
+    remove_png_file_stamp(path)
 
 
 def measure(path):

@@ -1,5 +1,15 @@
 # Phase 1, first part
 
+> **Evidence — 24 Dec 2026.** Original-base simulation record, including bounded-resume experiments. Those results are retained; Turtle Duo prohibits automatic restart after motion faults and requires manual rearm and a fresh authorized goal. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+Simulations of the original chassis tested motion, mapping, navigation and communication failures. All failed tests are preserved; the former policy of automatically resuming movement after short outages is no longer allowed.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../../../docs/platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 Differential-base URDF, a synthetic corridor leading to a play corner, and a
 directional `ros_gz_bridge` with a scripted teleoperation check. Runs offline in
 the existing `robotics/sim-env:jazzy` image. No image changes or package downloads
@@ -831,7 +841,7 @@ Each obstacle trial first navigates to the corner, then continuously commands 0.
 | outage2 | True | 0.243 | False / True | 3 / 1 / 3 | 0.821 | 0.983 / 0.969 | True |
 | outage5 | True | 0.244 | False / True | 3 / 1 / 3 | 0.845 | 0.972 / 0.967 | True |
 
-Raw per-run reports, original trace/command samples, CPU samples, replay logs, receipt ages and launch snapshots are under ignored `results/<label>/`. Derived detailed tables are [results/matrix-summary.md](results/matrix-summary.md) and [results/matrix-summary.json](results/matrix-summary.json); `scripts/summarize_matrix.py` regenerates them. No results were staged.
+Raw per-run reports, original trace/command samples, CPU samples, replay logs, receipt ages and launch snapshots are under ignored `results/<label>/`. Derived detailed tables are local generated artifacts `results/matrix-summary.md` and `results/matrix-summary.json` (not published); `scripts/summarize_matrix.py` regenerates them. No results were staged.
 
 <!-- measured-matrix-end -->
 
@@ -1106,7 +1116,7 @@ docker image inspect robotics/sim-env:jazzy --format '{{.Id}}'
 
 The runner invokes `profile_trial.py MODE LABEL PROFILE SEED` for every new label in the tables. Each wrapper invokes `bash apps/sim-env/phase1/run.sh MODE LABEL mapping-1 PROFILE SEED`, starts the 2 s Mac sampler, reads capacity/thermal state and preserves the exact arguments in `host-profile.json` with repository-relative paths. `summarize_load.py RESULTS_FOLDER` was run for all 19 new trials; the report generator repeats only offline summarization. Initial host inspection was blocked by the sandbox and was rerun with approved permissions; that was not a failed simulation attempt.
 
-Raw data stay under ignored `results/<label>/`: Mac top samples, host metadata, guest CPU/thread/pressure samples, ground truth, replay and navigation logs. [results/timing-revalidation-journal.json](results/timing-revalidation-journal.json) records every slot/attempt and retention decision. Each new folder has `load-summary.json`. Impossible Mac per-process top counter values above 800% on this 8-CPU host are explicitly excluded in those summaries and retained in raw logs; they are not used as evidence of actual CPU consumption. Aggregate idle measurements remain separately reported.
+Raw data stay under ignored `results/<label>/`: Mac top samples, host metadata, guest CPU/thread/pressure samples, ground truth, replay and navigation logs. The local generated artifact `results/timing-revalidation-journal.json` (not published) records every slot/attempt and retention decision. Each new folder has `load-summary.json`. Impossible Mac per-process top counter values above 800% on this 8-CPU host are explicitly excluded in those summaries and retained in raw logs; they are not used as evidence of actual CPU consumption. Aggregate idle measurements remain separately reported.
 
 No new timing-invalid attempt occurred and no repetition reached its three-attempt cap. Original invalid trials remain above and in the preceding matrix. Python syntax, shell syntax, diff whitespace and result-consistency checks were run. The existing image ID remained `sha256:52e95701be7a1dd31e6917d550b330ea120ba6caa1b775d355f70ce8bf674616`; no simulation containers remained afterwards. No packages, hardware, commit, push or staging were used. Unrelated existing files were left untouched.
 

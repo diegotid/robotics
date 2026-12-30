@@ -1,6 +1,18 @@
 # Wi-Fi network for the robot: what was measured and what to configure
 
-Why the home Wi-Fi gave latency spikes between the Mac and the Pi, what fixed it for the tests, and the checklist for the dedicated robot network. Complements the "Home router" row and open point 2 of [`compute-topology.md`](compute-topology.md) and the Network section of [`iphone-head-sensors.md`](../design/iphone-head-sensors.md#network).
+> **Evidence — 24 Dec 2026.** Measured link baseline; reuse the methods, not an assumption that Turtle Duo meets its link or safety targets. See [the current project direction](../../README.md).
+
+## TL;DR
+
+Historical Wi-Fi tests strongly implicate the Mac's wireless peer-to-peer technology (AWDL) in periodic latency spikes. Rare stalls persisted; current distributed-runtime reliability requires new tests.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
+Later [E2 root-cause analysis](../software/turtle-duo-e2-root-cause-analysis.md) and [typed Pi/edge timing evidence](../software/turtle-duo-e2-authority-integration.md) distinguish additional queue, clock and runtime mechanisms. The earlier AWDL attribution, watchdog assumptions and proposed network checklist below are retained observations/proposals for their original setup, not a current guarantee or configuration instruction.
+
+Why the home Wi-Fi gave latency spikes between the Mac and the Pi, what fixed it for the tests, and the checklist for the dedicated robot network. Complements the "Home router" row and open point 2 of [`compute-topology.md`](historical/compute-topology.md) and the Network section of [`iphone-head-sensors.md`](../design/historical/iphone-head-sensors.md#network).
 
 **Status:** measured on 16–17 December 2026 on one home network, one Mac and one Pi. The cause is strongly supported for this setup (one measurement per condition, not repeated); the fix on the router is **not yet applied or tested**. No SSID, address or password appears here or should be added.
 
@@ -65,17 +77,17 @@ While it is down, AirDrop, Handoff, Universal Clipboard (not iCloud-based: it re
 3. **Check the router supports the channel and width** (20, 40 or 80 MHz on 149; both iPhones are 802.11ac and handle 80 MHz). If it supports only one of the two channels, use it.
 4. **Verify with AWDL left on** (the normal state): `sudo ping -i 0.05 -c 400` Mac → router and Mac → Pi; the AWDL-held-down case is the reference (standard deviation 7.9 ms). First result on channel 44: 18.7 ms, so moving the router did not make AWDL harmless. `sudo wdutil info` shows the channels AWDL follows (`Channel Sequence`); with the router on channel 44 it still included 149 and 6, so the Mac keeps leaving the home channel. AWDL stays a risk for any Mac host: hold it down during robot tests, or use a host that does not run it (a wired mini-PC).
 5. **Repeat the 20 Hz probe matrix** in [`apps/ros2-link`](../../apps/ros2-link/README.md) and compare with the table above.
-6. **Update the local setup note** (`docs/software/dev-environment.local.md`) with the channel and the date, not the SSID name.
+6. **Update the local setup note** (the private development setup note) with the channel and the date, not the SSID name.
 
 ## Open points
 
 - **Bad episodes of a few minutes with stalls up to about 0.5 s (1 hour run), and rare stalls up to 1.6 s (earlier 5-minute runs).** The episodes did not repeat at the same clock time in two nights, which makes a fixed nightly task of the router less likely. Check the router log for channel changes, radar (DFS) events or scheduled tasks around the times of the episodes (the CSV file name is in UTC; local time is one hour later in winter). The 1-hour run on a fixed non-DFS channel (44) was done twice and the episodes persisted, so the DFS channel is not their cause, or not the only one. A scan of the surroundings with the Mac's Wireless Diagnostics (19 December) found no other network on channel 44 (it recommended 161), so co-channel interference from neighbouring networks does not explain the stalls there. The remaining candidates are the radio of the Pi, the access point and the radio of the Mac. A host on Ethernet takes the Mac out of the path; a long ping from the Pi to the router, logged with timestamps and compared in time with the probe's stalls, shows whether the Pi side alone has them. Use `caffeinate -dims` during runs.
-- **Whether the robot can live with it.** The pass criteria of the probe (p95 100 ms, p99 250 ms, longest time without an echo 250 ms) are proposals, not requirements. Derive the real limit from the behaviour of the robot: replay the measured traces in the phase 1 simulation ([`apps/ros2-link`](../../apps/ros2-link/README.md#replaying-the-real-link-in-the-simulation-phase-1)) and note the delay at which Nav2 degrades, then set the stop timeouts and the acceptable number of stops per hour from that. One 0.5 s stall per hour is at the edge of the ESP32 watchdog, and the design stops without automatic resume on any link loss ([`compute-topology.md`](compute-topology.md#end-to-end-paths)). Decide, with the numbers from the non-DFS run, whether that needs a longer watchdog on the body side, an automatic resume with limits, or only a better channel.
+- **Whether the robot can live with it.** The pass criteria of the probe (p95 100 ms, p99 250 ms, longest time without an echo 250 ms) are proposals, not requirements. Derive the real limit from the behaviour of the robot: replay the measured traces in the phase 1 simulation ([`apps/ros2-link`](../../apps/ros2-link/README.md#replaying-the-real-link-in-the-simulation-phase-1)) and note the delay at which Nav2 degrades, then set the stop timeouts and the acceptable number of stops per hour from that. One 0.5 s stall per hour is at the edge of the ESP32 watchdog, and the design stops without automatic resume on any link loss ([`compute-topology.md`](historical/compute-topology.md#end-to-end-paths)). Decide, with the numbers from the non-DFS run, whether that needs a longer watchdog on the body side, an automatic resume with limits, or only a better channel.
 - Whether Wi-Fi power save on the Pi matters with sparse traffic (a stop command after seconds of silence). Test it with a packet every 2 s, not at 20 Hz, before leaving it on or off for good.
 - Whether a wired host fixes all of this: if the host or a mini-PC is on Ethernet, the Mac's radio leaves the path and only the Pi's Wi-Fi hop remains (clean in these tests). Compare once with a USB-C Ethernet adapter.
 - Behaviour with the iPhones on the same SSID (each adds its own Wi-Fi hop through the same access point).
 
-## What carries over to work
+## Applicability to industrial Physical AI
 
 - **Bisect the path before tuning the stack.** The same spike pattern in ICMP, ROS 2 and zenoh pointed at the radio in minutes; three pings (to the peer, to the gateway from each end) separate "my software" from "my network" without touching either.
 - **Client radios share time.** A laptop is not a quiet endpoint: AWDL, Bluetooth and background scans take airtime from the link. A latency budget for a fleet of mobile devices has to include the host's other radio duties, not only the access point.

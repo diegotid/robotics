@@ -1,0 +1,12 @@
+uint16 schema_major
+uint16 schema_minor
+---
+uint8[16] robot_boot
+uint8[16] mcu_boot
+uint8[16] edge_boot
+bool compatible
+string<=32 role
+uint32 capability_bits
+Primitive bounds
+string<=48 configuration_revision
+string<=64 interface_hash

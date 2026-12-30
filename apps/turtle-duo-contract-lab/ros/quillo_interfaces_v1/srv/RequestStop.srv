@@ -1,0 +1,6 @@
+uint8[16] request_id
+Reason reason
+---
+bool accepted
+bool inhibit_requested
+MotionStatus status

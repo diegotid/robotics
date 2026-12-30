@@ -1,12 +1,22 @@
 # Compute thermal and power check (Dec 15th 2026)
 
+> **Evidence — 24 Dec 2026.** Dated CPU-only baseline; not validation of the new integrated workload. See [the current project direction](../../README.md).
+
 [Index](README.md) · Previous: [Two-phone face](2026-12-14-two-phone-face.md) · Next: [ROS 2 link between the Pi and the Mac](2026-12-16-ros2-wifi-link.md)
 
-**Variant:** T (2 GB Raspberry Pi 4, the alternative in [`bom.md`](../platform/bom.md)) · **Hardware:** Raspberry Pi 4 Model B, 2 GB, in an aluminium case with two fans, USB-C power meter, 32 GB microSD · **Status:** done for power and temperature under CPU load; peripherals not yet measured
+**Variant:** T (2 GB Raspberry Pi 4, the alternative in [`bom.md`](../platform/historical/bom.md)) · **Hardware:** Raspberry Pi 4 Model B, 2 GB, in an aluminium case with two fans, USB-C power meter, 32 GB microSD · **Status:** done for power and temperature under CPU load; peripherals not yet measured
+
+## TL;DR
+
+15 Dec CPU-only test: the ventilated Pi 4 reached 45 °C and about 5.8 W peak without throttling; integrated peripherals and runtime still need measurement.
+
+## Original dated record — preserved
+
+This entry records that milestone, including the next steps known then. It is not a live implementation or acceptance checklist; consult the [current Turtle Duo roadmap](../platform/turtle-duo-roadmap.md) for present gates and status. Original observations and media below are unchanged.
 
 ## Goal
 
-Decide whether the Pi 4 can be the onboard computer of variant T, where the Pi runs only the drivers and the Mac runs navigation and perception ([`custom-base.md`](../platform/custom-base.md)). The bill of materials asks for the board's maximum power draw and a temperature check before relying on it ([`bom.md`](../platform/bom.md)).
+Decide whether the Pi 4 can be the onboard computer of variant T, where the Pi runs only the drivers and the Mac runs navigation and perception ([`custom-base.md`](../platform/historical/custom-base.md)). The bill of materials asks for the board's maximum power draw and a temperature check before relying on it ([`bom.md`](../platform/historical/bom.md)).
 
 ## What was done
 
@@ -40,6 +50,6 @@ Add a 2 GB swap file, install ROS 2 Jazzy, measure free memory with the drivers 
 
 ## References
 
-- [`custom-base.md`](../platform/custom-base.md): compute variants and architecture
-- [`bom.md`](../platform/bom.md): bill of materials and pending checks
-- [`compute-topology.md`](../platform/compute-topology.md): where each function runs
+- [`custom-base.md`](../platform/historical/custom-base.md): compute variants and architecture
+- [`bom.md`](../platform/historical/bom.md): bill of materials and pending checks
+- [`compute-topology.md`](../platform/historical/compute-topology.md): where each function runs

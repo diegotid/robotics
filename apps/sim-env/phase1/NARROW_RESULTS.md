@@ -1,5 +1,15 @@
 # Synthetic narrow-route simulation, 21 December 2026
 
+> **Evidence — 24 Dec 2026.** Synthetic original-base narrow-route results, not Turtle Duo navigation or safety validation. See [the current project direction](../../../README.md).
+
+## TL;DR
+
+Simulations tested narrow passages, a scripted reverse exit and navigation settings for the original chassis. They did not demonstrate autonomous docking or validate Turtle Duo.
+
+## Original dated record — preserved
+
+The sections below retain their original scope, assumptions, instructions and results. “Current”, “first version”, “next” and any purchase/deployment gates refer to that earlier design or test date. They do not authorize a Turtle Duo task. Use the [current Turtle Duo baseline](../../../docs/platform/turtle-duo.md) and its canonical block references; preserve every historical FAIL and limitation.
+
 This is an arbitrary synthetic layout, not a household floor plan. Only the numeric width and edge parameters in `worlds/make_narrow.py` constrain it. Passage lengths, arrangement, spawn and goal are invented. The original corridor generator, nominal Nav2 YAML, saved map and retained phase 1 results are preserved.
 
 ## What was run

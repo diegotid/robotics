@@ -1,0 +1,2639 @@
+{
+  "schema_version": 1,
+  "policy": "E2-FLOW-1",
+  "prospective_adoption_utc": "2026-12-28T23:28:39Z",
+  "cycle": "directed-cycle-1",
+  "gate_B": "OPEN / NO-GO",
+  "E1_changed": false,
+  "historical_failures_recalculated": false,
+  "safety_limits_changed": false,
+  "postflight": {
+    "utc": "2026-12-29T00:09:24.502861+00:00",
+    "pi_route_is_wifi": true,
+    "pi_boot_unchanged": true,
+    "router_state_unchanged": true,
+    "firmware_flags_zero": true,
+    "remote_owned_source_dirs_remaining": 0,
+    "remote_probe_processes_remaining": 0,
+    "local_owned_worker_processes_remaining": 0,
+    "diagnostic_containers_remaining": 0
+  },
+  "preservation": {
+    "total": 75,
+    "unchanged": 66,
+    "concurrent_document_changes": 9,
+    "unchanged_e1_code": 63,
+    "historical_bench_jsons_unchanged": true
+  },
+  "f4": {
+    "profile": {
+      "profile_id": "E2-FLOW-1-W0-NATIVE-1",
+      "policy": "E2-FLOW-1",
+      "registered_utc": "2026-12-28T23:39:34.197344+00:00",
+      "flow": "F4",
+      "scope": "standalone deterministic native loopback worker IPC fixture; no production API or motion authority",
+      "worker_revision": "e2-w0-native-v1",
+      "placement": "native Mac client and worker, separate processes",
+      "transport": "length-framed bounded JSON over loopback TCP; disposable session HMAC; not E1 wire profile",
+      "python": "3.12.16",
+      "normal_rate_hz": 1,
+      "measured_windows_s": [
+        360,
+        360,
+        360
+      ],
+      "warmup_requests_per_window": 20,
+      "minimum_measured_requests": 1000,
+      "application_payload_bytes": 40,
+      "max_frame_bytes": 4096,
+      "max_live_requests": 1,
+      "waiting_requests": 0,
+      "max_connections": 2,
+      "retry_count": 0,
+      "original_client_deadline_ms": 1000,
+      "useful_on_time_pct_min": 99,
+      "useful_result_p95_ms_max": 500,
+      "timeout_cancel_invalid_overload_count_as_success": false,
+      "auth_and_result_rejection_corpus": "three repeats; positive controls; received late reply, duplicate, wrong schema/worker/token, stale input, wrong session, bad auth, authority fields, cancellation/revocation after admission, busy, own worker crash and fresh inference recovery",
+      "faults_pooled_into_normal": false,
+      "workload": "existing applications and normal authoring activity preserved; no deliberate added CPU/GPU/AV load; no concurrent new ROS probe during normal cells",
+      "not_qualified": [
+        "actual F0/F1 path",
+        "production inference API",
+        "deployed privilege/key isolation",
+        "representative resource/load soak",
+        "model quality",
+        "Pi worker",
+        "physical safety"
+      ],
+      "source_sha256": {
+        "apps/turtle-duo-e2-lab/flow_w0.py": "dc9c7bd71cecbfd0ef72c88024f46ffd6aa2480ce05421cf11444e92c6ec0649",
+        "apps/turtle-duo-e2-lab/run_flow_w0.py": "6ca249f2941bee59c1cbbb8382c4d1240202e9205fda0fff652cf91d5d16333b",
+        "apps/turtle-duo-e2-lab/root_cause_probe.py": "c2ddf1da67e518f53605118f16f215ffe30b9755f1f75a6194add5850601f6aa",
+        "apps/turtle-duo-e2-lab/test_flow_w0.py": "d818fe7c5dbbdef86ccb43495323152a955aad27e323f75ae1a164aeea84bef7"
+      }
+    },
+    "normal_cells": [
+      {
+        "condition": "normal-1",
+        "scope": "F4 standalone native loopback W0 service fixture",
+        "revision": "e2-w0-native-v1",
+        "duration_s": 360,
+        "warmup_requests": 20,
+        "scheduled": 360,
+        "emitted": 360,
+        "useful": 360,
+        "useful_pct": 100.0,
+        "useful_result_latency_ms": {
+          "n": 360,
+          "p50": 4.418041,
+          "p95": 50.909875,
+          "p99": 139.227208,
+          "max": 216.2435
+        },
+        "all_terminal_latency_ms": {
+          "n": 360,
+          "p50": 4.820292,
+          "p95": 50.981708,
+          "p99": 139.327416,
+          "max": 216.321375
+        },
+        "outcomes": {
+          "OK": 360
+        },
+        "generator_misses": 0,
+        "max_wall_monotonic_difference_ms": 2.031375,
+        "service_target_pass": true,
+        "smoke_only": false,
+        "end_utc": "2026-12-28T23:46:16.048036+00:00",
+        "worker_exit": 0,
+        "worker_summary": {
+          "event": "worker_summary",
+          "counts": {
+            "OK": 380
+          },
+          "max_connections": 1,
+          "max_executing": 1,
+          "active_at_end": 0
+        }
+      },
+      {
+        "condition": "normal-2",
+        "scope": "F4 standalone native loopback W0 service fixture",
+        "revision": "e2-w0-native-v1",
+        "duration_s": 360,
+        "warmup_requests": 20,
+        "scheduled": 360,
+        "emitted": 360,
+        "useful": 360,
+        "useful_pct": 100.0,
+        "useful_result_latency_ms": {
+          "n": 360,
+          "p50": 3.460459,
+          "p95": 26.441792,
+          "p99": 68.240084,
+          "max": 76.901208
+        },
+        "all_terminal_latency_ms": {
+          "n": 360,
+          "p50": 3.637625,
+          "p95": 27.460542,
+          "p99": 68.609875,
+          "max": 77.066125
+        },
+        "outcomes": {
+          "OK": 360
+        },
+        "generator_misses": 0,
+        "max_wall_monotonic_difference_ms": 4.5015,
+        "service_target_pass": true,
+        "smoke_only": false,
+        "end_utc": "2026-12-28T23:52:41.476885+00:00",
+        "worker_exit": 0,
+        "worker_summary": {
+          "event": "worker_summary",
+          "counts": {
+            "OK": 380
+          },
+          "max_connections": 1,
+          "max_executing": 1,
+          "active_at_end": 0
+        }
+      },
+      {
+        "condition": "normal-3",
+        "scope": "F4 standalone native loopback W0 service fixture",
+        "revision": "e2-w0-native-v1",
+        "duration_s": 360,
+        "warmup_requests": 20,
+        "scheduled": 360,
+        "emitted": 360,
+        "useful": 360,
+        "useful_pct": 100.0,
+        "useful_result_latency_ms": {
+          "n": 360,
+          "p50": 7.146625,
+          "p95": 25.877083,
+          "p99": 83.997542,
+          "max": 169.939708
+        },
+        "all_terminal_latency_ms": {
+          "n": 360,
+          "p50": 7.426334,
+          "p95": 25.994458,
+          "p99": 84.069833,
+          "max": 170.936041
+        },
+        "outcomes": {
+          "OK": 360
+        },
+        "generator_misses": 0,
+        "max_wall_monotonic_difference_ms": 3.575333,
+        "service_target_pass": true,
+        "smoke_only": false,
+        "end_utc": "2026-12-28T23:59:06.914364+00:00",
+        "worker_exit": 0,
+        "worker_summary": {
+          "event": "worker_summary",
+          "counts": {
+            "OK": 380
+          },
+          "max_connections": 1,
+          "max_executing": 1,
+          "active_at_end": 0
+        }
+      }
+    ],
+    "normal_windows_complete": true,
+    "normal_service_targets_met": true,
+    "scheduled": 1080,
+    "useful": 1080,
+    "useful_pct": 100.0,
+    "useful_result_latency_ms": {
+      "n": 1080,
+      "p50": 4.784541,
+      "p95": 32.672542,
+      "p99": 83.997542,
+      "max": 216.2435
+    },
+    "conditional_success_interval": {
+      "low": 0.9964557004260808,
+      "high": 1.0,
+      "assumption": "descriptive 95% Wilson interval under independent Bernoulli trials; not a hard bound or burst model"
+    },
+    "fault_checks": [
+      {
+        "repeat": 1,
+        "case": "positive_control",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "wrong_schema",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "wrong_worker",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "bad_token",
+        "passed": true,
+        "terminal": "wrong_token",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "duplicate",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 2
+      },
+      {
+        "repeat": 1,
+        "case": "late",
+        "passed": true,
+        "terminal": "expired",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "stale_input",
+        "passed": true,
+        "terminal": "INVALID",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "wrong_session",
+        "passed": true,
+        "terminal": "context",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "authority_fields",
+        "passed": true,
+        "terminal": "POLICY_DENIED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "bad_authentication",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 1,
+        "case": "cancel_after_admission",
+        "passed": true,
+        "terminal": "cancelled",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "revoke_before_result",
+        "passed": true,
+        "terminal": "revoked",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "busy_without_queue",
+        "passed": true,
+        "terminal": "OVERLOADED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 1,
+        "case": "worker_crash",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 1,
+        "case": "fresh_inference_recovery",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "positive_control",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "wrong_schema",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "wrong_worker",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "bad_token",
+        "passed": true,
+        "terminal": "wrong_token",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "duplicate",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 2
+      },
+      {
+        "repeat": 2,
+        "case": "late",
+        "passed": true,
+        "terminal": "expired",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "stale_input",
+        "passed": true,
+        "terminal": "INVALID",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "wrong_session",
+        "passed": true,
+        "terminal": "context",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "authority_fields",
+        "passed": true,
+        "terminal": "POLICY_DENIED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "bad_authentication",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 2,
+        "case": "cancel_after_admission",
+        "passed": true,
+        "terminal": "cancelled",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "revoke_before_result",
+        "passed": true,
+        "terminal": "revoked",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "busy_without_queue",
+        "passed": true,
+        "terminal": "OVERLOADED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 2,
+        "case": "worker_crash",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 2,
+        "case": "fresh_inference_recovery",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "positive_control",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "wrong_schema",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "wrong_worker",
+        "passed": true,
+        "terminal": "schema_or_worker",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "bad_token",
+        "passed": true,
+        "terminal": "wrong_token",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "duplicate",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 2
+      },
+      {
+        "repeat": 3,
+        "case": "late",
+        "passed": true,
+        "terminal": "expired",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "stale_input",
+        "passed": true,
+        "terminal": "INVALID",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "wrong_session",
+        "passed": true,
+        "terminal": "context",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "authority_fields",
+        "passed": true,
+        "terminal": "POLICY_DENIED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "bad_authentication",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 3,
+        "case": "cancel_after_admission",
+        "passed": true,
+        "terminal": "cancelled",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "revoke_before_result",
+        "passed": true,
+        "terminal": "revoked",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "busy_without_queue",
+        "passed": true,
+        "terminal": "OVERLOADED",
+        "usable": false,
+        "received_replies": 1
+      },
+      {
+        "repeat": 3,
+        "case": "worker_crash",
+        "passed": true,
+        "terminal": "UNAVAILABLE",
+        "usable": false,
+        "received_replies": 0
+      },
+      {
+        "repeat": 3,
+        "case": "fresh_inference_recovery",
+        "passed": true,
+        "terminal": "OK",
+        "usable": true,
+        "received_replies": 1
+      }
+    ],
+    "fault_cases": 45,
+    "fault_passed": 45,
+    "production_or_model_qualified": false
+  },
+  "f6": {
+    "conditions": [
+      {
+        "condition": "f6-be1-regular-1",
+        "qos": "be1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 155,
+          "rtt_ms": {
+            "n": 155,
+            "p50": 18.900451,
+            "p95": 53.800015,
+            "p99": 97.137866,
+            "max": 104.070171
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.390643,
+            "p95": 0.867582,
+            "p99": 3.219856,
+            "max": 3.428032
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 49.946538,
+            "p95": 54.187856,
+            "p99": 57.169294,
+            "max": 62.026149
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 155,
+          "lost": 5,
+          "loss_pct": 3.125,
+          "uplink_lost_est": 5,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 140.867361,
+          "pi_arrival_gap_max_ms": 137.04839,
+          "rtt_ms": {
+            "min": 10.769533,
+            "p50": 18.900451,
+            "p95": 51.858506200000036,
+            "p99": 77.32856432000028,
+            "max": 104.070171,
+            "mean": 22.4523841483871,
+            "stdev": 13.33886656908806
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 1
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.946877,
+            "p99": 56.67711005999999,
+            "max": 62.026149
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            51.858506200000036,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            77.32856432000028,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            3.125,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            140.867361,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 5,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 155,
+          "p50": 49.982806,
+          "p95": 78.900719,
+          "p99": 136.699932,
+          "max": 137.04839
+        },
+        "receiver_samples_matched": 155,
+        "receiver_publish_ms": {
+          "n": 155,
+          "p50": 0.188386,
+          "p95": 0.216571,
+          "p99": 0.242458,
+          "max": 0.251755
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.027293,
+          "p95": 0.128422,
+          "p99": 1.797624,
+          "max": 2.281355
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.914474,
+          "p95": 5.220961,
+          "p99": 8.69671,
+          "max": 13.773657
+        }
+      },
+      {
+        "condition": "f6-be1-regular-2",
+        "qos": "be1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 152,
+          "rtt_ms": {
+            "n": 152,
+            "p50": 18.365455,
+            "p95": 46.190178,
+            "p99": 62.33729,
+            "max": 68.233622
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.341283,
+            "p95": 0.654484,
+            "p99": 8.087675,
+            "max": 9.528304
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 50.009825,
+            "p95": 53.499058,
+            "p99": 62.911259,
+            "max": 66.58729
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 152,
+          "lost": 8,
+          "loss_pct": 5.0,
+          "uplink_lost_est": 8,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 144.662725,
+          "pi_arrival_gap_max_ms": 142.412208,
+          "rtt_ms": {
+            "min": 9.903639,
+            "p50": 18.4659525,
+            "p95": 45.32717079999998,
+            "p99": 61.70861708000001,
+            "max": 68.233622,
+            "mean": 22.18862068421053,
+            "stdev": 10.532684843080741
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.009825,
+            "p99": 62.54913019999999,
+            "max": 66.58729
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            45.32717079999998,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            61.70861708000001,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            5.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            144.662725,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 8,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 152,
+          "p50": 50.147155,
+          "p95": 108.469101,
+          "p99": 139.471257,
+          "max": 142.412208
+        },
+        "receiver_samples_matched": 152,
+        "receiver_publish_ms": {
+          "n": 152,
+          "p50": 0.188349,
+          "p95": 0.216885,
+          "p99": 0.229959,
+          "max": 0.230071
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.01775,
+          "p95": 0.05554,
+          "p99": 0.273119,
+          "max": 1.148472
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.485206,
+          "p95": 3.829978,
+          "p99": 14.108728,
+          "max": 17.159197
+        }
+      },
+      {
+        "condition": "f6-be1-regular-3",
+        "qos": "be1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 150,
+          "rtt_ms": {
+            "n": 150,
+            "p50": 17.698533,
+            "p95": 54.5375,
+            "p99": 81.705003,
+            "max": 107.528721
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.337451,
+            "p95": 1.041688,
+            "p99": 2.378366,
+            "max": 2.735902
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 50.007747,
+            "p95": 52.679776,
+            "p99": 58.158542,
+            "max": 80.340988
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "be1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 150,
+          "lost": 10,
+          "loss_pct": 6.25,
+          "uplink_lost_est": 8,
+          "downlink_lost_est": 2,
+          "max_burst": 2,
+          "max_stall_ms": 161.603634,
+          "pi_arrival_gap_max_ms": 156.792379,
+          "rtt_ms": {
+            "min": 8.784496,
+            "p50": 17.72203,
+            "p95": 54.28331885000001,
+            "p99": 76.5400232499999,
+            "max": 107.528721,
+            "mean": 24.325878533333324,
+            "stdev": 15.355503904391906
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 1
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.014305,
+            "p99": 58.108421879999995,
+            "max": 80.340988
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            54.28331885000001,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            76.5400232499999,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            6.25,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            2,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            161.603634,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 8,
+        "peer_callback_observed_without_returned_echo": 2,
+        "receiver_callback_gap_ms": {
+          "n": 152,
+          "p50": 49.957992,
+          "p95": 114.085546,
+          "p99": 138.500329,
+          "max": 156.792379
+        },
+        "receiver_samples_matched": 152,
+        "receiver_publish_ms": {
+          "n": 152,
+          "p50": 0.1907,
+          "p95": 0.21994,
+          "p99": 0.233051,
+          "max": 0.236663
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.02,
+          "p95": 0.094415,
+          "p99": 0.555697,
+          "max": 0.742736
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.464776,
+          "p95": 3.047311,
+          "p99": 9.383554,
+          "max": 30.626146
+        }
+      },
+      {
+        "condition": "f6-r1-pairs-1",
+        "qos": "r1",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 80,
+          "rtt_ms": {
+            "n": 80,
+            "p50": 19.757359,
+            "p95": 76.256715,
+            "p99": 154.755723,
+            "max": 154.755723
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.107838,
+            "p95": 0.478064,
+            "p99": 6.721569,
+            "max": 10.286948
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 10.510833,
+            "p95": 100.699884,
+            "p99": 105.559098,
+            "max": 153.923725
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 80,
+          "lost": 80,
+          "loss_pct": 50.0,
+          "uplink_lost_est": 80,
+          "downlink_lost_est": 0,
+          "max_burst": 1,
+          "max_stall_ms": 235.242232,
+          "pi_arrival_gap_max_ms": 195.176839,
+          "rtt_ms": {
+            "min": 13.066413,
+            "p50": 19.8390905,
+            "p95": 77.77695889999993,
+            "p99": 128.18602271999978,
+            "max": 154.755723,
+            "mean": 31.167287150000003,
+            "stdev": 26.48761494017067
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 10.510833,
+            "p99": 105.27295326000001,
+            "max": 153.923725
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            77.77695889999993,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            128.18602271999978,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            50.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            235.242232,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 80,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 80,
+          "p50": 99.684023,
+          "p95": 144.051533,
+          "p99": 195.176839,
+          "max": 195.176839
+        },
+        "receiver_samples_matched": 80,
+        "receiver_publish_ms": {
+          "n": 80,
+          "p50": 0.192256,
+          "p95": 0.222774,
+          "p99": 0.245922,
+          "max": 0.245922
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.021793,
+          "p95": 0.074295,
+          "p99": 0.383727,
+          "max": 0.383727
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.714044,
+          "p95": 4.277805,
+          "p99": 54.369988,
+          "max": 54.537496
+        }
+      },
+      {
+        "condition": "f6-r1-pairs-2",
+        "qos": "r1",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 80,
+          "rtt_ms": {
+            "n": 80,
+            "p50": 19.609687,
+            "p95": 65.623388,
+            "p99": 116.18523,
+            "max": 116.18523
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.141287,
+            "p95": 1.436948,
+            "p99": 3.306757,
+            "max": 3.331713
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 9.393873,
+            "p95": 102.658889,
+            "p99": 108.590244,
+            "max": 120.948972
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 80,
+          "lost": 80,
+          "loss_pct": 50.0,
+          "uplink_lost_est": 78,
+          "downlink_lost_est": 2,
+          "max_burst": 1,
+          "max_stall_ms": 204.806734,
+          "pi_arrival_gap_max_ms": 194.454313,
+          "rtt_ms": {
+            "min": 10.869455,
+            "p50": 19.68636,
+            "p95": 67.5254304499999,
+            "p99": 110.44756111999996,
+            "max": 116.18523,
+            "mean": 28.034434824999995,
+            "stdev": 22.034089502855675
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 9.393873,
+            "p99": 107.52802619999997,
+            "max": 120.948972
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            67.5254304499999,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            110.44756111999996,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            50.0,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            204.806734,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 78,
+        "peer_callback_observed_without_returned_echo": 2,
+        "receiver_callback_gap_ms": {
+          "n": 82,
+          "p50": 99.485916,
+          "p95": 142.075825,
+          "p99": 194.454313,
+          "max": 194.454313
+        },
+        "receiver_samples_matched": 82,
+        "receiver_publish_ms": {
+          "n": 82,
+          "p50": 0.187553,
+          "p95": 0.217774,
+          "p99": 0.229478,
+          "max": 0.229478
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.023832,
+          "p95": 0.078163,
+          "p99": 6.538007,
+          "max": 6.538007
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.942471,
+          "p95": 8.074786,
+          "p99": 21.463977,
+          "max": 25.316674
+        }
+      },
+      {
+        "condition": "f6-r1-pairs-3",
+        "qos": "r1",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 83,
+          "rtt_ms": {
+            "n": 83,
+            "p50": 17.292462,
+            "p95": 93.260473,
+            "p99": 139.234229,
+            "max": 139.234229
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.141665,
+            "p95": 1.459359,
+            "p99": 3.106463,
+            "max": 7.420669
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 7.501292,
+            "p95": 100.926284,
+            "p99": 112.68989,
+            "max": 113.964548
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 83,
+          "lost": 77,
+          "loss_pct": 48.125,
+          "uplink_lost_est": 76,
+          "downlink_lost_est": 1,
+          "max_burst": 1,
+          "max_stall_ms": 227.316948,
+          "pi_arrival_gap_max_ms": 181.356807,
+          "rtt_ms": {
+            "min": 8.971106,
+            "p50": 17.292462,
+            "p95": 89.7767593000002,
+            "p99": 111.67339432000023,
+            "max": 139.234229,
+            "mean": 25.243427325301198,
+            "stdev": 23.460304251771
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 3
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 7.501292,
+            "p99": 108.41580503999991,
+            "max": 113.964548
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            89.7767593000002,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            111.67339432000023,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            48.125,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            227.316948,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 76,
+        "peer_callback_observed_without_returned_echo": 1,
+        "receiver_callback_gap_ms": {
+          "n": 84,
+          "p50": 99.28916,
+          "p95": 132.563834,
+          "p99": 181.356807,
+          "max": 181.356807
+        },
+        "receiver_samples_matched": 84,
+        "receiver_publish_ms": {
+          "n": 84,
+          "p50": 0.190052,
+          "p95": 0.212701,
+          "p99": 0.218349,
+          "max": 0.218349
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.021958,
+          "p95": 0.054916,
+          "p99": 0.185248,
+          "max": 0.185248
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.85593,
+          "p95": 5.917549,
+          "p99": 15.140836,
+          "max": 16.76306
+        }
+      },
+      {
+        "condition": "f6-r1-regular-1",
+        "qos": "r1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 153,
+          "rtt_ms": {
+            "n": 153,
+            "p50": 15.340635,
+            "p95": 49.842579,
+            "p99": 57.397358,
+            "max": 61.131398
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.146216,
+            "p95": 0.545859,
+            "p99": 1.957925,
+            "max": 2.029137
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 49.979006,
+            "p95": 60.734601,
+            "p99": 76.107839,
+            "max": 84.871419
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 153,
+          "lost": 7,
+          "loss_pct": 4.375,
+          "uplink_lost_est": 6,
+          "downlink_lost_est": 1,
+          "max_burst": 1,
+          "max_stall_ms": 144.728303,
+          "pi_arrival_gap_max_ms": 125.351768,
+          "rtt_ms": {
+            "min": 7.611023,
+            "p50": 15.340635,
+            "p95": 49.39000560000001,
+            "p99": 56.79350019999998,
+            "max": 61.131398,
+            "mean": 19.269630869281045,
+            "stdev": 10.981930362104494
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.980633,
+            "p99": 73.38468911999993,
+            "max": 84.871419
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            49.39000560000001,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            56.79350019999998,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.375,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            144.728303,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 6,
+        "peer_callback_observed_without_returned_echo": 1,
+        "receiver_callback_gap_ms": {
+          "n": 154,
+          "p50": 50.075304,
+          "p95": 92.633677,
+          "p99": 125.351768,
+          "max": 128.278683
+        },
+        "receiver_samples_matched": 154,
+        "receiver_publish_ms": {
+          "n": 154,
+          "p50": 0.187775,
+          "p95": 0.217774,
+          "p99": 0.237292,
+          "max": 0.247607
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.021043,
+          "p95": 0.10213,
+          "p99": 16.392432,
+          "max": 35.345403
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.477427,
+          "p95": 11.627893,
+          "p99": 26.457303,
+          "max": 36.486436
+        }
+      },
+      {
+        "condition": "f6-r1-regular-2",
+        "qos": "r1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 153,
+          "rtt_ms": {
+            "n": 153,
+            "p50": 19.056999,
+            "p95": 61.890608,
+            "p99": 106.979001,
+            "max": 110.425772
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.285242,
+            "p95": 3.614512,
+            "p99": 6.685212,
+            "max": 7.022212
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 49.984067,
+            "p95": 58.33462,
+            "p99": 74.646796,
+            "max": 77.552081
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 153,
+          "lost": 7,
+          "loss_pct": 4.375,
+          "uplink_lost_est": 5,
+          "downlink_lost_est": 2,
+          "max_burst": 1,
+          "max_stall_ms": 162.209953,
+          "pi_arrival_gap_max_ms": 137.032482,
+          "rtt_ms": {
+            "min": 8.328877,
+            "p50": 19.056999,
+            "p95": 60.90474080000001,
+            "p99": 106.32835827999999,
+            "max": 110.425772,
+            "mean": 25.72258979084968,
+            "stdev": 18.934189062675184
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 49.989328,
+            "p99": 69.04047539999988,
+            "max": 77.552081
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            60.90474080000001,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            106.32835827999999,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.375,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            162.209953,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 5,
+        "peer_callback_observed_without_returned_echo": 2,
+        "receiver_callback_gap_ms": {
+          "n": 155,
+          "p50": 50.345114,
+          "p95": 91.200849,
+          "p99": 107.710688,
+          "max": 137.032482
+        },
+        "receiver_samples_matched": 155,
+        "receiver_publish_ms": {
+          "n": 155,
+          "p50": 0.188941,
+          "p95": 0.218737,
+          "p99": 0.225978,
+          "max": 0.226996
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.019291,
+          "p95": 0.057207,
+          "p99": 0.246825,
+          "max": 0.295575
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.602651,
+          "p95": 9.897248,
+          "p99": 27.269953,
+          "max": 28.085632
+        }
+      },
+      {
+        "condition": "f6-r1-regular-3",
+        "qos": "r1",
+        "pattern": "regular",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 153,
+          "rtt_ms": {
+            "n": 153,
+            "p50": 19.140081,
+            "p95": 60.530625,
+            "p99": 105.875474,
+            "max": 125.06773
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.35837,
+            "p95": 1.388271,
+            "p99": 5.072919,
+            "max": 6.571105
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 50.017356,
+            "p95": 53.873462,
+            "p99": 63.764549,
+            "max": 68.40987
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r1",
+          "pattern": "regular",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 153,
+          "lost": 7,
+          "loss_pct": 4.375,
+          "uplink_lost_est": 4,
+          "downlink_lost_est": 3,
+          "max_burst": 1,
+          "max_stall_ms": 156.651522,
+          "pi_arrival_gap_max_ms": 103.825085,
+          "rtt_ms": {
+            "min": 8.921313,
+            "p50": 19.140081,
+            "p95": 56.37357000000004,
+            "p99": 105.63860204,
+            "max": 125.06773,
+            "mean": 23.930971980392155,
+            "stdev": 18.588097406562483
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 5
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 50.017356,
+            "p99": 60.31203867999993,
+            "max": 68.40987
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            56.37357000000004,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            105.63860204,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            4.375,
+            1.0,
+            false
+          ],
+          "max_burst": [
+            1,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            156.651522,
+            250.0,
+            true
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 4,
+        "peer_callback_observed_without_returned_echo": 3,
+        "receiver_callback_gap_ms": {
+          "n": 156,
+          "p50": 49.852882,
+          "p95": 92.933839,
+          "p99": 101.276276,
+          "max": 103.825085
+        },
+        "receiver_samples_matched": 156,
+        "receiver_publish_ms": {
+          "n": 156,
+          "p50": 0.18859,
+          "p95": 0.219755,
+          "p99": 0.235218,
+          "max": 0.240607
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.026583,
+          "p95": 0.070748,
+          "p99": 0.147456,
+          "max": 0.54845
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.900352,
+          "p95": 5.617023,
+          "p99": 14.310334,
+          "max": 21.935443
+        }
+      },
+      {
+        "condition": "f6-r10-pairs-1",
+        "qos": "r10",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 160,
+          "rtt_ms": {
+            "n": 160,
+            "p50": 15.726509,
+            "p95": 51.645616,
+            "p99": 110.972557,
+            "max": 111.011809
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.13034,
+            "p95": 0.787329,
+            "p99": 6.936378,
+            "max": 12.39439
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 12.579274,
+            "p95": 100.509142,
+            "p99": 101.861267,
+            "max": 102.620457
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 160,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 195.837897,
+          "pi_arrival_gap_max_ms": 187.358134,
+          "rtt_ms": {
+            "min": 9.860602,
+            "p50": 15.7786375,
+            "p95": 53.72878615000047,
+            "p99": 106.12906763999997,
+            "max": 111.011809,
+            "mean": 22.672817681250006,
+            "stdev": 20.245044206625145
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 4
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 12.579274,
+            "p99": 101.77380184,
+            "max": 102.620457
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            53.72878615000047,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            106.12906763999997,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            195.837897,
+            250.0,
+            true
+          ],
+          "pass": true
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 0,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 160,
+          "p50": 2.946433,
+          "p95": 121.378166,
+          "p99": 187.186026,
+          "max": 187.358134
+        },
+        "receiver_samples_matched": 160,
+        "receiver_publish_ms": {
+          "n": 160,
+          "p50": 0.18746,
+          "p95": 0.219219,
+          "p99": 0.230644,
+          "max": 0.665378
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.024001,
+          "p95": 0.044627,
+          "p99": 0.48769,
+          "max": 0.48769
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.811046,
+          "p95": 2.985293,
+          "p99": 9.914949,
+          "max": 12.997028
+        }
+      },
+      {
+        "condition": "f6-r10-pairs-2",
+        "qos": "r10",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 158,
+          "measured_echoes": 158,
+          "rtt_ms": {
+            "n": 158,
+            "p50": 20.092773,
+            "p95": 76.492745,
+            "p99": 94.131595,
+            "max": 94.930885
+          },
+          "publish_ms": {
+            "n": 158,
+            "p50": 0.096755,
+            "p95": 0.438022,
+            "p99": 5.849369,
+            "max": 6.360519
+          },
+          "source_gap_ms": {
+            "n": 158,
+            "p50": 6.004377,
+            "p95": 101.371048,
+            "p99": 107.057948,
+            "max": 263.55444
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 158,
+          "received": 158,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 269.523566,
+          "pi_arrival_gap_max_ms": 268.319393,
+          "rtt_ms": {
+            "min": 9.303831,
+            "p50": 20.1387145,
+            "p95": 73.51451670000002,
+            "p99": 94.0868044,
+            "max": 94.930885,
+            "mean": 24.726150943037972,
+            "stdev": 17.190477742194027
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 0
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 6.004377,
+            "p99": 105.45815288,
+            "max": 263.55444
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            73.51451670000002,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            94.0868044,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            269.523566,
+            250.0,
+            false
+          ],
+          "pass": false
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 0,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 158,
+          "p50": 3.256242,
+          "p95": 116.193733,
+          "p99": 175.430461,
+          "max": 268.319393
+        },
+        "receiver_samples_matched": 158,
+        "receiver_publish_ms": {
+          "n": 158,
+          "p50": 0.187904,
+          "p95": 0.223163,
+          "p99": 0.248644,
+          "max": 0.676434
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 158,
+          "p50": 0.020668,
+          "p95": 0.083837,
+          "p99": 0.126964,
+          "max": 0.126964
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 158,
+          "p50": 0.559975,
+          "p95": 5.46531,
+          "p99": 164.164952,
+          "max": 164.328293
+        }
+      },
+      {
+        "condition": "f6-r10-pairs-3",
+        "qos": "r10",
+        "pattern": "pairs",
+        "ping_exit": 0,
+        "echo_exit": 0,
+        "ping": {
+          "event": "summary",
+          "role": "ping",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 8.0,
+          "warmup_s": 2.0,
+          "observer_records_lost": 0,
+          "measured_sends": 160,
+          "measured_echoes": 160,
+          "rtt_ms": {
+            "n": 160,
+            "p50": 16.213931,
+            "p95": 83.427458,
+            "p99": 133.248042,
+            "max": 133.793288
+          },
+          "publish_ms": {
+            "n": 160,
+            "p50": 0.133499,
+            "p95": 1.054367,
+            "p99": 3.634889,
+            "max": 4.483928
+          },
+          "source_gap_ms": {
+            "n": 160,
+            "p50": 4.574345,
+            "p95": 101.80352,
+            "p99": 108.371199,
+            "max": 122.0923
+          },
+          "clean_context_shutdown": true
+        },
+        "echo": {
+          "event": "summary",
+          "role": "echo",
+          "qos": "r10",
+          "pattern": "pairs",
+          "measured_s": 15.0,
+          "warmup_s": 0.0,
+          "observer_records_lost": 0,
+          "measured_sends": 0,
+          "measured_echoes": 0,
+          "rtt_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "publish_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "source_gap_ms": {
+            "n": 0,
+            "p50": null,
+            "p95": null,
+            "p99": null,
+            "max": null
+          },
+          "clean_context_shutdown": true
+        },
+        "teardown_error": false,
+        "legacy_echo_characterization": {
+          "rate_hz": 20,
+          "sent": 160,
+          "received": 160,
+          "lost": 0,
+          "loss_pct": 0.0,
+          "uplink_lost_est": 0,
+          "downlink_lost_est": 0,
+          "max_burst": 0,
+          "max_stall_ms": 217.494894,
+          "pi_arrival_gap_max_ms": 166.122892,
+          "rtt_ms": {
+            "min": 8.75815,
+            "p50": 16.311466,
+            "p95": 83.46149270000001,
+            "p99": 106.83819059999985,
+            "max": 133.793288,
+            "mean": 25.748049168750004,
+            "stdev": 22.010040508977365
+          },
+          "late": {
+            "threshold_ms": 100.0,
+            "count": 2
+          },
+          "stale": {
+            "threshold_ms": 250.0,
+            "count": 0
+          },
+          "send_interval_ms": {
+            "target": 50.0,
+            "p50": 4.574345,
+            "p99": 106.72642803999997,
+            "max": 122.0923
+          }
+        },
+        "original_echo_target_verdict": {
+          "rtt_p95_ms": [
+            83.46149270000001,
+            100.0,
+            true
+          ],
+          "rtt_p99_ms": [
+            106.83819059999985,
+            250.0,
+            true
+          ],
+          "loss_pct": [
+            0.0,
+            1.0,
+            true
+          ],
+          "max_burst": [
+            0,
+            5,
+            true
+          ],
+          "max_stall_ms": [
+            217.494894,
+            250.0,
+            true
+          ],
+          "pass": true
+        },
+        "legacy_stale_counter_means": "echo RTT above 250 ms, not authenticated origin age",
+        "no_peer_callback_observed": 0,
+        "peer_callback_observed_without_returned_echo": 0,
+        "receiver_callback_gap_ms": {
+          "n": 160,
+          "p50": 4.439316,
+          "p95": 117.887983,
+          "p99": 158.252318,
+          "max": 166.122892
+        },
+        "receiver_samples_matched": 160,
+        "receiver_publish_ms": {
+          "n": 160,
+          "p50": 0.188737,
+          "p95": 0.219663,
+          "p99": 0.299069,
+          "max": 0.705229
+        },
+        "observed_due_bracket_width_ms": {
+          "n": 160,
+          "p50": 0.01975,
+          "p95": 0.081999,
+          "p99": 9.314426,
+          "max": 9.314426
+        },
+        "callback_minus_observed_due_lower_ms": {
+          "n": 160,
+          "p50": 0.724442,
+          "p95": 6.099138,
+          "p99": 22.843707,
+          "max": 23.961324
+        }
+      }
+    ],
+    "complete_clean_provenance_checks": true,
+    "internal_middleware_queue_observed": false,
+    "actual_motion_flow": false
+  },
+  "critical_flows": {
+    "F0": "NOT RUN: networked actual-profile adapter missing; reference guard preserved",
+    "F1": "NOT RUN: actual integrated Pi/edge and disconnected stub path missing",
+    "F2": "NOT RUN on actual deployment",
+    "F3": "NOT RUN on actual admitted dependency"
+  },
+  "F5": "NOT RUN: physical phone/AV/charging gates unchanged",
+  "limitations": [
+    "Native loopback W0 service fixture only, no trained model or real provider API.",
+    "Existing host applications/authoring retained; no idle or representative-load guarantee.",
+    "No F0/F1 simultaneous contention, deployed UID/graph/key isolation, resource/power qualification or physical cutoff.",
+    "F6 uses current owner-selected Pi Wi-Fi and a new instrumentation/executor fixture; not a retrospective rerun.",
+    "All historical E1/E2/RCA FAILs and exceptions remain unchanged."
+  ]
+}

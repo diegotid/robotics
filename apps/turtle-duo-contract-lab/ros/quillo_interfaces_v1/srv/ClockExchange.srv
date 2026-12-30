@@ -1,0 +1,9 @@
+uint8[16] pi_boot
+uint8[16] nonce
+uint64 t0_pi_ns
+---
+uint8[16] nonce
+uint8[16] edge_boot
+uint64 t0_pi_ns
+uint64 t1_edge_rx_ns
+uint64 t2_edge_tx_ns
