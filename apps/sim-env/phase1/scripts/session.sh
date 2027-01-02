@@ -7,11 +7,18 @@ pids=()
 cleanup() { for pid in "${pids[@]}"; do kill "$pid" 2>/dev/null || true; done; sleep 0.2; for pid in "${pids[@]}"; do kill -KILL "$pid" 2>/dev/null || true; done; wait || true; }
 trap cleanup EXIT INT TERM
 xacro /phase1/urdf/base.urdf.xacro support_radius:="${PHASE1_SUPPORT_RADIUS:-0.02}" > /results/base.urdf
+if [[ -n "${PHASE1_MOUNT_CONFIG:-}" ]]; then
+  python3 /phase1/scripts/mount_geometry.py /phase1/config/lidar-mount-study.json /results/base.urdf
+  cp /phase1/config/lidar-mount-study.json /results/mount-config.json
+fi
 check_urdf /results/base.urdf | tee /results/urdf-check.log
 gz sdf -p /results/base.urdf > /results/base.sdf
 python3 /phase1/scripts/validate_model.py
 [[ "$1" == model ]] && exit 0
 python3 /phase1/scripts/prepare_experiment.py
+if [[ -n "${PHASE1_MOUNT_CONFIG:-}" ]]; then
+  python3 /phase1/scripts/mount_scan_filter.py prepare
+fi
 world_name=corridor
 world_file=/results/corridor.sdf
 if [[ "${PHASE1_WORLD:-corridor}" == narrow ]]; then
@@ -25,12 +32,17 @@ gz sdf -k "$world_file" | tee /results/world-check.log
 gz sim -s -r --headless-rendering "$world_file" > /results/gazebo.log 2>&1 & pids+=("$!")
 if [[ "$1" == world ]]; then
   timeout 30 gz topic -e -t /world/$world_name/stats -n 2 > /results/world-stats.txt
-  timeout 30 gz topic -e -t /scan -n 1 > /results/world-scan.txt
+  scan_topic=/scan
+  [[ -n "${PHASE1_MOUNT_CONFIG:-}" ]] && scan_topic=/mount/raw_scan
+  timeout 30 gz topic -e -t "$scan_topic" -n 1 > /results/world-scan.txt
   echo 'PASS world server stats and lidar received'
   exit 0
 fi
 ZENOH_CONFIG_OVERRIDE='listen/endpoints=["tcp/127.0.0.1:7447"]' ros2 run rmw_zenoh_cpp rmw_zenohd > /results/router.log 2>&1 & pids+=("$!")
 ros2 run ros_gz_bridge parameter_bridge --ros-args -p config_file:=/results/bridge.yaml > /results/bridge.log 2>&1 & pids+=("$!")
+if [[ -n "${PHASE1_MOUNT_CONFIG:-}" ]]; then
+  python3 /phase1/scripts/mount_scan_filter.py record > /results/mount-filter.log 2>&1 & pids+=("$!")
+fi
 linked=$(python3 -c 'import json; print(int(json.load(open("/results/experiment.json"))["link"]))')
 rsp_remaps=()
 if [[ "$linked" == 1 ]]; then
