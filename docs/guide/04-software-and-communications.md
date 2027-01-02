@@ -20,11 +20,40 @@ The phones run iOS applications, not ROS nodes. They communicate with the existi
 
 ## Read the deployment diagram by responsibility
 
-Open the existing [deployment and trust-boundary diagram](../software/diagrams/deployment.md). Read it in three passes. First locate the independent traction circuit: it owns physical inhibit. Then locate ESP and Pi: they own local evidence, bounded execution and admission. Finally follow the phones, native edge processes, Linux ROS gateway and optional remote worker.
+Start with this simplified map. Read from the face towards the wheels: each device owns a different part of the job. Both Mac boxes run on the same local support computer; interaction and inference remain separate from the trusted caregiver service.
 
-The drawing describes the intended full system. E1 implements an accepted isolated reference subset; E2 implements a partial disconnected Pi/edge subset. It does not show a fully deployed production stack. In particular, phone cameras, inference workers, charging and authenticated production boundaries do not become implemented merely because their boxes are present.
+**This is the intended architecture, not a fully implemented or qualified robot.** Solid arrows show the baseline communication paths; dashed arrows show optional remote inference. Arrow style does not indicate implementation status.
 
-The diagram also separates ordinary data from authority. Camera information and an expression command can influence interaction without acquiring the right to move the robot. Raw images and audio should not pass through the small Pi merely to reach the edge. Small typed robot messages have different bandwidth and timing needs from media.
+```mermaid
+flowchart TB
+  phones["Two iPhones · iOS, no ROS 2<br/>Upper: eyes, audio, camera metadata<br/>Lower: mouth; optional camera"]
+  apps["Mac · native macOS<br/>Head bridge + interaction<br/>Local speech, vision, dialogue"]
+  gateway["Mac · caregiver authorization<br/>ROS 2 gateway in Linux VM"]
+  apps <-->|suggestions<br/>state / events| gateway
+  remote["Optional remote server / cloud<br/>Speech, vision or dialogue inference"]
+  pi["Raspberry Pi · ROS 2 Jazzy<br/>Motion gate + reactive controller<br/>Sensor relay + serial gateway<br/>Zenoh router"]
+  esp["ESP32-S3 · firmware, no ROS 2<br/>Wheel feedback + proximity + button<br/>Local control, checks and expiry"]
+  drive["Driver + wheels<br/>Independent physical OFF / ARM<br/>Bumper + watchdog inhibit"]
+
+  phones <-->|Wi-Fi · WebSocket<br/>cues, audio, metadata, health| apps
+  apps -.->|HTTPS · allowed task| remote
+  remote -.->|result only| apps
+  %% Invisible layout link only; remote has no authorization connection.
+  remote ~~~ gateway
+  gateway <-->|LAN · Zenoh<br/>goal + live permit / state + events| pi
+  pi <-->|Wired USB serial<br/>bounded command + lease / sensors + events| esp
+  esp ==>|gated output| drive
+```
+
+The **existing pieces** include phone expression/audio software, upper-camera metadata and the native head bridge. The lower camera, image streaming and full interaction/inference stack need new work. E1 has an accepted isolated motion-reference subset; E2 has a partial disconnected Pi/edge subset. These do not qualify the full deployment or its production authorization boundaries. B remains OPEN / NO-GO; physical timing C, integration D and actual ESP firmware/circuit qualification remain open.
+
+**Zenoh carries small ROS 2 messages** between the Mac's Linux environment and the Pi router; it does not grant permission. Native apps use a restricted local API to the gateway. Relevant sensor state and button events return through ESP → Pi → gateway to interaction. Phone audio and metadata go directly to the Mac bridge; raw media does not detour through Pi.
+
+The Mac's broker may use **optional** remote speech recognition/synthesis, vision or dialogue over authenticated HTTPS. Only allowed tasks and results cross that boundary. The intended baseline needs no cloud or internet. Optional phone inference and a resource-gated, initially parked Pi worker are further experiments, omitted here; ESP is not an inference worker.
+
+A movement suggestion still needs a fresh authenticated caregiver-authorized bounded goal and a continuing live local-edge permit. Pi checks admission, ESP checks local sensing and expiring commands, and independent hardware can inhibit drive without the network or inference. The thick output arrow still requires hardware enable. Lost required permission stops movement; reconnection never rearms it.
+
+Continue with the [technical deployment and trust-boundary diagram](../software/diagrams/deployment.md) for individual nodes, conditional charging and detailed boundaries. The following sections explain how messages remain usable along these paths.
 
 ## Three communication patterns
 
