@@ -405,3 +405,14 @@ non-consuming arrival/enqueue/overwrite hook in the existing original RMW
 subscription before separately registering any further trace. Postflight
 removed only this campaign's temporary resources; concurrent documentation
 changes were preserved. No commit, push or physical release follows.
+
+### R07 follow-up — native gateway proposal, 31 Dec 2026
+
+The [static native gateway / authenticated Pi ingress option](../software/turtle-duo-native-gateway-proposal.md)
+is **PROPOSED / NOT APPROVED**; the current architecture is not replaced.
+Hook instrumentation is paused and preserved. TLS identities/provisioning,
+bounded transport, exact typed adaptation, credential custody and actual
+lease continuity remain pending review/validation; any contract-preservation
+failure blocks the variant. Owner decision is required before implementation
+or measurements. B stays OPEN / NO-GO; F3 remains unqualified; E1/A and C/D
+are unchanged. No activation or availability claim follows.

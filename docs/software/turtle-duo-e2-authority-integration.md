@@ -1756,3 +1756,11 @@ These are file-preservation checks, not new runtime measurements or an aggregate
 Concurrent simulation/documentation changes remain outside this edit. No
 private artifact path or private-source link is added. No activation,
 purchase, physical activity, commit or push is authorized by this section.
+
+## 31 December 2026 — Native gateway review option
+
+The [native authorization gateway and authenticated Pi ingress proposal](turtle-duo-native-gateway-proposal.md)
+is **PROPOSED / NOT APPROVED**, based on static review only. The hook branch is
+paused with its code/evidence preserved. Dependencies, trust integration and
+typed adaptation remain pending; no replacement architecture is selected or
+implemented. B remains OPEN / NO-GO, F3 unqualified, E1/A and C/D unchanged.
