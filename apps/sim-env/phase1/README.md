@@ -19,7 +19,7 @@ mapping and navigation modes. Link replay remains outside the completed work.
 
 ## Model assumptions
 
-[`custom-base.md`](../../../docs/platform/custom-base.md) specifies target ranges,
+[`custom-base.md`](../../../docs/platform/historical/custom-base.md) specifies target ranges,
 not measured component masses or exact geometry. This model chooses:
 
 | Item | Simulation value |

@@ -87,7 +87,7 @@ Suggested matrix, 5 minutes each after a 5 s warm-up:
 | --- | --- | --- | --- |
 | A | `reliable` | 32 B (header only) | Nav2's default for `/cmd_vel` |
 | B | `best_effort` | 32 B | Does dropping instead of waiting help the tail? |
-| C | `reliable` | `--payload-bytes 1500` | Size of a lidar scan, flow ⑧ in [`compute-topology.md`](../../docs/platform/compute-topology.md) |
+| C | `reliable` | `--payload-bytes 1500` | Size of a lidar scan, flow ⑧ in [`compute-topology.md`](../../docs/platform/historical/compute-topology.md) |
 | D | `reliable` | 32 B, **while** the Mac streams something heavy (a video call) | Contention on the same Wi-Fi |
 | E | `reliable` | 32 B, 1 hour, `--duration 3600` | Soak: slow degradation, router restarts, power-save effects |
 

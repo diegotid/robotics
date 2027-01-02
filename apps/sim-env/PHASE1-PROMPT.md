@@ -13,7 +13,7 @@ The sections below retain their original scope, assumptions, instructions and re
 Paste this into a coding agent that has a shell on the Mac, opened in the root of this repo. The environment spike is finished; this starts the real phase 1 work.
 
 ```text
-Read README.md, docs/platform/phases.md (Phase 1), docs/platform/custom-base.md and
+Read README.md, docs/platform/historical/phases.md (Phase 1), docs/platform/historical/custom-base.md and
 apps/sim-env/README.md first. The environment spike is done and committed: Gazebo Harmonic
 (gz-sim 8.15.0) runs headless in the arm64 container robotics/sim-env:jazzy under Colima, with
 software-rendered gpu_lidar (approach A), Nav2 and SLAM Toolbox installed, and link_replay.py
