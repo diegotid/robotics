@@ -417,6 +417,19 @@ failure blocks the variant. Owner decision is required before implementation
 or measurements. B stays OPEN / NO-GO; F3 remains unqualified; E1/A and C/D
 are unchanged. No activation or availability claim follows.
 
+### R09 follow-up — temporary bench instrument access, 31 Dec 2026
+
+Temporary access to an oscilloscope, bench supply and multimeter has been
+reported; instrument specifications, accessories, condition, qualified
+assistance and the available measurement window still need confirmation.
+Prioritize Phase 0 inventory and passive checks, Phase 1 bench-fixture and
+circuit/quote preparation, and separately authorized disconnected diagnostics
+with no actuator path. A qualified instrument loan is not a circuit release,
+E9/C/D acceptance, or a permanent cost saving; reserve later access for
+integrated qualification and retests. Actual procurement remains blocked until
+technical and complete delivered-cost gates pass and the owner authorizes it.
+Do not advance physical traction tests to meet an instrument-return deadline.
+
 ### R07 follow-up — native prototype stop compatibility blocker, 31 Dec 2026
 
 The separately authorized disconnected native gateway/ingress prototype has
@@ -435,3 +448,15 @@ transport/memory, integrated fault-closure and service/secret-isolation evidence
 before any later Pi confirmation/preflight and measurement registration. Do not
 choose a replacement QoS or infer authorization to amend either baseline from
 this blocker. B remains OPEN / NO-GO; F3 unqualified; E1/A and C/D unchanged.
+
+### R09 follow-up — bench supply qualification, 1 Jan 2027
+
+The reported oscilloscope and multimeter are candidate bench instruments;
+functional checks, probe compensation and meter protection remain pending.
+The available mains-connected supply is an exposed non-qualified assembly:
+output, isolation, current limiting and protection are not established. Do
+not energize or connect it to any test equipment or project circuit. A
+qualified current-limited bench supply and competent assistance remain
+required for applicable powered circuit tests. Instrument-only reference
+checks and unpowered component checks may be planned independently; no
+procurement, electrical release or gate acceptance follows.
