@@ -416,3 +416,22 @@ lease continuity remain pending review/validation; any contract-preservation
 failure blocks the variant. Owner decision is required before implementation
 or measurements. B stays OPEN / NO-GO; F3 remains unqualified; E1/A and C/D
 are unchanged. No activation or availability claim follows.
+
+### R07 follow-up — native prototype stop compatibility blocker, 31 Dec 2026
+
+The separately authorized disconnected native gateway/ingress prototype has
+[isolated endpoint results and an independent aggregate](../software/turtle-duo-e2-authority-integration.md#31-december-2026--authorized-native-prototype-isolated-checks-and-blocked-ab).
+Its functional checks do not complete the mandatory isolation gate. The
+canonical `motion/stop_request` contract requires reliable depth 4 with 250 ms
+lifespan; frozen v10 uses reliable depth 8 without lifespan. Neither endpoint
+requirement nor v10 was changed. A canonical-to-canonical synthetic test cannot
+resolve that mismatch, and live activation is guarded. All six conditional A/B
+positions remain NOT RUN; no Pi contact/preflight or continuity claim exists.
+
+**Owner decision requested:** review how to reconcile the frozen comparison
+fixture with the canonical stop contract in a separately scoped change, without
+weakening the requirement or silently editing historical v10. Complete remaining
+transport/memory, integrated fault-closure and service/secret-isolation evidence
+before any later Pi confirmation/preflight and measurement registration. Do not
+choose a replacement QoS or infer authorization to amend either baseline from
+this blocker. B remains OPEN / NO-GO; F3 unqualified; E1/A and C/D unchanged.

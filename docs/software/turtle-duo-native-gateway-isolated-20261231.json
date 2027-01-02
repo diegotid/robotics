@@ -1,0 +1,417 @@
+{
+  "schema_version": 1,
+  "campaign": "E2 native gateway isolated prototype",
+  "date": "2026-12-31",
+  "created_utc": "2026-12-31T00:30:56.353131+00:00",
+  "scope": "Synthetic disconnected endpoint prototype; no live Pi activation or A/B measurement",
+  "gate_B": "OPEN / NO-GO",
+  "F3": "UNQUALIFIED / NOT RUN",
+  "E1_A": "UNCHANGED / accepted isolated reference scope",
+  "C_D": "UNCHANGED / OPEN",
+  "full_acceptance": false,
+  "physical": false,
+  "phases": {
+    "implementation": "ADDITIVE PROTOTYPE; live activation guarded",
+    "isolated_functional_checks": "PASS within listed finite scopes",
+    "isolated_gate": "BLOCKED",
+    "preflight": "NOT RUN / NOT ELIGIBLE",
+    "ab": "NOT RUN / BLOCKED"
+  },
+  "authorization": {
+    "single_agent": true,
+    "synthetic_ephemeral_credentials_only": true,
+    "network_scope": "native loopback and existing image with network none",
+    "purchases": 0,
+    "system_trust_changes": 0,
+    "production_provisioning": false,
+    "physical_devices": false,
+    "real_motion": false,
+    "commit": false,
+    "push": false
+  },
+  "registration": {
+    "required_check_groups": 11,
+    "check_registration_sha256": "2348b51d483e45f55cf5d7ddc958bb64d68c3e66552fd420f762344f3f5b53cc",
+    "ab_measurement_manifest_created": false,
+    "ab_candidate_order": [
+      {
+        "position": 1,
+        "pair": 1,
+        "method": "stop_service",
+        "variant": "A",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      },
+      {
+        "position": 2,
+        "pair": 1,
+        "method": "stop_service",
+        "variant": "B",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      },
+      {
+        "position": 3,
+        "pair": 2,
+        "method": "stop_topic",
+        "variant": "B",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      },
+      {
+        "position": 4,
+        "pair": 2,
+        "method": "stop_topic",
+        "variant": "A",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      },
+      {
+        "position": 5,
+        "pair": 3,
+        "method": "cancel",
+        "variant": "A",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      },
+      {
+        "position": 6,
+        "pair": 3,
+        "method": "cancel",
+        "variant": "B",
+        "status": "NOT RUN / BLOCKED",
+        "measurement_registration": false,
+        "reason": "Mandatory isolation/contract gate not passed"
+      }
+    ],
+    "offer_s": 2,
+    "post_stop_observation_s_min": 1.5,
+    "positive_control_ms_min": 250,
+    "repeat_cases": false
+  },
+  "implementation": {
+    "source_sha256": {
+      "apps/turtle-duo-e2-lab/native_gateway/README.md": "91b498bd6954cee9fc4f857b4e85da5a172c5bda3ed53f24424178beadf1c70c",
+      "apps/turtle-duo-e2-lab/native_gateway/__init__.py": "27576d917f6aa38a11ce4a0ff4be611c4148673ab053f369b9f87b2c43d2edcb",
+      "apps/turtle-duo-e2-lab/native_gateway/__main__.py": "014d3cf099f94b25591e25a01638581255e6338119ef1e353cc0d4d1acd74d5d",
+      "apps/turtle-duo-e2-lab/native_gateway/bench.py": "2c1b7431a9583fea3d35f89e0d8250b93b351989db32d5801850e4cbab84321f",
+      "apps/turtle-duo-e2-lab/native_gateway/endpoints.py": "1dfcb54629df5a6d8ee8b692b3532f32282fe86993c362d330c17d91f33acbf4",
+      "apps/turtle-duo-e2-lab/native_gateway/evaluate.py": "1a12a519b6bdf879a4ef80461d842a24688e2bf96a374b25b1e67c45633b950b",
+      "apps/turtle-duo-e2-lab/native_gateway/gateway.py": "2af80b60bffd5169b38e8b7b0ba1d73a2e4d25fdcbac0d88c2941877e6d504c0",
+      "apps/turtle-duo-e2-lab/native_gateway/ingress.py": "6e919db0cf5d5c10359e625063cfc1de147b124b5ba9a71ccfc8a97b93be9d15",
+      "apps/turtle-duo-e2-lab/native_gateway/portable.py": "c36137c3cfe69aee82ed4a384469a99f7cc21aa8a76836cbe80298d4ff5e630e",
+      "apps/turtle-duo-e2-lab/native_gateway/run_checks.py": "9d6d4c162eff417342afb6484fbcd8eb6037584ca3a8250687a3bb151af798bb",
+      "apps/turtle-duo-e2-lab/native_gateway/run_isolated.sh": "6d2b5ca70ec02cce83bfc0192d38ad8345879308d0b0abf8eb754c08a09d4d28",
+      "apps/turtle-duo-e2-lab/native_gateway/test_isolated.py": "186c15ccf1bea54c36258621f5084dd90fa44284e11ca747850b48cc422f0d47",
+      "apps/turtle-duo-e2-lab/native_gateway/test_ros.py": "1ed8e17b9f2fffede57ffad5e0c05167bf7be24847a43c4f5eb6a0431593b906",
+      "apps/turtle-duo-e2-lab/native_gateway/transport.py": "78caed987ee6570b80a77940dfee56ca8b068565bbaecb930fe8296dcca39b66",
+      "apps/turtle-duo-e2-lab/native_gateway/typed.py": "7665a81a6ec1ef1458cf5242f2e0ff5747cb83294f8886f1172678e9a56ba07b"
+    },
+    "reused_sources": {
+      "apps/turtle-duo-contract-lab/lab/contracts.py": "97ee51746d0c39ba8be40dbbce9f909bd1c6874fcd533e55ce6d8701f992db60",
+      "apps/turtle-duo-contract-lab/lab/security.py": "e52dd9f04c374b783d200da0a280a0b1634512432e2b8b8abad1dfbf8e0c5ffa",
+      "apps/turtle-duo-contract-lab/ros_roundtrip.py": "8a54ade5dc6ab925c2c38bfcf739000436c34188a3588256a5983c171e515f07",
+      "apps/turtle-duo-e2-lab/flow_authority.py": "0ee89bdd643097f1d5ad4ae58c8cdbff4b4ac6386fd22d7d54c1a594b0253f03",
+      "apps/turtle-duo-e2-lab/authority_campaign.py": "ce164fac3c1aeb5e87d2b0c5f340389e18f7a6c246079552ade19b884326cf1b",
+      "apps/turtle-duo-e2-lab/summarize_flow_authority.py": "938f764179beb8d62adafa7f08cbf4354c2ed98536f911b0714ed22e3fb0b46b"
+    },
+    "original_interface_source_sha256": {
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/CMakeLists.txt": "c18dd7a3c68dd12d118b3386dcf927fb3643fcc3cf9904705ae58f76e4982c67",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/action/ExecutePrimitive.action": "f5149a3a51710e6f03cc58268b071f7679318c36aa7ac0ce3efb69e0b71430bc",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/ButtonEvent.msg": "3d4878d37035621926025134370bb788696d941bb95fcf88304a396c69729ee4",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/Grant.msg": "92daf2f6e3c31f725f33382562821ee555b67c6fdaa9d4f56962a667c0fd1d5c",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/MotionContext.msg": "350c0c92ae42ed72b044e8de810deea65c3448ab917eed240099b31c9186eb6c",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/MotionPermit.msg": "bc6485045866d4e4340f643ba2f79c27dbbc6d9ca2e7532eab303cf44d80495c",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/MotionProposal.msg": "c91bd051fcb47a77602f1e127109a6705da66ebaa15f340c5bddd746951ab8b6",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/MotionStatus.msg": "26af2974608f7017b2aa652de01a3d967ce873bc342086d46c56557092d5252b",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/Primitive.msg": "8db4eb2aa891d1d863554df527d820334410fd2e5264ef4eb538389da531c736",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/RangeReading.msg": "dc5cdce60f39572f48ac1a1470cf81ca5244417955ce945548cd2296b1547947",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/RangeSet.msg": "d86bb5960144785ce86f2cfc2e5f36f7708e8c336894c3c145bddeb19791cfbe",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/Reason.msg": "941a9943a01ad8f3f9b7b4c2300fbf7bc80b1c3b517c283af61b5e6b62fb7aea",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/SafetyEvent.msg": "789f0116f1fa81a11dd320c8e1aaea3a48dd21049054d1dea07d35b3bed74732",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/SafetyMode.msg": "1448333c4c21a8095f057a7a9525381d093652517ec23f1d3ac9aed35ad582f4",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/SafetyState.msg": "a8647ec0e05d5e749d6c47b66ba48ecba37d5c3173f57a6f6626d47ebe472122",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/SampleMeta.msg": "b3f982890bdf37108cef1155f74955d538d58fc271d7397f702c95ec0e49e93b",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/StopRequest.msg": "fe4687e1f2054b660947b6990b80cee36e9bfd373eb76a2e6e848c81ebf0d118",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/TimedEnvelope.msg": "4417b61223b109ecd15de9c35e9ea1c6541793f421a80e671d24fc2357ef4d27",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/msg/WheelFeedback.msg": "f51888fcac06823d3e29ea912ab998f0e30dc541f423371e97a4569500f8f855",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/package.xml": "627a5850788d77b04649ac1056a91f3b5d37b685a6392815a949a2067d40e5d1",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/AuthenticatedClockExchange.srv": "8bd0d66106a75a2c19709ca15a62f022e7fcb30b5caf625cb6349c1cd29b1708",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/ClockExchange.srv": "d66e48d6ed9ee47a6a24c56a6b01a16ebea9f67c5679ad56b77cfee42b69c9ae",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/GetCapabilities.srv": "2aa065538374bc187d259f074396af07743a023f3cdc2dd568fc4902a579e6b8",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/GetMotionState.srv": "8e7c636bdc647453502e68588374f349663b94a8d5b81d5634867682a355efbc",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/PairSession.srv": "3341bf91b5fd23e8a9cb6a36139329abd048d25f5cddfa12d8600bef93ccc7ea",
+      "apps/turtle-duo-contract-lab/ros/quillo_interfaces_v1/srv/RequestStop.srv": "0604735e98d6a74b29598081189c089469f2442fc2dbe7472824e35781a0dd08"
+    },
+    "portable_imports_only_on_native": true,
+    "original_mac_encoding": true,
+    "float32_normalized_before_signing": true,
+    "post_adaptation_canonical_equality": true,
+    "ingress_signer_or_credential_object": false,
+    "mac_signer_separate_from_inference": true
+  },
+  "environments": {
+    "native": {
+      "python": "3.9.6",
+      "tls": "LibreSSL 2.8.3",
+      "tls13_available": false
+    },
+    "linux": {
+      "python": "3.12.3",
+      "tls": "OpenSSL 3.0.13",
+      "image": "sha256:2102f8aa1587be1d181a2c841e583be1d1b7126c16bb81b2fb623a1a56f3b117",
+      "rmw_zenoh_cpp": "0.2.13-1noble.20261105.104459",
+      "rosidl_default_generators": "1.6.1-1noble.20261105.110342",
+      "network": "none / loopback only",
+      "ports_published": 0,
+      "devices_passed": 0,
+      "control_sockets_mounted": 0
+    },
+    "tls_profile": {
+      "version": "TLSv1.2",
+      "ca_required": true,
+      "exact_der_peer_role_pin": true,
+      "alpn": "quillo-e2-native/1",
+      "compression": false,
+      "production_qualified": false
+    }
+  },
+  "limits": {
+    "active_connections": 1,
+    "listener_backlog": 1,
+    "simultaneous_handshakes": 1,
+    "frame_bytes": 16384,
+    "outbound_retained_frames": 8,
+    "ordinary_outbound_slots": 7,
+    "retained_outbound_encoded_bytes": 131072,
+    "partial_input_frame_bytes": 16384,
+    "parser_reads_per_pump": 8,
+    "pair_clock_combined_outstanding": 1,
+    "goal_lifetime_count": 1,
+    "ros_work_count": 8,
+    "pending_and_completed_rpc_count": 8,
+    "notification_count": 8,
+    "request_id_budget": 1024,
+    "observer_records": 2000,
+    "connect_handshake_ms": 500,
+    "frame_assembly_write_ms": 100,
+    "rpc_ms": 500,
+    "signed_admission_ms_max": 5000,
+    "permits_hz": 20,
+    "permit_origin_ttl_ms": 250,
+    "original_valid_silence_ms": 150,
+    "native_responder_freshness_ms": 1000,
+    "socket_buffer_request_bytes": 8192,
+    "container_memory_mib": 1536,
+    "container_pids": 128,
+    "total_native_tls_kernel_heap_memory_qualified": false
+  },
+  "checks": {
+    "native": {
+      "applicable_suite": 11,
+      "passed": 11,
+      "checks": [
+        "tls_valid_and_rejected_identities",
+        "strict_fields_widths_float32_utf8",
+        "frames_binding_sequence_duplicates",
+        "queue_write_incomplete_frame_rpc_deadlines",
+        "real_tls_pair_clock_canonical_bytes_pacing_disconnect",
+        "single_exact_action_terminal",
+        "static_no_device_signer_or_arm_api",
+        "immutable_queue_priority_partial_writes",
+        "work_bounds_and_typed_role_rejection",
+        "native_clock_expiry_and_private_configuration",
+        "incomplete_ab_evidence_cannot_pass"
+      ],
+      "affected_utf8_followup_passed": 1
+    },
+    "linux": {
+      "applicable_portable_suite_passed": 11,
+      "generated_ros_and_graph_suite_passed": 4,
+      "generated_endpoint_shapes": 16,
+      "affected_utf8_and_cdr_followup_passed": 2,
+      "internal_graphs": [
+        {
+          "check": "internal_graph",
+          "method": "stop",
+          "paired": true,
+          "clock_rpc_ns": 1901427,
+          "terminal_count": 1,
+          "permits": 1,
+          "stop_contract_conflict": "canonical motion/stop_request R4/L250 versus frozen v10 R8/no lifespan",
+          "continuity_claim": false
+        },
+        {
+          "check": "internal_graph",
+          "method": "stop_topic",
+          "paired": true,
+          "clock_rpc_ns": 3925604,
+          "terminal_count": 1,
+          "permits": 1,
+          "stop_contract_conflict": "canonical motion/stop_request R4/L250 versus frozen v10 R8/no lifespan",
+          "continuity_claim": false
+        },
+        {
+          "check": "internal_graph",
+          "method": "cancel",
+          "paired": true,
+          "clock_rpc_ns": 3860186,
+          "terminal_count": 1,
+          "permits": 1,
+          "stop_contract_conflict": "canonical motion/stop_request R4/L250 versus frozen v10 R8/no lifespan",
+          "continuity_claim": false
+        }
+      ]
+    },
+    "corrected_aggregate": {
+      "unchanged_regressions_passed": 5,
+      "analysis_revision": "analysis-v11",
+      "source_matches_recorded_revision": true,
+      "early_cutoff_false_pass_regression": true,
+      "historical_aggregates_rewritten": false,
+      "affected_malformed_evidence_followup_passed": 1
+    }
+  },
+  "attempts": [
+    {
+      "stage": "native_initial",
+      "tests": 7,
+      "passed": 5,
+      "errors": 2,
+      "reason": "sandbox denied loopback bind; retained ResourceWarning from failed listener setup"
+    },
+    {
+      "stage": "native_tls_followup",
+      "tests": 2,
+      "passed": 1,
+      "failed": 1,
+      "reason": "EOF closure assertion sampled before asynchronous disconnect; fixed finite polling, not transport retry"
+    },
+    {
+      "stage": "native_tls_closure_affected",
+      "tests": 1,
+      "passed": 1
+    },
+    {
+      "stage": "linux_initial_setup",
+      "tests": 0,
+      "exit": 1,
+      "reason": "ROS setup script incompatible with nounset; fixed launcher only"
+    },
+    {
+      "stage": "linux_first_functional",
+      "tests": 16,
+      "passed": 16
+    },
+    {
+      "stage": "native_final_functional",
+      "tests": 11,
+      "passed": 11
+    },
+    {
+      "stage": "linux_affected_final",
+      "tests": 15,
+      "passed": 15,
+      "reason": "transport immutability, bounds and native lifecycle changes"
+    },
+    {
+      "stage": "native_utf8_affected",
+      "tests": 1,
+      "passed": 1
+    },
+    {
+      "stage": "linux_utf8_cdr_affected",
+      "tests": 2,
+      "passed": 2
+    },
+    {
+      "stage": "evaluator_malformed_affected",
+      "tests": 1,
+      "passed": 1,
+      "reason": "Validate malformed/null/negative evidence as INCOMPLETE; require complete accepted-command joins"
+    }
+  ],
+  "compatibility": {
+    "permit": "MATCHES frozen E2 profile: BE1 volatile D100/L250 liveliness150",
+    "pair_clock_services": "MATCHES reliable volatile depth8; original fields and proxy interval",
+    "query_capability_stop_services": "MATCHES reliable volatile depth8",
+    "action": "MATCHES frozen E2 services depth8 and feedback permit profile; original action UUID",
+    "stop_topic": {
+      "status": "BLOCKED",
+      "canonical": "reliable depth4 lifespan250ms",
+      "frozen_v10": "reliable depth8 no lifespan",
+      "isolated_fixture": "canonical publisher and canonical synthetic reader only",
+      "v10_or_requirement_modified": false
+    }
+  },
+  "preflight": {
+    "status": "NOT RUN",
+    "current_owner_compute_only_pi_confirmation": null,
+    "pi_contacted": false,
+    "pi_builds_routes_router_resources_boot_read": false,
+    "reason": "Mandatory isolation/contract gate blocked; no stale physical confirmation reused"
+  },
+  "comparison": {
+    "planned_positions": 6,
+    "registered_measurement_cases": 0,
+    "attempted": 0,
+    "setup": 0,
+    "admitted": 0,
+    "positive": 0,
+    "completed": 0,
+    "failed": 0,
+    "incomplete_executed": 0,
+    "blocked_not_run": 6,
+    "accepted_commands": null,
+    "accepted_leases": null,
+    "useful_continuity": null,
+    "continuity_improvement_supported": false,
+    "attribution": "No A/B evidence; placement, native clock/pair, transport/security, serialization/adaptation and executor load would all change; no exclusive Colima attribution"
+  },
+  "preservation": {
+    "protected_checkpoint_files": 113,
+    "unchanged_at_pre_document_check": 112,
+    "concurrent_review_change_preserved": true,
+    "e1_and_hook_files_unchanged": true,
+    "original_json_aggregates_byte_identical": true,
+    "frozen_runtime_code_matches_v10": true,
+    "current_aggregate_matches_corrected_analysis": true,
+    "old_runtime_manifest_analysis_entries_superseded_only_by_recorded_analysis_v11": true,
+    "raw_historical_captures_not_rehashed_or_modified": true,
+    "new_capture_manifest_sha256": "4f42de19fc978a1c265e510413e91ce27bb4575bf3b5428b2e2836862b88ed13",
+    "protected_non_document_files_final_unchanged": 111,
+    "integration_prefix_byte_identical": true,
+    "review_preappend_prefix_byte_identical": true
+  },
+  "cleanup": {
+    "ephemeral_native_material_trees_remaining": 0,
+    "containers_use_auto_remove": true,
+    "all_owned_container_clients_exited": true,
+    "image_unchanged": true,
+    "temporary_internal_router_lifetime": "owned container trap and auto-remove",
+    "existing_router_or_vm_restarted": false,
+    "pi_changes": false,
+    "raw_captures_retained_privately": true,
+    "existing_image_containers_after_tests": 0
+  },
+  "blockers": [
+    "Canonical stop R4/L250 conflicts with frozen v10 reader R8/no lifespan; no change authorized in this task.",
+    "Total native Python/ROS/TLS/kernel memory and scheduling are not qualified by application encoded-payload/count caps.",
+    "Actual cross-OS native-to-Pi transport and full original v10 gate/downstream lifecycle/late-ROS/suspension evidence are absent.",
+    "Service UID/graph ACL/secret-reader isolation and denied-process access are not established by code separation under one bench UID."
+  ],
+  "limitations": [
+    "Endpoint graphs are synthetic adapters, not useful v10 command/lease continuity or physical timing.",
+    "Native and Linux TLS checks ran independently; no cross-OS timing or Wi-Fi result is claimed.",
+    "Faulted/partial/blocked socket schedules are deterministic application tests, not measured TLS/kernel pressure qualification.",
+    "Early native smoke attempts predate the complete prototype source freeze; all captures remain, not reproducible frozen A/B cases.",
+    "Final UTF-8 follow-ups cover changed conversion branches; earlier unaffected functional checks are retained rather than repeated.",
+    "No three five-minute windows, mixed workload, resource soak, production recovery, F3, C or D qualification."
+  ],
+  "next_minimum": "Owner review of stop contract versus frozen fixture, then explicitly scoped completion of isolation blockers; only after those pass request current Pi isolation confirmation and read-only preflight, then register six cases."
+}

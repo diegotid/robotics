@@ -1764,3 +1764,160 @@ is **PROPOSED / NOT APPROVED**, based on static review only. The hook branch is
 paused with its code/evidence preserved. Dependencies, trust integration and
 typed adaptation remain pending; no replacement architecture is selected or
 implemented. B remains OPEN / NO-GO, F3 unqualified, E1/A and C/D unchanged.
+
+## 31 December 2026 — Authorized native prototype, isolated checks and blocked A/B
+
+**Additive disconnected prototype implemented; isolated functional checks pass
+within the scopes below, but the mandatory isolation/compatibility gate is
+BLOCKED. No live Pi preflight or A/B case was run.** The owner separately
+authorized this prototype, temporary synthetic credentials and exactly three
+conditional A/B pairs. This later authorization does not change the earlier
+proposal's historical status, select a replacement architecture or reopen the
+paused hook branch. B remains **OPEN / NO-GO**, F3 remains unqualified, E1/A
+retains its accepted isolated scope, and C/D are unchanged.
+
+Implementation and operating limits are in
+[`native_gateway/README.md`](../../apps/turtle-duo-e2-lab/native_gateway/README.md).
+The independent [sanitized aggregate](turtle-duo-native-gateway-isolated-20261231.json)
+records source/interface hashes, the required-check registration digest,
+attempts, finite functional results, six blocked comparison positions and
+limitations. Complete captures remain private; no private endpoint, identity,
+key, local path or ignored-file link is published here.
+
+### Implementation and preserved boundary
+
+The new native entry point uses original portable `lab/contracts.py` and
+`lab/security.py`, with conversion semantics from `ros_roundtrip.py`; it imports
+neither an E1 launcher, Linux process adapter nor native rclpy. A distinct
+Linux ingress implements the original typed permit, stop, query, capabilities,
+action and asynchronous pair/clock service routes. Pair/clock proxies use a
+separate reentrant callback group so waiting on a reply cannot exclude their
+transport timer. The frozen v10 gate/downstream remains the intended unchanged
+consumer, but **the complete new upstream plus v10 downstream is not qualified**.
+
+The transport uses CA verification, exact certificate/role pins, fixed ALPN and
+TLS 1.2, available on the examined native LibreSSL and container OpenSSL builds.
+It has a closed method/role allowlist, one finite connection, bounded framing,
+immutable encoded queues and request retirement. There is no reconnect or
+automatic replay. Application authentication still uses the original wrapped
+profile and original MAC bytes, verified by the Pi authority. TLS peer identity,
+message authentication and authorization remain separate.
+
+All original fields are mirrored: lossless width-checked integer strings,
+exact UUID/tag octets, bounded UTF-8 strings and float32 bit strings, including
+negative zero. Primitive floats normalize before signing. The ingress compares
+original canonical bytes before and after generated ROS adaptation without
+accessing a signing-store object. The gate remains responsible for MAC and
+authority verification. No ingress device opener, serial writer, enrollment,
+remote ARM or raw motor API is introduced. Static source checks are not a
+service-UID or denied-process secret-access qualification.
+
+Native timestamps and responder freshness are native-local; no VM timestamp
+or map is copied. Original t0/t3 stay with the Pi caller and t1/t2 with the
+native responder. Proxy, authentication, adaptation and transport consume the
+original interval. No inverse map, RTT/2 assumption or re-stamping is added.
+Only the Pi installs the original four-timestamp map. The original 20 Hz
+pacing, skipped-slot behavior, 150 ms valid-silence ceiling, 250 ms TTL and all
+v10 evidence/trust/dispatch/challenge/lease/watchdog constraints remain intact.
+A permit does not renew an installed command lease.
+
+### Required registration and isolated evidence
+
+Eleven required check groups, bounds, abort rules and the conditional pair
+order were recorded **before** the first check. The existing image was used
+with `--pull=never` and `--network none`: no ports, devices or control sockets,
+read-only lab sources, dropped capabilities, 1536 MiB/128-process container
+ceilings, only the original interface package compiled in scratch and an owned
+temporary internal router. The existing router and VM were not restarted.
+
+| Check scope | Result and limit |
+| --- | --- |
+| Native application/loopback suite | **11/11 PASS**: valid mTLS and wrong-CA, unapproved same-CA identity and absent-certificate denial; strict parsing/field widths; framing/sequence/context; deterministic backpressure/partial writes and original RPC deadlines; real TLS pair/clock and signed-byte/pacing checks; disconnect/retirement; exact terminal; static API exclusion; immutable priority queue; private configuration and native clock expiry; missing evidence stays INCOMPLETE. |
+| Existing Linux image, affected application suite | **11/11 PASS** with OpenSSL; native tests separately used LibreSSL. This is not a measured native-to-Pi or cross-OS TLS connection. |
+| Generated ROS interfaces and internal graph | **4/4 PASS**: sixteen complete endpoint shapes through original generated CDR; pair/clock proxy, capabilities/query, admission and feedback; one service-stop, topic-stop and action-cancel endpoint traversal, each with a single ABORTED/STATUS_UNKNOWN terminal and `stopped_confirmed=false`. Each graph receives one authenticated permit; none is a v10 useful-continuity control. |
+| Corrected aggregate | Unchanged **5/5 PASS** regressions, including rejection of a completed offer whose numeric cutoff preceded the planned stop. The new read-only wrapper additionally requires explicit offer/stop/observation bounds, complete provenance, original deadlines/accepted leases, terminal uniqueness and no rearm; missing joins are INCOMPLETE. |
+| Affected UTF-8 follow-up | Native **1/1**, Linux **2/2 PASS**, including all sixteen CDR shapes, after removing an overly restrictive ASCII-only conversion. Unaffected favorable suites were retained. |
+
+A final affected evaluator check also passes for absent, malformed, null and
+negative-timestamp evidence. Complete accepted-command/dispatch coverage is
+required in addition to the unchanged aggregate; no missing join becomes PASS.
+
+Every attempt remains recorded. The first native run had five passes and two
+sandbox bind errors; one listener ResourceWarning is retained. The next two
+TLS checks had one pass and one failed EOF assertion: a single immediate poll
+could precede asynchronous disconnect. A finite closure-observation loop fixed
+the assertion; its affected check then passed. This did not introduce a
+transport retry or new authority. The first Linux setup exited before testing
+because the ROS environment script is incompatible with shell `nounset`.
+After fixing the new launcher, 16 checks passed. Subsequent transport/lifecycle
+changes justified the 15-check affected run; all passed. Early native smoke
+attempts predate the complete prototype source freeze and are not represented
+as reproducible frozen A/B cases. No attempt is dropped or relabeled.
+
+### Compatibility and remaining isolation blockers
+
+The permit, pair/clock, query/capability/stop-service and action profiles retain
+the original E2 settings; the implementation README records each endpoint.
+**Stop-topic compatibility is blocked:** the canonical contract requires
+`R4/L250`, while frozen v10 subscribes with reliable depth 8 and no lifespan.
+Successful canonical-to-canonical routing in the synthetic graph cannot prove
+that the frozen reader meets the canonical retention/expiry contract. Neither
+the reader nor the requirement was changed, and the entry points reject live
+activation. This conflict is recorded for owner review in
+[R07](../platform/turtle-duo-review.md#r07-follow-up--native-prototype-stop-compatibility-blocker-31-dec-2026).
+
+Application limits are explicit: 16 KiB frames; eight retained outbound
+frames/128 KiB encoded payload, including one reserved stop/cancel slot; one
+partial input frame; finite queues/work/IDs; 500 ms connect/handshake/RPC and
+100 ms frame/write limits. Deterministic blocked-socket tests are not kernel
+pressure measurements. Python/ROS object allocations, transient encoding,
+TLS internals, kernel buffers, native RSS containment and scheduling remain
+unqualified. An 8 KiB socket-buffer request is not a qualified effective bound.
+Actual late-ROS/suspension and full new-upstream/v10-downstream fault closure,
+service UID/graph ACLs and secret-reader isolation also remain unqualified.
+These gaps cannot be converted into a complete isolated PASS.
+
+### Preflight, six positions and comparison disposition
+
+**Preflight NOT RUN / NOT ELIGIBLE.** No Pi was contacted. Current owner
+confirmation of healthy, ventilated compute-only power with no actuator serial
+or traction path was not inferred from earlier sessions. Pi builds, real Wi-Fi
+routes, router state, resource margins and boot continuity have no new reading.
+The physical confirmation is requested only after the mandatory isolation gate
+passes; there was no reason to contact or alter the Pi while blocked.
+
+The conditional positions remain service stop **A→B**, topic stop **B→A** and
+action cancel **A→B**, with fresh context/credentials per eventual case, two
+seconds offered before planned stop and at least 1.5 seconds observation.
+**All six are NOT RUN / BLOCKED; zero measurement registrations, attempts,
+admissions, positive controls or completed cases.** No command/lease denominator
+or useful-operation improvement is available. The conditional design is not an
+executed-case manifest. No functional A failure was used to omit B; the campaign
+never became eligible to begin. No F3 or full acceptance campaign was run.
+
+No improvement can be attributed to this prototype or exclusively to Colima.
+An eventual A/B would change placement, native pairing/clock, transport,
+security, serialization/adaptation and executor/resource context together.
+The minimum justified next step is owner review of the stop compatibility
+conflict and a narrowly scoped completion of the remaining isolated evidence,
+before current Pi confirmation, read-only preflight and actual case registration.
+
+### Preservation and cleanup
+
+The 113-file pre-work checkpoint covers E1, existing E2 source, the paused hook
+and original JSON aggregates. At the pre-document check 112 were byte-identical;
+the other change was a concurrent review-document update, preserved in full.
+Frozen runtime code and current corrected analysis match their separately
+recorded v10/analysis-v11 hashes. The two historical runtime-manifest evaluator
+hashes still have their already-recorded analysis-v11 overrides; they were not
+silently treated as current runtime changes. Historical raw captures were not
+rehashed or modified. Existing report/review prefixes are preserved before
+these append-only records, and unrelated working-tree changes remain untouched.
+
+Temporary native synthetic-material trees remaining: **zero**. All owned
+container runs exited and auto-removed; postflight found zero containers of the
+existing image and its image hash unchanged. Internal routers, compiled scratch
+and synthetic certificates/keys disappeared with their owned container or
+temporary tree. Complete new captures and manifests remain owner-only. No
+system trust installation, production provisioning, persistent runtime/network
+change, purchase, physical activity, commit or push occurred.
