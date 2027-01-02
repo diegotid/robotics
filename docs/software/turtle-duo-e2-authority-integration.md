@@ -1325,3 +1325,160 @@ compile-only check against installed RCL/RMW headers. There is no real setter
 implementation or activation entry point. This follows the proposal's bounded
 counter/lifecycle design without claiming original-participant compatibility.
 
+### Files, build identity and actual environment
+
+The separate implementation and reproducible commands are in
+[`native_hook_bridge/README.md`](../../apps/turtle-duo-e2-lab/native_hook_bridge/README.md).
+All additions are English and use synthetic counts only. There are no raw
+records, private paths, identifiers, private-source links or measurement
+aggregates. Source SHA-256 values for the final tested revision are:
+
+| File under `apps/turtle-duo-e2-lab/native_hook_bridge/` | SHA-256 |
+| --- | --- |
+| `README.md` | `678a58e1982dd36a3c969bdeef47ca0ffd5e3605cef3bc76b1336c801d7b1ba1` |
+| `counter.hpp` | `78ceec8eff877cc07a010b8c73f47aec229f2cb6206bcd7bd8fed8438c440700` |
+| `real_api_check.cpp` | `560920da7a46b4eba81bec672282bc674dfa0dfeda25d4853ba4990f759e23eb` |
+| `run_checks.py` | `ff23fdfa857ec03f54f9cb2d5e1d41883c0611d44d03857d39b26595358611df` |
+| `test_backend.hpp` | `129f3354ed352df6b569ac10f811c666fce4e2ece0885913b35b0f94fbdd41b4` |
+| `test_binding.py` | `aa0df12288af8f517cb55238eeef8adc56e720c60af660fbcf0981d01865a518` |
+| `test_core.cpp` | `fb06faec7688f19f4e8b5e016ba853dd7a6dbc97894d0be65fa40a4d6766e1a0` |
+| `test_module.cpp` | `2c8b3a62f69dfb8b34384204c8e7b15fd57aa15f1992dc78ca1ed3cf9401a6a5` |
+
+The Linux check used the existing ARM64 image
+`sha256:2102f8aa1587be1d181a2c841e583be1d1b7126c16bb81b2fb623a1a56f3b117`,
+Linux `6.8.0-117-generic`, GCC/g++ actual executable version
+`13.3.0-6ubuntu2~24.04.1`, C++17, `-O1 -g -pthread -Wall -Wextra -Werror`,
+CPython `3.12.3`, Python development package `3.12.3-0ubuntu2.1`, and
+pybind11 headers `2.11.1-2`. The `g++` metapackage reports `4:13.2.0-7ubuntu1`;
+the executable's actual compiler version is reported separately above.
+Installed RCL is `9.2.11-1noble.20261105.190554`, RMW
+`7.3.4-1noble.20261105.103325`, rclpy
+`7.1.13-1noble.20261105.191212`, and rmw_zenoh_cpp
+`0.2.13-1noble.20261105.104459`. Test binaries use the existing libc
+`2.39-0ubuntu8.12` and libstdc++/libasan8/libtsan2
+`14.2.0-4ubuntu2~24.04.1`; these system-library revisions are not the Pi's
+previously inspected revisions. No Pi load compatibility follows.
+
+The installed `rcl/subscription.h` SHA-256 is
+`93e55501a52805a8e57c04d918fdb484d4942e4248954e99a7865a6c5d490871`;
+`rmw/event_callback_type.h` is
+`32c255966428409f4cb9c0df79711cd4bb47beda4189b56fb1265afd03df0126`.
+The local RMW and RCL binaries still have the preceding recorded hashes
+`f42ccc1db1505aea3bc30aa366584406a43f08edd9bcd09e6228a802bf2edc9f`
+and `3dff16c6081c8db67f3c8e3f21b8698720023128c3aa31fb684631981df1de0c`.
+They were hashed as files, not loaded by the test. The final temporary,
+unsanitized Python test extension hashed to
+`e223d850863602dfbacf0cddf84f3220fbf3f30f495f1331f2c85fe8e39441d2`.
+Temporary build paths appear in debug information, so this is an observed
+artifact hash, not a reproducible-build claim or a published binary.
+
+On macOS ARM64, existing Apple clang `21.0.0 (clang-2100.5.3.3)` and Python
+`3.9.6` built/ran only the portable C++ test executable. No macOS ROS or
+Python-native binding equivalence is asserted. `python3-config` was absent
+from the selected macOS command path; no dependencies were installed to
+extend that scope.
+
+### Implementation and focused functional outcomes
+
+The core uses a single fixed **40-byte** state allocation on both tested
+platforms, including its 8-byte alignment (compile-time limit 256 bytes).
+Always-lock-free 64-bit atomics and 64-bit `size_t` are required at compilation.
+The callback uses bounded saturating load/store arithmetic for invocation,
+event and registration-overlap counters, plus sticky overflow/zero flags. It
+is `noexcept` and contains no Python/GIL operation, allocation, logging, I/O,
+clock read, mutex, retry loop, permission parsing or control operation.
+Overflow/zero anomalies only invalidate observation completeness. There is
+no queue, timestamp ring or authority integration.
+
+The typed fake owns an exclusive, once-claimable slot and serializes writers.
+The observer initializes its state before synchronous registration/backlog,
+retains a strong native owner, explicitly closes outside the GIL, and retains
+state until its own destruction after clear. Sequential detach is idempotent;
+concurrent detach during CLOSING rejects. Destroying a still-attached fake
+subscription rejects, as do operations on a destroyed fake and reattachment.
+Snapshots are individually atomic during dispatch; final closed snapshots
+reconcile totals. The Python context manager covers exceptions; explicit
+closure, rather than Python destruction, is the supported usage protocol.
+
+| Executed check | Actual result and coverage |
+| --- | --- |
+| Portable native suite, macOS and Linux | **PASS, 5 groups**: arithmetic/capacity/overflow/zero anomalies; ownership/backlog/duplicate attach/explicit and repeated close/stale objects; four serialized native dispatchers with a snapshot reader and final 2,000-call/6,000-event totals; two coordinated withdrawal interleavings. |
+| Installed Linux RCL/RMW header check | **PASS**: exact callback aliases, typed RCL and RMW setter signatures and callback conversion compile. Compile-only object has no undefined real setter reference; no setter call is emitted. |
+| Linux CPython test extension | **PASS, 6 unittest cases**: invalid typed handles and strict integer/range rejection; native callbacks while Python retains the GIL; backlog and coherent final totals; bounded state and sticky overflow/zero validity; explicit/context/exception close, retained owner and stale-object handling; exclusive backend selection. |
+| Import/activation checks | **PASS**: source/module initializer reviewed before first execution; no ROS includes/imports/registration in the test module, blocked rclpy imports, no RCL/RMW/Zenoh module symbol references or corresponding loaded Linux mappings; real backend requests reject and backend selection is mandatory. |
+| Native ASan + UBSan, macOS and Linux | **PASS, 5 groups each**, no diagnostics in tested paths; Linux header compilation also PASS. Linux leak detection enabled; macOS leak detection disabled for runtime support. Python binding is not sanitizer-instrumented. |
+| Native TSan, macOS | **PASS, 5 groups**, no diagnostics in tested paths. Applies only to the portable fake/core. |
+| Native TSan, Linux | **UNAVAILABLE / failed before tests**, exit 66, `FATAL: ThreadSanitizer: unexpected memory mapping`. No Linux TSan coverage claimed; no ASLR, privileges or environment workaround attempted. |
+
+Withdrawal tests suspend the fake dispatch envelope while it owns the slot:
+after callback selection before entry, and after callback return before unlock.
+A separate scheduling gate establishes CLOSING before a second close is
+rejected. Clear cannot finish while that dispatch envelope is held. After
+release, clear completes, final totals are checked, state is actually freed,
+and a later emit cannot call it. These gates are outside the actual counter
+callback; no test-only blocking operation was inserted into its body. They
+exercise the fake's lifetime contract, not preemption timing inside the real
+RMW callback or universal interleavings.
+
+Initial attempts and failures are retained here rather than reported as a
+single all-PASS run. The first Linux build passed the native suite but failed
+its header check because GCC's `warn_unused_result` attribute produced
+`-Werror=ignored-attributes` when the setter function type was used as a
+template argument. Replacing that check with a typed `constexpr` function
+argument kept signature checking and all warning flags; the corrected build,
+header check and binding suite passed. The Linux TSan startup failure above
+remains a failure/unavailable check. Docker access was initially blocked by
+the host sandbox and retried through the authorized Docker permission; no
+daemon, VM, package or policy configuration was changed. The final focused
+checks were repeated after adding overlap-counter overflow/reader coordination
+coverage and ordering the closed-snapshot read before final counter loads.
+No old campaigns or E1 suites were rerun.
+
+All test processes had 30-second execution limits; compilers had 60-second
+limits. These are hang protection, not performance observations. Containers
+used `--rm --pull=never --network none`, an overridden entrypoint, and only the
+new bridge directory read-only; no devices or control sockets were mounted.
+Build output existed only in owned temporary directories and was removed.
+No ROS/Zenoh/IDL rebuild, ROS initialization, node/subscription, real hook
+registration/clear, ROS spin/wait/take, campaign, benchmark, tracing, SSH/Pi
+access, actuator, install, provisioning, commit or push occurred.
+
+### Guarantees, preservation and remaining approval gates
+
+These results demonstrate compilation of the native counter against the
+installed callback/setter declarations and functional behavior under the
+fake's stated serialized-writer, synchronous-backlog and quiescent-clear
+contract. ASan/UBSan cover detected native memory/undefined-behavior problems
+on these executed paths; macOS TSan covers detected native races on these
+paths. Favorable results do not prove general race freedom, a bounded lock
+wait, source/binary reproducibility, original-participant ABI/lifetime safety,
+zero cost, temporal safety, non-consumption by a real integration or deployment
+identity. The fake has no message queue, overwrite identity, permit identity,
+real unread-count wrap or ambiguous registration/clear failure; it cannot
+validate those real behaviors. Perturbation remains **UNMEASURED**.
+
+Postflight SHA-256 checks preserved **101/101** pre-existing tracked E1/E2
+code/test and software JSON files, including all **10** protected historical
+JSON records/profiles. The original frozen v10 source set matches **8/8**
+registered hashes. The working source set matches **8/8** when the two
+previously documented analysis-v11 evaluator hashes are selected; those two
+already differed from the v10 evaluator at preflight and were not rewritten.
+The complete prior integration-report prefix remains byte-for-byte unchanged
+(preflight prefix SHA-256
+`5469d1e97bbb2601855dcdf9f2bad9cdc74ffe86d79bbeb99c2f0754489e9a60`).
+Other concurrent documentation/simulation changes were left untouched; this
+preservation statement is scoped to the protected evidence, not every file
+in the shared working tree. No historical measurements were reaggregated.
+
+Before any real integration/activation, the owner must separately approve
+and review: exact-source native rclpy additive binding/build inputs and
+library resolution; typed access to the original subscription with its strong
+reference/use guard; exclusive unused slot ownership and pinned executor;
+setup failures, ambiguous attach/failed clear retention and finite-process
+termination without unsafe normal teardown; detach before original
+subscription/node/ROS destruction; participant-loaded library identity and
+acceptable source/binary provenance; a distinct disabled/enabled observer
+variant and withdrawal manifest; then specifically authorized original-path
+non-consumption/lifecycle checks and matched perturbation measurements. None
+of these approvals or experiments follows from this isolated bridge.
+**B remains OPEN / NO-GO; F3 remains unqualified; E1/A and C/D are unchanged.**
