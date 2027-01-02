@@ -1482,3 +1482,277 @@ variant and withdrawal manifest; then specifically authorized original-path
 non-consumption/lifecycle checks and matched perturbation measurements. None
 of these approvals or experiments follows from this isolated bridge.
 **B remains OPEN / NO-GO; F3 remains unqualified; E1/A and C/D are unchanged.**
+
+
+## 30 December 2026 — Static original-handle, ABI and lifecycle audit
+
+**Static review only; integration BLOCKED.** A typed chain exists inside the
+examined rclpy implementation, but the installed Python interface does not
+expose it as a supported observer attachment API. The internal route is
+conditional on an additional reviewed native intervention, build compatibility,
+exclusive callback ownership and coordinated destruction. Neither that route
+nor a separate extension is demonstrated ready for the real v10 subscription.
+No code, test, library, configuration or historical aggregate was changed;
+no module was imported, hook set/cleared, participant launched, Pi accessed,
+compilation, behavioral test, instrumentation or campaign performed. The sole
+project edit is this appended section. **B remains OPEN / NO-GO; F3 remains
+unqualified; E1/A and C/D are unchanged.**
+
+### Scope, revisions and evidence boundary
+
+This audit follows concrete creation, handle, setter and destruction symbols,
+using the existing local installed files, identity records, selected source
+files and isolated bridge/tests. It does not reread or reaggregate campaigns.
+The frozen v10 `flow_authority.py` SHA-256 is
+`0ee89bdd643097f1d5ad4ae58c8cdbff4b4ac6386fd22d7d54c1a594b0253f03`.
+Dependency versions and ELF identities are those already recorded above:
+rclpy `7.1.13-1noble.20261105.191212`, rcl
+`9.2.11-1noble.20261105.190554`, RMW
+`7.3.4-1noble.20261105.103325`, rmw_zenoh_cpp
+`0.2.13-1noble.20261105.104459`.
+
+Retained rclpy subscription/header/EventsExecutor blobs were rechecked against
+tree `521012e60ba21319ef29141f8f521a0e072fe652` (3/3 match); retained Zenoh
+wrapper, subscription implementation/header and callback-manager
+implementation/header against tree `d328f2644fdad56a9bee539488f01c11aa6e7cc4`
+(5/5 match). The previously retained rcl implementation is release `9.2.11`;
+this is source corroboration, not a complete Debian build attestation.
+The only additional upstream retrieval resolved the missing native use-guard
+implementation: official `destroyable.cpp` and `.hpp` at the same exact rclpy
+revision. No branch head or full repository was substituted.
+
+The Pi/local RMW SHA-256, ELF build ID and architecture correspondence remains
+the established file-identity result, not a new Pi check. The actual library
+loaded by a future participant and complete source-to-binary provenance remain
+partially verified. This audit stops at those boundaries and the missing
+installed typed attachment/destruction contract; it selects no workaround.
+
+### Type, call and owner map
+
+The arrows below describe typed declarations and implementation calls, not
+pointer recovery or an implemented bridge path. No `repr`, printed address,
+offset, capsule, assumed layout or integer-pointer conversion is used.
+
+| Boundary and evidence (file / symbol / revision) | Exact type, call and ownership | Validity, guarantee and limit |
+| --- | --- | --- |
+| v10 `flow_authority.py:317–329,449,458–460,570`, `gate` | `node.create_subscription(MotionPermit, 'motion/permit', permit, pq)` returns a Python `rclpy.subscription.Subscription`; v10 discards the expression result, while the node retains it. `SingleThreadedExecutor` services the node. | Original `permit` is a Python application callback, distinct from the native arrival callback. A future variant would need to retain this exact return value. A second subscription would observe a different queue. |
+| Installed rclpy `node.py:1637–1662`, `Node.create_subscription`, 7.1.13 package above | Constructs `_rclpy.Subscription(self.handle, msg_type, topic, qos, content_filter_options)` under the node handle guard, wraps it in Python `Subscription`, adds it to `_subscriptions`, and returns it. Wrapper-construction failure requests native destruction. | Python ownership is shared through ordinary references, not transferred to an observer. The node can remove/destroy the entity independently of an extra Python reference. |
+| Installed `subscription.py:70,89–101`, `Subscription.handle` / `destroy` | `handle` returns the existing native `_rclpy.Subscription` object stored as `__subscription`; no RCL pointer is returned by this property. | Supported handle context-manager usage protects a use interval; the exposed handle is not a supported foreign-extension ownership ABI. `destroy()` destroys QoS handlers and requests `destroy_when_not_in_use()`. |
+| rclpy `subscription.cpp:305–342`, `define_subscription`, exact tree above | `py::class_<rclpy::Subscription, Destroyable, std::shared_ptr<Subscription>>`; pybind11 holder shares native object ownership. `Subscription` also derives from `enable_shared_from_this`. | This binding registers the type inside its module. It exposes no new-message setter or typed external RCL accessor. `.pointer` is an integer address only and supplies no foreign conversion/lifetime contract. |
+| rclpy `subscription.hpp`, `Subscription::rcl_ptr`; `subscription.cpp:59–130`, constructor / `destroy`, same tree | Public C++ method returns borrowed `rcl_subscription_t *` via private `std::shared_ptr<rcl_subscription_t>::get()`. Construction initializes it with `rcl_subscription_init`. The custom deleter captures the native node by value, calls `rcl_subscription_fini`, then deletes the RCL allocation. | An internal, version-dependent C++ route exists in that module; no ownership transfers through `rcl_ptr()`. `destroy()` resets this shared RCL member and destroys the node copy even while the outer Subscription holder remains alive. The pointer must not outlive the protected RCL resource. |
+| rcl `subscription.c`, `rcl_subscription_init`, `fini`, `get_rmw_handle`, 9.2.11; installed `rcl/subscription.h:763–792` | Init owns the `rmw_subscription_t *` returned by `rmw_create_subscription` within the RCL implementation. `rcl_subscription_get_rmw_handle(const rcl_subscription_t *)` returns that borrowed internal handle. Fini calls `rmw_destroy_subscription`. | Public C accessor; header explicitly invalidates the borrowed handle on subscription finalization **or `rcl_shutdown()`**, warns it may be recreated during the RCL object's lifetime, and excludes concurrent changing operations. Do not cache it as an independently owned resource. |
+| Installed `rcl/subscription.h:881–911`, `rcl/event_callback.h`; rcl `subscription.c:820–835`, 9.2.11 | `rcl_ret_t rcl_subscription_set_on_new_message_callback(const rcl_subscription_t *, rcl_event_callback_t, const void *)`; callback aliases `rmw_event_callback_t`. Validates the RCL subscription and forwards its internal RMW handle. | Supported C registration boundary once a valid typed RCL resource is obtained. It borrows both subscription and user data, supplies no owner token, and does not coordinate Python destruction. Thread safety does not imply safety against concurrent finalization. |
+| Installed `rmw/rmw.h:3212–3245`, `rmw/event_callback_type.h`, RMW 7.3.4 | `rmw_ret_t rmw_subscription_set_on_new_message_callback(rmw_subscription_t *, rmw_event_callback_t, const void *)`; callback is `void (*)(const void *, size_t)`. Null callback clears. | Public thread-safe setter, possible middleware-owned calling thread and batched pre-registration events. No separate unregister function, supported getter, ownership test or compare-and-set. Public text does not promise return-time quiescence. |
+| Zenoh `rmw_zenoh.cpp:2661–2678`; `SubscriptionData::set_on_new_message_callback`, exact tree above | Wrapper accesses its own implementation data, then setter acquires `SubscriptionData::mutex_` and calls `DataCallbackManager::set_callback`. Manager stores borrowed callback and `const void *`. | Implementation detail, not a license for bridge access to `subscription->data`. Single replacement slot; no duplicate-owner rejection, chaining or restoration mechanism. |
+| Zenoh `detail/event.cpp:73–102`, `DataCallbackManager::set_callback` / `trigger_callback`; `event.hpp`, same tree | Manager owns `event_mutex_`, stored function/data and `size_t unread_count_`. Under that mutex, non-null registration can synchronously invoke the new callback with accumulated unread notifications **before storing it**; receive triggers `(user_data_, 1)`. | State must exist before entering the setter. Null registration invokes no callback itself, but can wait for an in-flight call. Manager serialization supports one callback writer per original subscription in these paths. `unread_count_` increments without saturation when unregistered; the bridge cannot repair or detect every prior wrap. |
+| Zenoh `detail/rmw_subscription_data.cpp:498–567`, `add_new_message`; same tree | Holds subscription mutex, performs depth eviction if applicable, enqueues, calls manager, then signals the wait set. Set and receive acquire subscription mutex → manager mutex. | Conditional source-specific quiescence: successful clear on a live, exclusively owned subscription waits out an active callback and prevents subsequent calls to the old data, absent a later registration. This is stronger than merely suppressing new starts, but not a universal RMW promise or a verified destruction race. |
+| Isolated `counter.hpp`, `callback` / `State`; `test_backend.hpp`, `Observer` | Bridge owns its fixed `State`; the callback receives only a borrowed `const State *` through `const void *`. Fake observer holds `shared_ptr<TestSubscription>` and `unique_ptr<State>`. | Correct own-state cast; no rclpy conversion. RMW does not own/free this state. Its lifetime and the callback code's module lifetime must extend through every possible invocation and successful quiescent detach. Real owner/adapter does not exist. |
+
+### ABI findings
+
+The callback arguments are user data first, `size_t` count second; there is no
+Python object, permit payload, signed event count or hidden ownership argument.
+The installed C declarations use their C linkage/visibility macros and normal
+target calling conventions, with no inspected special calling-convention
+attribute. The existing `noexcept` C++ callback is convertible to the declared
+callback pointer; exceptions must never cross the C boundary. `real_api_check.cpp`
+checks both setter function types and callback aliases only. Its earlier
+compile PASS emitted no real setter call and did not accept a real rclpy object.
+
+The examined target is ELF64 little-endian AArch64, CPython 3.12; the installed
+module suffix is `cpython-312-aarch64-linux-gnu.so`, not evidence of a stable
+`abi3` interface. The isolated test module used CPython 3.12.3, pybind11 2.11.1,
+GCC 13.3.0 and C++17, with the system-library revisions recorded above. Its
+`TestSubscription` registration is a different C++ type. Header compilation,
+exported symbols and matching package versions cannot establish a pybind11
+cast from an object produced by the installed `_rclpy_pybind11` module.
+
+A separate extension would additionally need matching pybind11 internals/type
+registration, holder/base definitions, RTTI/visibility, C++ object definitions,
+compiler ABI, standard library and relevant build flags (including any C++ ABI
+selection). The exact installed rclpy build configuration and those cross-module
+guarantees are not established by the retained metadata. No foreign cast is
+justified. An additive binding built inside the exact module would avoid that
+particular foreign-type boundary, but still requires reviewed source/build
+inputs and selected dependency resolution; it is an additional intervention,
+not an available installed API or a selected solution.
+
+The recorded RMW SONAME/DT_NEEDED, GLIBC through 2.38, GLIBCXX through 3.4.32,
+CXXABI through 1.3.9, Pi libc/libstdc++ revisions and lack of recorded RPATH/RUNPATH
+remain static prerequisites. They do not prove a future participant's loaded
+RMW/proxy/Zenoh dependencies, or the compatibility of an unbuilt adapter.
+Full compiler/build provenance of the installed ROS modules remains a limit;
+no new build or dynamic-loader experiment was used to fill it.
+
+### Slot ownership, destruction and lock review
+
+The reviewed installed `SingleThreadedExecutor` path takes through
+`with sub.handle` and invokes the Python application callback separately;
+neither it nor the inspected ordinary subscription wrapper sets the arrival
+slot. QoS event handlers are separate registrations. This supports an unused
+slot only for the frozen source/configuration, not arbitrary participants.
+rclpy's exact-source `EventsExecutor::HandleAddedSubscription` uses this same
+setter and `HandleRemovedSubscription` clears it; introducing that executor
+would violate exclusivity. Any native caller with the handle can replace the
+slot. There is no supported read-only ownership query. Probing by setting or
+clearing would itself mutate ownership and is not acceptable evidence.
+
+The missing guard source was examined at the exact revision:
+[`destroyable.cpp`](https://github.com/ros2/rclpy/blob/521012e60ba21319ef29141f8f521a0e072fe652/rclpy/src/rclpy/destroyable.cpp)
+and
+[`destroyable.hpp`](https://github.com/ros2/rclpy/blob/521012e60ba21319ef29141f8f521a0e072fe652/rclpy/src/rclpy/destroyable.hpp).
+`enter()` rejects a pending destruction request, otherwise increments
+`use_count`; `destroy_when_not_in_use()` sets `please_destroy_` and destroys
+immediately at zero uses; `exit()` performs deferred destruction at the final
+use. These are plain fields, with no native mutex/atomic synchronization in
+that implementation. Binding entry/exit and destruction requests therefore
+must remain serialized under the normal Python GIL discipline; they are not
+an independently thread-safe native lifetime mechanism.
+
+A strong Python/native Subscription reference prevents ordinary holder
+reclamation, **not explicit resource destruction**. `Node.destroy_subscription`
+removes the wrapper and waitables before requesting destruction;
+`Node.destroy_node` eagerly destroys its subscriptions. A long-lived guard
+can defer the RCL reset, but cannot undo those logical removals and does not
+prevent `please_destroy_` from making later handle entries fail. It changes
+when destruction occurs and is an intervention in v10 behavior, not a neutral
+observation. A guard also does not guard the whole context against shutdown.
+The installed `Context.shutdown`/`try_shutdown` calls native shutdown under
+its context guard and Python lock, then shutdown callbacks; the RCL accessor
+contract invalidates RMW handles at shutdown. A late shutdown callback is not
+proved an adequate detach boundary. Further Zenoh context/undeclare teardown
+semantics are not established here and are unnecessary to justify safe clear
+**before** shutdown; they cannot be substituted for that ordering.
+
+The retained RCL fini calls RMW destroy; Zenoh `rmw_destroy_subscription` removes
+its node-owned subscription data and deallocates the RMW handle.
+`SubscriptionData::shutdown` acquires its mutex, marks shutdown and moves its
+subscriber, then undeclares it outside that lock. This does not give the
+bridge permission to race a setter against destruction or to free user data
+on an assumed destructor ordering. The fake's rejection of attached destroy
+has no corresponding demonstrated installed-rclpy rejection contract.
+
+For a future binding, acquire/validate Python owners and enter the use guard
+with the GIL, prepare all native state, then release the GIL only around the
+native setter/clear while preserving those owners. Receive/registration lock
+order is subscription → manager; callback work must acquire neither GIL nor
+bridge locks, reenter RCL/rclpy, register, detach, or destroy. Setter calls from
+the callback would reenter non-recursive locks. Hold no bridge or context lock
+across set/clear; reacquire the GIL after RMW locks have been released. Release
+guards and Python references under the GIL: the last guard exit may destroy
+the subscription, whose deleter can call Python warning APIs on failure.
+The existing fake's destructor fallback is not a safe real-backend finalizer.
+No bounded waiting, absence of every lock cycle, or shutdown-race coverage is
+claimed for an unimplemented adapter.
+
+### Proposed sequence and what is actually demonstrated
+
+This is a review sequence, not executable authorization. **D** means demonstrated
+by the examined declarations/source; **C** means a necessary conditional step
+whose real integration is absent or unverified.
+
+1. **D:** original v10 creates the sole permit subscription before spinning;
+   its loop has a `finally` and a parked exception-servicing loop. **C:** a
+   separately reviewed variant retains that exact return value, establishes
+   slot exclusivity and installs cleanup around attachment and all later setup.
+   Current creation of services and the ActionServer precedes the loop's
+   `try`; simply adding attach there leaves exception gaps.
+2. **C:** establish typed access within a compatible binding, retain owners
+   and a use guard, and coordinate all subscription/node/context teardown
+   entry points. Specify and review the guard's deferred-destruction effects.
+   Reject already-invalid objects before any registration. Current public
+   Python APIs alone do not supply this complete contract.
+3. **D:** state must be initialized before registration because a non-null
+   setter can call it synchronously under both RMW locks. **C:** allocate the
+   real owner/state before crossing the setter, keep callback code loaded,
+   release the GIL as described, check the return and retain uncertain state
+   after an ambiguous failure. No real failure policy is implemented.
+4. **D:** the examined real receive path serializes calls and does not take
+   samples for notification. **C:** keep the same owners through ordinary and
+   parked servicing, without assuming the counter is exact queue occupancy,
+   overwrite evidence, permit identity or a real transition to ready.
+5. **C:** preserve retirement and executor shutdown, then clear the exclusively
+   owned slot before subscription/node destruction and ROS shutdown, including
+   setup exceptions and other teardown requests. Current v10's final line
+   performs `executor.shutdown`, ActionServer destruction, node removal,
+   node destruction and `ros.try_shutdown` consecutively; no observer detach
+   boundary or failure isolation exists there.
+6. **D, implementation-conditioned:** successful null registration on the
+   still-live pinned Zenoh path waits for in-flight callbacks under its locks
+   and removes the old function/data. It does not itself call the callback.
+   **C:** prove the participant uses that implementation, prohibit another
+   owner/re-registration and concurrent destruction, and report CLOSED only
+   after this success. API thread safety alone does not establish this step.
+7. **C:** only then release/free native state (or retain it for final snapshots),
+   exit the guard under the GIL, release Python/native owners, and allow original
+   destruction and context shutdown. If attach/clear is ambiguous or fails,
+   retain state **and** required resources and mark closure INCOMPLETE. Ordinary
+   teardown must not run through that state; an approved finite-process failure
+   policy requires separate design. It is not implemented by leaking a Python
+   reference or hoping a destructor retries successfully.
+
+Python GC and interpreter shutdown provide no proved deterministic ordering
+among observer/module destruction, subscription deletion, context teardown and
+receiver threads. Explicit close must finish earlier. A finalizer cannot safely
+assume a live interpreter/GIL, live RCL resource or recoverable setter. Process
+termination may reclaim resources as a unit under an approved failure policy;
+it is not a successful detach or evidence of normal reusable lifecycle safety.
+
+### Test-double assumptions against the real implementation
+
+| Fake assumption / reusable part | Static comparison and remaining limit |
+| --- | --- |
+| Serialized writers; synchronous backlog; successful quiescent clear | Supported by the pinned Zenoh subscription/manager lock paths, conditionally on a live subscription and exclusive slot. Public RMW permits middleware threads and batched events but does not state all these lifecycle guarantees. No real-path test occurred. |
+| Exclusive once-claimable slot; duplicate/reused attach rejects before mutation | **Not provided by real setter.** Zenoh replaces the slot. Ownership/exclusivity must be enforced by an additional reviewed owner; no supported getter can discover/restore an unknown previous owner. |
+| Strong fake owner prevents unsafe attached destruction; destroy rejects | **Not transferable.** Installed rclpy supports explicit pending/immediate destruction. Retaining a holder alone is insufficient; guards defer destruction and invalidate later entries after a request. Whole-context coordination remains missing. |
+| Clear cannot fail; constructor/destructor cleanup always succeeds | **Not transferable.** RCL/RMW return errors, invalid objects exist, and wrong backend/load/teardown ordering remain possible. A real failure/retention protocol and exception-safe ownership are absent. |
+| Synthetic backlog is an exact supplied integer; no upstream wrap | **Not transferable.** Real manager unread notifications can accumulate independently of message takes/evictions and increment unsaturated `size_t`. Bridge saturation only protects its own arithmetic. |
+| `counter.hpp` fixed state, callback, atomic snapshots and sticky anomaly flags | Reusable without source changes **if** target compile requirements and serialized writers/lifetime are met. Preserve count-only semantics and individually atomic, non-transactional active snapshots. These counters never confer authority. |
+| Fake owner, Python test binding, scheduling gates and tests | Reusable as isolated regression evidence only. They are not an RCL adapter, a cross-module cast proof or tests of the real destruction/failure paths. The current module correctly exposes no real activation path. |
+
+Existing ASan/UBSan and macOS TSan results retain their stated fake/core scope.
+Linux TSan remains **not executed / unavailable due to its prior memory-mapping
+startup failure**, neither PASS nor a demonstrated bridge defect. Nothing in
+this audit attempts to resolve or rerun it.
+
+### Verdict, minimum future review and preservation
+
+**Verdict: integration BLOCKED; internal typed route conditioned, supported
+end-to-end route not demonstrated.** The C APIs and pinned implementation
+support a candidate count-only callback protocol; the installed Python-to-native
+attachment, ownership and teardown contract remains missing. There is enough
+static information to scope a reviewable intervention, not to enable the hook
+or claim no perturbation, availability, causal F3 or physical acceptance.
+
+Minimum future work, requiring separate owner approval, is:
+
+- Review an additional typed native attachment surface and its exact build/load
+  manifest. An additive exact-module binding and a separately built extension
+  have different compatibility obligations; neither is implemented or selected
+  here. Keep the frozen baseline intact and record source/binary provenance.
+- Review a separate observer variant retaining the original subscription,
+  exclusive slot ownership, GIL/lock protocol, explicit close and coordination
+  with subscription/node/context destruction. Cover setup exceptions, pending
+  destroy, ambiguous attach, failed clear, GC/interpreter termination and the
+  finite-process failure policy. Declare any lifecycle behavior change.
+- Before real activation, authorize participant-loaded library/dependency
+  identity checks and targeted real lifecycle/non-consumption checks, including
+  synchronous registration, in-flight detach, explicit destruction requests,
+  setup failure and shutdown ordering. Then separately authorize matched
+  perturbation measurements on the original path; successful static review or
+  fake tests cannot establish their outcomes. No cadence/QoS/limits change,
+  executor substitution or TSan workaround is part of this proposal.
+
+Read-only SHA-256 preservation checks cover 1,050 pre-existing files in the
+selected E1/E2 source/test, software JSON, retained static artifact/source and
+v10/readiness evidence sets. All match this audit's pre-edit snapshot. Frozen
+v10 sources match **8/8** registered hashes; current sources match **8/8** with
+the two previously registered analysis-v11 evaluator overrides, preserving the
+already documented distinction. The eight isolated bridge files still match
+the SHA-256 table above. The entire previous report prefix is preserved
+byte-for-byte (pre-edit SHA-256
+`794d2a2daeeb541720b4d22822cbc0d716019f21b6d9ace1bda4603ca1171618`).
+These are file-preservation checks, not new runtime measurements or an aggregate.
+Concurrent simulation/documentation changes remain outside this edit. No
+private artifact path or private-source link is added. No activation,
+purchase, physical activity, commit or push is authorized by this section.
